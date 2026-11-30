@@ -191,10 +191,10 @@ const launch = {
     ],
   },
 }[lang];
-const quoteForPlan = (planName: string) => `https://wa.me/905456782655?text=${encodeURIComponent(`${copy.name} · ${planName}: ${copy.primary}`)}`;
+const quoteForPlan = (planName: string) => `https://wa.me/905551420555?text=${encodeURIComponent(`${copy.name} · ${planName}: ${copy.primary}`)}`;
 
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', '@id': `https://qctcommerce.com${Astro.url.pathname}#faq`, url: `https://qctcommerce.com${Astro.url.pathname}`, inLanguage: lang === 'tr' ? 'tr-TR' : lang === 'en' ? 'en-US' : 'az-AZ', mainEntity: copy.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
-const whatsapp = `https://wa.me/905456782655?text=${encodeURIComponent(`${copy.name}: ${copy.primary}`)}`;
+const whatsapp = `https://wa.me/905551420555?text=${encodeURIComponent(`${copy.name}: ${copy.primary}`)}`;
 ---
 <BaseLayout title={copy.title} description={copy.description} lang={lang} breadcrumbLabel={copy.name} service={{ name: copy.name, description: copy.description }} areaServed={copy.area}>
   <script slot="schema" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
