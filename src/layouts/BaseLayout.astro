@@ -145,8 +145,8 @@ const organizationSchema = {
   areaServed: areaServedSchema,
   knowsAbout,
   email: 'info@qctcommerce.com',
-  telephone: '+90 555 142 05 55',
-  contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', telephone: '+90 555 142 05 55', email: 'info@qctcommerce.com', areaServed: servedMarkets, availableLanguage: ['Turkish', 'English', 'Azerbaijani'] }],
+  telephone: '+90 532 622 63 36',
+  contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', telephone: '+90 532 622 63 36', email: 'info@qctcommerce.com', areaServed: servedMarkets, availableLanguage: ['Turkish', 'English', 'Azerbaijani'] }],
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Digital commerce and international sales solutions', itemListElement: knowsAbout.map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })) },
   ...(includeFounder ? { founder: { '@id': founderId } } : {}),
 };
