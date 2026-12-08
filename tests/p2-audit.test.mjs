@@ -548,6 +548,43 @@ for (const path of ['/pazaryeri-kurulumu/', '/amazon-turkiye-magaza-kurulumu/', 
   });
 }
 
+test('the Adakçı related-services headings fit one unclipped desktop line', async t => {
+  const scenarios = [
+    ['/calismalar/adakci/', '#qct-work-related-title', 'Benzer bir dijital ihtiyaca nereden başlanabilir?'],
+    ['/en/work/adakci/', '.qct-int-case__related h2', 'Start from the commercial constraint, not the platform.'],
+  ];
+  for (const [path, selector, wording] of scenarios) {
+    const page = await pageFor(t, path, { viewport: { width: 390, height: 844 } });
+    const heading = page.locator(selector);
+    assert.equal(await heading.textContent(), wording);
+    const measure = () => heading.evaluate(node => {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const text = range.getBoundingClientRect();
+      const box = node.getBoundingClientRect();
+      const style = getComputedStyle(node);
+      return {
+        height: text.height,
+        lineHeight: parseFloat(style.lineHeight),
+        contained: text.left >= box.left - 2 && text.right <= box.right + 2 && text.right <= innerWidth,
+        wrapsNaturally: style.whiteSpace !== 'nowrap',
+        unclipped: style.textOverflow !== 'ellipsis' && style.overflowX === 'visible',
+      };
+    });
+    await page.evaluate(() => document.fonts.ready);
+    const mobile = await measure();
+    assert.ok(mobile.wrapsNaturally && mobile.contained && mobile.height > mobile.lineHeight * 1.2,
+      `${path}: full heading wraps naturally on mobile: ${JSON.stringify(mobile)}`);
+    for (const width of [1024, 1280, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.evaluate(() => document.fonts.ready);
+      const desktop = await measure();
+      assert.ok(desktop.height > 0 && desktop.height <= desktop.lineHeight * 1.2 && desktop.contained && desktop.unclipped,
+        `${path}: full heading fits one unclipped line at ${width}px: ${JSON.stringify(desktop)}`);
+    }
+  }
+});
+
 test('the Adakçı case study is linked, localized and usable on narrow screens', async t => {
   const routes = [
     ['/calismalar/', '/calismalar/adakci/', 'tr-TR'],
