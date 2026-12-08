@@ -9,7 +9,7 @@
     "pretest": "npm run build",
     "test": "node --test tests/*.test.mjs",
     "dev": "astro dev",
-    "build": "npm run audit:content && npm run audit:metadata && astro build && npm run audit:ai-discovery && npm run audit:html && npm run audit:redirects && npm run audit:parity && npm run audit:marketplace",
+    "build": "npm run audit:content && npm run audit:metadata && astro build && npm run audit:ai-discovery && npm run audit:html && npm run audit:redirects && npm run audit:parity && npm run audit:marketplace && node scripts/write-release-marker.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "audit:content": "node scripts/audit-content.mjs",
