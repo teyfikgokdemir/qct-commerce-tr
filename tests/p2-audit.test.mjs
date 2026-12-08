@@ -547,3 +547,39 @@ for (const path of ['/pazaryeri-kurulumu/', '/amazon-turkiye-magaza-kurulumu/', 
     assert.equal(await page.locator('.marketplace-channel-track').evaluate(el => getComputedStyle(el).animationName), 'none');
   });
 }
+
+test('the Adakçı case study is linked, localized and usable on narrow screens', async t => {
+  const routes = [
+    ['/calismalar/', '/calismalar/adakci/', 'tr-TR'],
+    ['/en/work/', '/en/work/adakci/', 'en'],
+    ['/az/isler/', '/az/isler/adakci/', 'az-AZ'],
+  ];
+  for (const [index, detail, language] of routes) {
+    const listing = await pageFor(t, index, { viewport: { width: 390, height: 844 } });
+    const card = listing.locator(`main a[href="${detail}"]`).first();
+    assert.equal(await card.isVisible(), true, `${index}: discoverable project card`);
+    await assertNoHorizontalOverflow(listing, index);
+    const page = await pageFor(t, detail, { viewport: { width: 390, height: 844 } });
+    assert.match(await page.locator('main h1').textContent(), /Adakçı/);
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), `https://qctcommerce.com${detail}`);
+    for (const [, alternate, hreflang] of routes) {
+      assert.equal(await page.locator(`link[rel="alternate"][hreflang="${hreflang}"]`).getAttribute('href'), `https://qctcommerce.com${alternate}`);
+    }
+    const link = page.locator('main a[href="https://adakciozha.org.tr/"]');
+    assert.equal(await link.count(), 1, `${detail}: live site link`);
+    assert.equal(await link.isVisible(), true);
+    const cover = page.locator('main img[src="/images/work/adakci/adakci-web-deneyimi.webp"]');
+    assert.equal(await cover.count(), 1);
+    await cover.scrollIntoViewIfNeeded();
+    await cover.evaluate(image => image.decode());
+    assert.equal(await cover.evaluate(image => image.naturalWidth), 1600);
+    assert.equal(await cover.evaluate(image => image.naturalHeight), 900);
+    await assertNoHorizontalOverflow(page, detail);
+    const desktop = await pageFor(t, detail, { viewport: { width: 1440, height: 900 } });
+    const desktopImage = desktop.locator('main img[src="/images/work/adakci/adakci-web-deneyimi.webp"]');
+    const bounds = await desktopImage.boundingBox();
+    assert.ok(bounds && bounds.x >= 0 && bounds.x + bounds.width <= 1441,
+      `${language}: desktop case cover stays within viewport`);
+  }
+});
+

@@ -23,6 +23,7 @@ export const blogLocaleClusters = [
 export const localeParityClusters = [
   {tr:'/',en:'/en/',az:'/az/'},{tr:'/hakkimizda/',en:'/en/about/',az:'/az/haqqimizda/'},{tr:'/hizmetler/',en:'/en/services/',az:'/az/xidmetler/'},
   {tr:'/calismalar/',en:'/en/work/',az:'/az/isler/'},{tr:'/calismalar/headwear/',en:'/en/work/headwear/',az:'/az/isler/headwear/'},{tr:'/calismalar/misima/',en:'/en/work/misima/',az:'/az/isler/misima/'},{tr:'/calismalar/artman/',en:'/en/work/artman/',az:'/az/isler/artman/'},
+  {tr:'/calismalar/adakci/',en:'/en/work/adakci/',az:'/az/isler/adakci/'},
   {tr:'/iletisim/',en:'/en/contact/',az:'/az/elaqe/'},{tr:'/fiyatlar/',en:'/en/pricing/',az:'/az/qiymetler/'},
   {tr:'/e-ticaret/',en:'/en/ecommerce/',az:'/az/e-ticaret/'},{tr:'/web-tasarim/',en:'/en/web-design/',az:'/az/veb-dizayn/'},{tr:'/whatsapp-satis/',en:'/en/whatsapp-sales/',az:'/az/whatsapp-satis/'},{tr:'/seo-geo/',en:'/en/search-visibility/',az:'/az/seo-geo/'},{tr:'/meta-reklamlari/',en:'/en/meta-ads/',az:'/az/meta-reklamlari/'},{tr:'/yapay-zeka-otomasyonlari/',en:'/en/ai-automation/',az:'/az/ai-avtomatlasdirma/'},
   {tr:'/yeni-nesil-web-altyapisi/',en:'/en/next-generation-web-foundation/',az:'/az/yeni-nesil-veb-infrastrukturu/'},

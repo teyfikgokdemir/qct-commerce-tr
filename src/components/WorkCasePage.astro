@@ -15,6 +15,8 @@ const { work, seoKey } = Astro.props;
 const seo = getPageSeo(seoKey);
 const siteUrl = 'https://qctcommerce.com';
 const canonical = `${siteUrl}/calismalar/${work.slug}/`;
+const isAdakci = work.slug === 'adakci';
+const commerce = { '@id': `${siteUrl}/#organization` };
 const studio = { '@type': 'Organization', '@id': 'https://qctstudio.com/#organization', name: 'QCT Studio', url: 'https://qctstudio.com' };
 const creativeWorkSchema = {
   '@context': 'https://schema.org',
@@ -26,8 +28,8 @@ const creativeWorkSchema = {
   inLanguage: 'tr-TR',
   image: `${siteUrl}${work.image.src}`,
   about: work.sector,
-  creator: studio,
-  provider: studio,
+  creator: isAdakci ? commerce : studio,
+  provider: isAdakci ? commerce : studio,
   mainEntityOfPage: { '@id': `${canonical}#webpage` },
 };
 ---
@@ -65,7 +67,7 @@ const creativeWorkSchema = {
 
     <figure class="qct-work-case__cover container">
       <img src={work.image.src} width={work.image.width} height={work.image.height} alt={work.image.alt} loading="eager" decoding="async" />
-      <figcaption>{work.name} — canlı web deneyiminden güncel görünüm.</figcaption>
+      <figcaption>{work.image.caption ?? `${work.name} — canlı web deneyiminden güncel görünüm.`}</figcaption>
     </figure>
 
     <section id="proje-kapsami" class="qct-work-case__overview">
@@ -84,11 +86,13 @@ const creativeWorkSchema = {
     <section class="qct-work-case__approach">
       <div class="container qct-work-case__split">
         <div>
-          <p class="qct-work-eyebrow">QCT STUDIO YAKLAŞIMI</p>
+          <p class="qct-work-eyebrow">{isAdakci ? 'QCT COMMERCE YAKLAŞIMI' : 'QCT STUDIO YAKLAŞIMI'}</p>
           <h2>{work.approach.title}</h2>
           <p>{work.approach.text}</p>
         </div>
-        <p class="qct-work-source-note">Bu çalışma QCT Studio ağı kapsamında gerçekleştirilmiştir.<br />Sayfada yalnızca projenin web, e-ticaret ve dijital deneyim kapsamı ele alınır.</p>
+        {isAdakci
+          ? <p class="qct-work-source-note">Bu vaka çalışması Adakçı’nın yayımlanan bilgilendirme sitesini kapsar.</p>
+          : <p class="qct-work-source-note">Bu çalışma QCT Studio ağı kapsamında gerçekleştirilmiştir.<br />Sayfada yalnızca projenin web, e-ticaret ve dijital deneyim kapsamı ele alınır.</p>}
       </div>
     </section>
 

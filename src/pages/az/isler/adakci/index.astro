@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Header from '../../../../components/Header.astro';
+import Footer from '../../../../components/Footer.astro';
+
+const title = 'Adakçı layihəsi | QCT Commerce';
+const description = 'Adak, əqiqə, şükür və yemək proqramlarını türk, ingilis, Azərbaycan və ərəb dillərində təqdim edən məlumat saytı.';
+const image = '/images/work/adakci/adakci-web-deneyimi.webp';
+const canonical = 'https://qctcommerce.com/az/isler/adakci/';
+const schema = {
+  '@context': 'https://schema.org', '@type': 'CreativeWork', '@id': canonical + '#project',
+  name: 'Adakçı', description, url: canonical, inLanguage: 'az-AZ',
+  image: 'https://qctcommerce.com' + image,
+  creator: { '@id': 'https://qctcommerce.com/#organization' },
+};
+const work = [
+  ['Proqram səhifələri', 'Adak, əqiqə, şükür və yemək proqramları üçün ayrıca məlumat səhifələri hazırlandı.'],
+  ['Dörd dil və ərəb dili üçün oxu istiqaməti', 'Türk, ingilis, Azərbaycan və ərəb dilində məzmun yayımlandı. Ərəb dili üçün sağdan sola oxu istiqaməti tətbiq edildi.'],
+  ['Mobil istifadə və axtarış üçün texniki baza', 'Telefon ekranına uyğun tərtibat, dilə uyğun URL-lər, səhifə metadatası və sayt xəritəsi birlikdə hazırlandı.'],
+];
+---
+<BaseLayout title={title} description={description} lang="az" image={image} imageWidth={1600} imageHeight={900}
+  pageType="WebPage" includeWorkStyles={true} breadcrumbs={[
+    { name: 'Ana səhifə', url: '/az/' }, { name: 'İşlərimiz', url: '/az/isler/' }, { name: 'Adakçı', url: '/az/isler/adakci/' },
+  ]}>
+  <Header slot="header" lang="az" />
+  <script slot="schema" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <article class="qct-work-case">
+    <header class="qct-work-case__hero">
+      <div class="container">
+        <nav class="qct-work-breadcrumb" aria-label="Səhifə yolu"><a href="/az/">Ana səhifə</a><span aria-hidden="true">/</span><a href="/az/isler/">İşlərimiz</a><span aria-hidden="true">/</span><span>Adakçı</span></nav>
+        <p class="qct-work-eyebrow">ÇOXDİLLİ MƏLUMAT SAYTI</p>
+        <h1>Adakçı: Proqramları dörd dildə təqdim edən sayt</h1>
+        <p class="qct-work-case__lead">{description}</p>
+        <div class="qct-work-case__actions">
+          <a class="qct-button qct-button--primary" href="https://adakciozha.org.tr/" target="_blank" rel="noopener noreferrer">Adakçı saytına keçin <span aria-hidden="true">↗</span></a>
+          <a class="qct-work-link" href="#layihenin-ehatesi">Layihənin əhatəsinə baxın <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </header>
+    <figure class="qct-work-case__cover container">
+      <img src={image} width="1600" height="900" alt="Adakçı saytının ana səhifəsində istifadə olunan üz qabığı şəkli" loading="eager" decoding="async" />
+      <figcaption>Adakçı saytının yayımdakı ana səhifəsində istifadə olunan şəkil.</figcaption>
+    </figure>
+    <section id="layihenin-ehatesi" class="qct-work-case__overview">
+      <div class="container qct-work-case__split">
+        <div><p class="qct-work-eyebrow">LAYİHƏNİN MƏQSƏDİ</p><h2>Oxucuya axtardığı proqramı öz dilində tapmağa kömək etmək</h2><p>Ana səhifə proqramları qısa şəkildə təqdim edir və hər birinin məlumat səhifəsinə keçid verir. Dil seçimi və mobil tərtibat bu yolu sadələşdirir.</p></div>
+        <dl class="qct-work-facts"><div><dt>Layihə növü</dt><dd>Məlumat saytı</dd></div><div><dt>Yayım dilləri</dt><dd>TR · EN · AZ · AR</dd></div><div><dt>Vəziyyət</dt><dd>İctimai sayt yayımdadır</dd></div></dl>
+      </div>
+    </section>
+    <section class="qct-work-case__work" aria-labelledby="adakci-work-title">
+      <div class="container">
+        <p class="qct-work-eyebrow">GÖRÜLƏN İŞLƏR</p><h2 id="adakci-work-title">Layihənin əsas hissələri</h2>
+        <div class="qct-work-steps">{work.map(([heading, body], index) => <article><span>0{index + 1}</span><h3>{heading}</h3><p>{body}</p></article>)}</div>
+      </div>
+    </section>
+    <section class="qct-work-case__outcome">
+      <div class="container qct-work-case__split">
+        <div><p class="qct-work-eyebrow">YAYIMDA</p><h2>Proqram məlumatları dörd dildə əlçatandır</h2></div>
+        <p>Ziyarətçi proqramlarla tanış ola və dərc edilmiş əlaqə məlumatlarını tapa bilir. Bu layihə nümunəsi yalnız ictimai məlumat saytını əhatə edir.</p>
+      </div>
+    </section>
+  </article>
+  <Footer slot="footer" lang="az" />
+</BaseLayout>

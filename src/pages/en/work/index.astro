@@ -51,6 +51,23 @@ const cases = [
       { label: 'B2B web design', href: '/en/web-design/' },
       { label: 'AI and sales automation', href: '/en/ai-automation/' }
     ]
+  },
+  {
+    name: 'Adakçı',
+    sector: 'Multilingual informational website',
+    image: '/images/work/adakci/adakci-web-deneyimi.webp',
+    imageHeight: 900,
+    alt: 'Cover artwork used on the Adakçı website homepage',
+    challenge: 'Help visitors find and understand the right programme in their own language.',
+    system: 'Separate programme pages, responsive navigation and four languages, including a right-to-left layout for Arabic.',
+    outcome: 'A public informational website available on its own domain.',
+    facts: ['Public site live', 'Four published languages', 'Responsive programme pages'],
+    caseStudyUrl: '/en/work/adakci/',
+    liveUrl: 'https://adakciozha.org.tr/',
+    relatedServices: [
+      { label: 'Website design', href: '/en/web-design/' },
+      { label: 'Search visibility', href: '/en/search-visibility/' },
+    ],
   }
 ];
 ---
@@ -80,14 +97,14 @@ const cases = [
     <div class="container">
       <div class="section-heading">
         <p class="eyebrow">Evidence before claims</p>
-        <h2>Three different business models. Three focused digital structures.</h2>
+        <h2>Different needs. A digital system designed for each one.</h2>
         <p>We describe only observable scope and live outputs. No invented performance figures or unsupported growth claims.</p>
       </div>
       <div class="qct-work-showcase__list">
         {cases.map((item, index) => (
           <article class="qct-work-showcase__card">
             <a class="qct-work-showcase__image" href={item.caseStudyUrl} aria-label={`Read the ${item.name} case study`}>
-              <img src={item.image} alt={item.alt} width="1600" height="1000" loading="lazy" decoding="async" />
+              <img src={item.image} alt={item.alt} width="1600" height={item.imageHeight ?? 1000} loading="lazy" decoding="async" />
             </a>
             <div class="qct-work-showcase__content">
               <p class="qct-work-showcase__index">0{index + 1} / {item.sector}</p>
