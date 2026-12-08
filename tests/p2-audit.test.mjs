@@ -563,9 +563,13 @@ test('the Adakçı related-services headings fit one unclipped desktop line', as
       const text = range.getBoundingClientRect();
       const box = node.getBoundingClientRect();
       const style = getComputedStyle(node);
+      // Font ink can be taller than line-height; count rendered text rows instead.
+      const tops = [];
+      for (const rect of range.getClientRects()) {
+        if (rect.width > 0 && rect.height > 0 && !tops.some(top => Math.abs(top - rect.top) < 2)) tops.push(rect.top);
+      }
       return {
-        height: text.height,
-        lineHeight: parseFloat(style.lineHeight),
+        rows: tops.length,
         contained: text.left >= box.left - 2 && text.right <= box.right + 2 && text.right <= innerWidth,
         wrapsNaturally: style.whiteSpace !== 'nowrap',
         unclipped: style.textOverflow !== 'ellipsis' && style.overflowX === 'visible',
@@ -573,13 +577,13 @@ test('the Adakçı related-services headings fit one unclipped desktop line', as
     });
     await page.evaluate(() => document.fonts.ready);
     const mobile = await measure();
-    assert.ok(mobile.wrapsNaturally && mobile.contained && mobile.height > mobile.lineHeight * 1.2,
+    assert.ok(mobile.wrapsNaturally && mobile.contained && mobile.rows > 1,
       `${path}: full heading wraps naturally on mobile: ${JSON.stringify(mobile)}`);
     for (const width of [1024, 1280, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 });
       await page.evaluate(() => document.fonts.ready);
       const desktop = await measure();
-      assert.ok(desktop.height > 0 && desktop.height <= desktop.lineHeight * 1.2 && desktop.contained && desktop.unclipped,
+      assert.ok(desktop.rows === 1 && desktop.contained && desktop.unclipped,
         `${path}: full heading fits one unclipped line at ${width}px: ${JSON.stringify(desktop)}`);
     }
   }
