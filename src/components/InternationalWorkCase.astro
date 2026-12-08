@@ -101,7 +101,7 @@ const cases = {
   adakci: {
     name: 'Adakçı',
     eyebrow: 'Multilingual informational website',
-    title: 'Adakçı: A website that explains its programmes in four languages',
+    title: 'Adakçı’s website in four languages',
     summary: 'A responsive informational website covering votive offerings, aqiqah, thanksgiving offerings and meal programmes in Turkish, English, Azerbaijani and Arabic.',
     sector: 'Social support programmes',
     image: '/images/work/adakci/adakci-web-deneyimi.webp',
@@ -139,13 +139,13 @@ const schema = {
 <BaseLayout title={`${work.name} Case Study | QCT Commerce`} description={work.summary} lang="en" image={work.image} imageWidth={1600} imageHeight={imageHeight} pageType="WebPage" breadcrumbLabel={work.name} includeWorkStyles={true} areaServed={['Türkiye']}>
   <Header slot="header" lang="en" />
   <script slot="schema" type="application/ld+json" set:html={JSON.stringify(schema)} />
-  <article class="qct-int-case">
+  <article class:list={['qct-int-case', { 'qct-int-case--adakci': isAdakci }]}>
     <header class="page-hero section qct-int-case__hero">
       <div class="container">
         <p class="qct-int-case__crumb"><a href="/en/">Home</a> / <a href="/en/work/">Work</a> / {work.name}</p>
         <p class="eyebrow">{work.eyebrow}</p>
         <h1>{work.title}</h1>
-        <p class="page-hero__lead">{work.summary}</p>
+        <p class="page-hero__lead">{isAdakci ? "A mobile-friendly guide to sacrificial offerings and meal programmes in four languages." : work.summary}</p>
         <div class="hero__actions"><a class="button button--primary" href={work.liveUrl} target="_blank" rel="noopener noreferrer">Visit live project ↗</a><a class="button button--secondary" href="#scope">Review the scope</a></div>
       </div>
     </header>
@@ -180,6 +180,11 @@ const schema = {
   .qct-int-case__crumb a { color:inherit; }
   .qct-int-case__cover { margin-top:clamp(-28px,-3vw,-54px); position:relative; z-index:2; }
   .qct-int-case__cover img { border-radius:28px; box-shadow:0 28px 80px rgba(23,21,20,.18); display:block; height:auto; width:100%; }
+  .qct-int-case--adakci .qct-int-case__cover { max-width: 840px; margin-inline: auto; }
+  @media (min-width: 1024px) {
+    .qct-int-case--adakci .qct-int-case__hero h1 { max-width: none; font-size: clamp(3rem, 4vw, 3.75rem); }
+    .qct-int-case--adakci .qct-int-case__hero .page-hero__lead { max-width: none; }
+  }
   .qct-int-case__cover figcaption { color:#6a615b; font-size:.84rem; margin-top:12px; }
   .qct-int-case__split { align-items:start; display:grid; gap:clamp(36px,7vw,96px); grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr); }
   .qct-int-case h2 { font-size:clamp(2.2rem,4vw,4rem); letter-spacing:-.045em; line-height:1; margin:.7rem 0 1.2rem; }

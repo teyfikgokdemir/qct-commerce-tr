@@ -51,13 +51,13 @@ const creativeWorkSchema = {
   <Header slot="header" lang="tr" />
   <script slot="schema" type="application/ld+json" set:html={JSON.stringify(creativeWorkSchema)} />
 
-  <article class="qct-work-case">
+  <article class:list={['qct-work-case', { 'qct-work-case--adakci': isAdakci }]}>
     <header class="qct-work-case__hero">
       <div class="container">
         <nav class="qct-work-breadcrumb" aria-label="Sayfa yolu"><a href="/">Ana sayfa</a><span aria-hidden="true">/</span><a href="/calismalar/">Çalışmalar</a><span aria-hidden="true">/</span><span>{work.name}</span></nav>
         <p class="qct-work-eyebrow">{work.eyebrow}</p>
         <h1>{work.title}</h1>
-        <p class="qct-work-case__lead">{work.summary}</p>
+        <p class="qct-work-case__lead">{work.heroDescription ?? work.summary}</p>
         <div class="qct-work-case__actions">
           <a class="qct-button qct-button--primary" href={work.liveUrl} target="_blank" rel="noopener noreferrer">{work.liveLabel} <span aria-hidden="true">↗</span></a>
           <a class="qct-work-link" href="#proje-kapsami">Proje kapsamına geçin <span aria-hidden="true">↓</span></a>
@@ -147,4 +147,10 @@ const creativeWorkSchema = {
 
 <style>
   .qct-work-steps h3:first-child { margin-top: 0; }
+  .qct-work-case--adakci .qct-work-case__cover { max-width: 840px; margin-inline: auto; }
+  .qct-work-case--adakci .qct-work-case__cover img { aspect-ratio: 16 / 9; }
+  @media (min-width: 1024px) {
+    .qct-work-case--adakci .qct-work-case__hero h1 { max-width: none; }
+    .qct-work-case--adakci .qct-work-case__lead { max-width: none; }
+  }
 </style>

@@ -14,6 +14,7 @@ export interface WorkCase {
   eyebrow: string;
   title: string;
   summary: string;
+  heroDescription?: string;
   sector: string;
   liveUrl: string;
   liveLabel: string;
@@ -182,7 +183,8 @@ export const workCases: WorkCase[] = [
     slug: 'adakci',
     name: 'Adakçı',
     eyebrow: 'Çok dilli bilgilendirme sitesi',
-    title: 'Adakçı: Programları dört dilde anlatan web sitesi',
+    title: 'Adakçı için dört dilli web sitesi',
+    heroDescription: 'Kurban ve yemek programlarını dört dilde anlatan mobil uyumlu tanıtım sitesi.',
     summary: 'Adak, akika, şükür ve yemek programlarını Türkçe, İngilizce, Azerbaycanca ve Arapça anlatan mobil uyumlu tanıtım sitesi.',
     sector: 'Sosyal destek programları',
     liveUrl: 'https://adakciozha.org.tr/',

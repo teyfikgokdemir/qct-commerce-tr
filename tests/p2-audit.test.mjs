@@ -580,11 +580,31 @@ test('the Adakçı case study is linked, localized and usable on narrow screens'
     assert.equal(await cover.evaluate(image => image.naturalWidth), 1600);
     assert.equal(await cover.evaluate(image => image.naturalHeight), 900);
     await assertNoHorizontalOverflow(page, detail);
-    const desktop = await pageFor(t, detail, { viewport: { width: 1440, height: 900 } });
-    const desktopImage = desktop.locator('main img[src="/images/work/adakci/adakci-web-deneyimi.webp"]');
-    const bounds = await desktopImage.boundingBox();
-    assert.ok(bounds && bounds.x >= 0 && bounds.x + bounds.width <= 1441,
-      `${language}: desktop case cover stays within viewport`);
+    const heroText = 'main :is(.qct-work-case__hero, .qct-int-case__hero) :is(h1, .qct-work-case__lead, .page-hero__lead)';
+    assert.equal(await page.locator(heroText).count(), 2);
+    for (const style of await page.locator(heroText).evaluateAll(nodes => nodes.map(node => getComputedStyle(node).whiteSpace))) {
+      assert.notEqual(style, 'nowrap', `${language}: mobile hero copy wraps naturally`);
+    }
+    const desktop = await pageFor(t, detail, { viewport: { width: 1280, height: 900 } });
+    for (const width of [1280, 1440, 1920]) {
+      await desktop.setViewportSize({ width, height: 900 });
+      await desktop.evaluate(() => document.fonts.ready);
+      const textLayout = await desktop.locator(heroText).evaluateAll(nodes => nodes.map(node => {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const text = range.getBoundingClientRect();
+        const box = node.getBoundingClientRect();
+        const style = getComputedStyle(node);
+        return { height: text.height, lineHeight: parseFloat(style.lineHeight), contained: text.left >= box.left - 2 && text.right <= box.right + 2 && text.right <= innerWidth, noClip: style.textOverflow !== 'ellipsis' && style.overflowX === 'visible' };
+      }));
+      assert.equal(textLayout.length, 2);
+      assert.ok(textLayout.every(({ height, lineHeight, contained, noClip }) => height > 0 && height <= lineHeight * 1.2 && contained && noClip),
+        `${language}: heading and description fit one unclipped line at ${width}px: ${JSON.stringify(textLayout)}`);
+      const desktopImage = desktop.locator('main img[src="/images/work/adakci/adakci-web-deneyimi.webp"]');
+      const bounds = await desktopImage.boundingBox();
+      assert.ok(bounds && bounds.width <= 841 && bounds.x >= 0 && bounds.x + bounds.width <= width + 1,
+        `${language}: compact cover stays within viewport at ${width}px`);
+    }
   }
 });
 

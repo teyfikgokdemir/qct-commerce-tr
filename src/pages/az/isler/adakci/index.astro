@@ -25,13 +25,13 @@ const work = [
   ]}>
   <Header slot="header" lang="az" />
   <script slot="schema" type="application/ld+json" set:html={JSON.stringify(schema)} />
-  <article class="qct-work-case">
+  <article class="qct-work-case qct-work-case--adakci">
     <header class="qct-work-case__hero">
       <div class="container">
         <nav class="qct-work-breadcrumb" aria-label="Səhifə yolu"><a href="/az/">Ana səhifə</a><span aria-hidden="true">/</span><a href="/az/isler/">İşlərimiz</a><span aria-hidden="true">/</span><span>Adakçı</span></nav>
         <p class="qct-work-eyebrow">ÇOXDİLLİ MƏLUMAT SAYTI</p>
-        <h1>Adakçı: Proqramları dörd dildə təqdim edən sayt</h1>
-        <p class="qct-work-case__lead">{description}</p>
+        <h1>Adakçı üçün dörddilli veb-sayt</h1>
+        <p class="qct-work-case__lead">Qurban və yemək proqramlarını dörd dildə təqdim edən, mobil cihazlara uyğun sayt.</p>
         <div class="qct-work-case__actions">
           <a class="qct-button qct-button--primary" href="https://adakciozha.org.tr/" target="_blank" rel="noopener noreferrer">Adakçı saytına keçin <span aria-hidden="true">↗</span></a>
           <a class="qct-work-link" href="#layihenin-ehatesi">Layihənin əhatəsinə baxın <span aria-hidden="true">↓</span></a>
@@ -66,4 +66,10 @@ const work = [
 
 <style>
   .qct-work-steps h3:first-child { margin-top: 0; }
+  .qct-work-case--adakci .qct-work-case__cover { max-width: 840px; margin-inline: auto; }
+  .qct-work-case--adakci .qct-work-case__cover img { aspect-ratio: 16 / 9; }
+  @media (min-width: 1024px) {
+    .qct-work-case--adakci .qct-work-case__hero h1 { max-width: none; }
+    .qct-work-case--adakci .qct-work-case__lead { max-width: none; }
+  }
 </style>
