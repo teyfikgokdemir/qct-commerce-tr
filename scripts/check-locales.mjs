@@ -21,7 +21,7 @@ const ogLocale = { tr: 'tr_TR', en: 'en_US', az: 'az_AZ' };
 // Proper names remain unchanged in English. This is a regression heuristic,
 // not a general language detector; also catch common Turkish words without accents.
 const turkish = value => /[ıİşŞğĞçÇöÖüÜ]|\b(?:ne kadar|veya|fiyat|fiyatlar|hizmetler|sayfa|teklif al|hemen|nedir|gizlilik|urun|baslangic)\b/i.test(
-  value.replace(/Türkiye|TÜRKİYE|Teyfik Gökdemir|ÇiçekSepeti/gu, '')
+  value.replace(/Türkiye|TÜRKİYE|Teyfik Gökdemir|ÇiçekSepeti|(?<!\p{L})Adakçı(?!\p{L})/gu, '')
 );
 
 if (!fs.existsSync(path.join(DIST, 'sitemap-index.xml'))) {
