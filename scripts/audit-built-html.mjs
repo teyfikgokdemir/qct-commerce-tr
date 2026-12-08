@@ -99,7 +99,7 @@ const servicePaths = new Set([
   '/meta-reklamlari/', '/yapay-zeka-otomasyonlari/',
 ]);
 const workCasePaths = new Set([
-  '/calismalar/headwear/', '/calismalar/misima/', '/calismalar/artman/',
+  '/calismalar/headwear/', '/calismalar/misima/', '/calismalar/artman/', '/calismalar/adakci/',
 ]);
 
 function registerUnique(map, value, file, label) {
@@ -264,16 +264,18 @@ for (const file of htmlFiles) {
         errors.push(`${file}: case page must emit exactly one CreativeWork node.`);
       } else {
         const creativeWork = creativeWorkNodes[0];
-        if (creativeWork.creator?.name !== 'QCT Studio' || creativeWork.provider?.name !== 'QCT Studio') {
-          errors.push(`${file}: CreativeWork creator and provider must identify QCT Studio.`);
+        const attribution = expectedPath === '/calismalar/adakci/' ? 'QCT Commerce' : 'QCT Studio';
+        if (creativeWork.creator?.name !== attribution || creativeWork.provider?.name !== attribution) {
+          errors.push(`${file}: CreativeWork creator and provider must identify ${attribution}.`);
         }
         if (creativeWork.mainEntityOfPage?.['@id'] !== `${expectedCanonical}#webpage`) {
           errors.push(`${file}: CreativeWork must reference the current WebPage node.`);
         }
       }
-      if (!html.includes('Bu çalışma QCT Studio ağı kapsamında gerçekleştirilmiştir.')) {
-        errors.push(`${file}: visible QCT Studio source note is missing.`);
-      }
+      const sourceNote = expectedPath === '/calismalar/adakci/'
+        ? 'Bu vaka çalışması Adakçı’nın yayımlanan bilgilendirme sitesini kapsar.'
+        : 'Bu çalışma QCT Studio ağı kapsamında gerçekleştirilmiştir.';
+      if (!html.includes(sourceNote)) errors.push(`${file}: visible project source note is missing.`);
 
       const projectImages = tags(html, 'img').filter((tag) => attribute(tag, 'src')?.startsWith('/images/work/'));
       if (projectImages.length !== 1) {
@@ -299,8 +301,9 @@ for (const file of htmlFiles) {
 
     const itemListNodes = nodes.filter((node) => node['@type'] === 'ItemList');
     if (expectedPath === '/calismalar/') {
-      if (itemListNodes.length !== 1 || itemListNodes[0].numberOfItems !== 3 || itemListNodes[0].itemListElement?.length !== 3) {
-        errors.push(`${file}: work collection must emit one ItemList matching the three visible projects.`);
+      const expectedCount = workCasePaths.size;
+      if (itemListNodes.length !== 1 || itemListNodes[0].numberOfItems !== expectedCount || itemListNodes[0].itemListElement?.length !== expectedCount) {
+        errors.push(`${file}: work collection must emit one ItemList matching its ${expectedCount} published projects.`);
       }
     } else if (itemListNodes.length) {
       errors.push(`${file}: ItemList schema is only allowed on the work collection page.`);

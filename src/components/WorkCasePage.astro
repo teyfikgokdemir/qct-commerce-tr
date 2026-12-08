@@ -16,7 +16,7 @@ const seo = getPageSeo(seoKey);
 const siteUrl = 'https://qctcommerce.com';
 const canonical = `${siteUrl}/calismalar/${work.slug}/`;
 const isAdakci = work.slug === 'adakci';
-const commerce = { '@id': `${siteUrl}/#organization` };
+const commerce = { '@id': `${siteUrl}/#organization`, name: 'QCT Commerce' };
 const studio = { '@type': 'Organization', '@id': 'https://qctstudio.com/#organization', name: 'QCT Studio', url: 'https://qctstudio.com' };
 const creativeWorkSchema = {
   '@context': 'https://schema.org',
