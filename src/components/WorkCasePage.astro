@@ -101,7 +101,7 @@ const creativeWorkSchema = {
         <p class="qct-work-eyebrow">YAPILAN ÇALIŞMALAR</p>
         <h2 id="qct-work-done-title">Dijital kapsamın temel parçaları</h2>
         <div class="qct-work-steps">
-          {work.work.map((item, index) => <article><span>0{index + 1}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}
+          {work.work.map((item, index) => <article>{!isAdakci && <span>0{index + 1}</span>}<h3>{item.title}</h3><p>{item.text}</p></article>)}
         </div>
       </div>
     </section>
@@ -144,3 +144,7 @@ const creativeWorkSchema = {
 
   <Footer slot="footer" lang="tr" />
 </BaseLayout>
+
+<style>
+  .qct-work-steps h3:first-child { margin-top: 0; }
+</style>

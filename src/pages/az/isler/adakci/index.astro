@@ -51,7 +51,7 @@ const work = [
     <section class="qct-work-case__work" aria-labelledby="adakci-work-title">
       <div class="container">
         <p class="qct-work-eyebrow">GÖRÜLƏN İŞLƏR</p><h2 id="adakci-work-title">Layihənin əsas hissələri</h2>
-        <div class="qct-work-steps">{work.map(([heading, body], index) => <article><span>0{index + 1}</span><h3>{heading}</h3><p>{body}</p></article>)}</div>
+        <div class="qct-work-steps">{work.map(([heading, body]) => <article><h3>{heading}</h3><p>{body}</p></article>)}</div>
       </div>
     </section>
     <section class="qct-work-case__outcome">
@@ -63,3 +63,7 @@ const work = [
   </article>
   <Footer slot="footer" lang="az" />
 </BaseLayout>
+
+<style>
+  .qct-work-steps h3:first-child { margin-top: 0; }
+</style>

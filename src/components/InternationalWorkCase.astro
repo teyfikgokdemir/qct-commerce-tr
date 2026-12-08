@@ -158,7 +158,7 @@ const schema = {
 
     <section class="section qct-int-case__section"><div class="container qct-int-case__split"><div><p class="eyebrow">System approach</p><h2>{work.approachTitle}</h2><p>{work.approachText}</p></div><p class="qct-int-case__note">{isAdakci ? 'This case study describes the published informational website.' : 'This project was delivered within the QCT Studio network. Only observable digital scope and live outputs are described here.'}</p></div></section>
 
-    <section class="section qct-int-case__work"><div class="container"><p class="eyebrow">Work delivered</p><h2>Core parts of the digital scope</h2><div class="qct-int-case__grid">{work.work.map(([title,text], index) => <article><span>0{index + 1}</span><h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
+    <section class="section qct-int-case__work"><div class="container"><p class="eyebrow">Work delivered</p><h2>Core parts of the digital scope</h2><div class="qct-int-case__grid">{work.work.map(([title,text], index) => <article>{!isAdakci && <span>0{index + 1}</span>}<h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
 
     {work.mobile.length > 0 && (<section class="section qct-int-case__mobile"><div class="container"><div class="section-heading"><p class="eyebrow">Mobile proof</p><h2>Real screens from the published mobile experience.</h2><p>These captures show how the live system behaves on a phone without using speculative device mock-ups.</p></div><div class="qct-int-case__mobile-grid">{work.mobile.map(([src, alt, caption]) => <figure><div class="qct-int-case__phone"><img src={src} alt={alt} width="946" height="2048" loading="lazy" decoding="async" /></div><figcaption>{caption}</figcaption></figure>)}</div></div></section>)}
 
@@ -198,6 +198,7 @@ const schema = {
   .qct-int-case__grid article { background:#fffaf5; min-height:260px; padding:clamp(24px,4vw,42px); }
   .qct-int-case__grid span { color:#002fa7; font-size:.78rem; font-weight:900; letter-spacing:.12em; }
   .qct-int-case__grid h3 { font-size:1.45rem; margin:34px 0 12px; }
+  .qct-int-case__grid h3:first-child { margin-top: 0; }
   .qct-int-case__grid p { color:#655d58; line-height:1.7; }
   .qct-int-case__mobile { background:#171514; color:#fffaf5; }
   .qct-int-case__mobile .section-heading { margin-bottom:40px; }

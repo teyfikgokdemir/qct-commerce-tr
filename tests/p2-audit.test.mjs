@@ -568,6 +568,11 @@ test('the Adakçı case study is linked, localized and usable on narrow screens'
     const link = page.locator('main a[href="https://adakciozha.org.tr/"]');
     assert.equal(await link.count(), 1, `${detail}: live site link`);
     assert.equal(await link.isVisible(), true);
+    const steps = page.locator('main :is(.qct-work-steps, .qct-int-case__grid) > article');
+    assert.equal(await steps.count(), 3, `${detail}: all case steps preserved`);
+    assert.equal(await steps.locator('h3').count(), 3, `${detail}: all step headings preserved`);
+    assert.equal(await steps.locator('p').count(), 3, `${detail}: all step text preserved`);
+    assert.equal(await steps.locator(':scope > span').count(), 0, `${detail}: decorative step numbers removed`);
     const cover = page.locator('main img[src="/images/work/adakci/adakci-web-deneyimi.webp"]');
     assert.equal(await cover.count(), 1);
     await cover.scrollIntoViewIfNeeded();
