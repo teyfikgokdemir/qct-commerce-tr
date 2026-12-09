@@ -297,7 +297,7 @@ test('platform-prefilled quote records exactly one completed interaction without
   assert.ok((await message(page)).includes('Shopify'));
 });
 
-test('valid project brief emits one lead sequence after validation', async t => {
+test('valid project brief opens one WhatsApp chat and never reports an unconfirmed lead', async t => {
   const page = await pageFor(t, '/iletisim/');
   await page.waitForFunction(() => typeof window.qctTrackEvent === 'function');
   await page.evaluate(() => {
@@ -327,7 +327,7 @@ test('valid project brief emits one lead sequence after validation', async t => 
   await form.evaluate((element) => element.requestSubmit());
 
   const events = await completionEvents();
-  assert.deepEqual(events.map((event) => event.name), completionNames);
+  assert.deepEqual(events.map((event) => event.name), ['whatsapp_click'], 'A prepared chat is a click, not a submitted lead');
   for (const event of events) assert.deepEqual(event.params, { form_name: 'project_brief' });
 
   const opens = await page.evaluate(() => window.__briefTestOpens);
