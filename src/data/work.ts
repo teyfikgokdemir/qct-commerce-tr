@@ -9,11 +9,12 @@ export interface WorkItem {
 }
 
 export interface WorkCase {
-  slug: 'headwear' | 'misima' | 'artman';
+  slug: 'headwear' | 'misima' | 'artman' | 'adakci';
   name: string;
   eyebrow: string;
   title: string;
   summary: string;
+  heroDescription?: string;
   sector: string;
   liveUrl: string;
   liveLabel: string;
@@ -22,6 +23,7 @@ export interface WorkCase {
     width: number;
     height: number;
     alt: string;
+    caption?: string;
   };
   need: {
     title: string;
@@ -176,6 +178,29 @@ export const workCases: WorkCase[] = [
       { label: 'SEO, GEO, AEO ve AIO', href: '/seo-geo/' },
       { label: 'WhatsApp satış sistemleri', href: '/whatsapp-satis/' },
     ],
+  },
+  {
+    slug: 'adakci',
+    name: 'Adakçı',
+    eyebrow: 'Çok dilli bilgilendirme sitesi',
+    title: 'Adakçı için dört dilli web sitesi',
+    heroDescription: 'Kurban ve yemek programlarını dört dilde anlatan mobil uyumlu tanıtım sitesi.',
+    summary: 'Adak, akika, şükür ve yemek programlarını Türkçe, İngilizce, Azerbaycanca ve Arapça anlatan mobil uyumlu tanıtım sitesi.',
+    sector: 'Sosyal destek programları',
+    liveUrl: 'https://adakciozha.org.tr/',
+    liveLabel: 'Adakçı sitesini ziyaret edin',
+    image: { src: '/images/work/adakci/adakci-web-deneyimi.webp', width: 1600, height: 900, alt: 'Adakçı sitesinin ana sayfa kapak görseli', caption: 'Adakçı’nın canlı ana sayfasında kullanılan kapak görseli.' },
+    need: { title: 'Ziyaretçinin aradığı programı kendi dilinde bulması', text: 'Adak, akika, şükür ve yemek programları arasındaki farkın kolayca anlaşılması ve ilgili bilgilere kısa yoldan ulaşılması gerekiyordu.' },
+    approach: { title: 'Gezinmenin odağına programları koymak', text: 'Ana sayfa programları tanıtıyor ve ayrıntı sayfalarına yönlendiriyor. Dil geçişleri ve mobil yerleşim, bu yapıyı farklı cihazlarda erişilebilir kılıyor.' },
+    work: [
+      { title: 'Program sayfaları', text: 'Adak, akika, şükür ve yemek programları ayrı, açıkça etiketlenmiş sayfalarda sunuldu.' },
+      { title: 'Dört yayın dili', text: 'Türkçe, İngilizce, Azerbaycanca ve Arapça içerikler yayınlandı; Arapça için sağdan sola okuma düzeni uygulandı.' },
+      { title: 'Mobil ve teknik arama temeli', text: 'Mobil yerleşim, dile özgü URL’ler, sayfa üstverileri ve site haritası birlikte ele alındı.' },
+    ],
+    outputs: ['Canlı bilgilendirme sitesi', 'Dört dilde program sayfaları ve gezinme', 'Mobil ve masaüstü arayüzü'],
+    facts: [{ label: 'Proje türü', value: 'Bilgilendirme sitesi' }, { label: 'Dil kapsamı', value: 'TR · EN · AZ · AR' }, { label: 'Durum', value: 'Canlı tanıtım sitesi' }],
+    outcome: { title: 'Program bilgileri dört dilde yayında', text: 'Ziyaretçi programları inceleyebiliyor ve yayımlanmış iletişim bilgilerine ulaşabiliyor. Bu vaka çalışması yalnızca yayındaki bilgilendirme sitesini kapsıyor.' },
+    services: [{ label: 'Web tasarım', href: '/web-tasarim/' }, { label: 'SEO, GEO, AEO ve AIO', href: '/seo-geo/' }],
   },
 ];
 

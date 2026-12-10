@@ -547,3 +547,105 @@ for (const path of ['/pazaryeri-kurulumu/', '/amazon-turkiye-magaza-kurulumu/', 
     assert.equal(await page.locator('.marketplace-channel-track').evaluate(el => getComputedStyle(el).animationName), 'none');
   });
 }
+
+test('the Adakçı related-services headings fit one unclipped desktop line', async t => {
+  const scenarios = [
+    ['/calismalar/adakci/', '#qct-work-related-title', 'Benzer bir dijital ihtiyaca nereden başlanabilir?'],
+    ['/en/work/adakci/', '.qct-int-case__related h2', 'Start from the commercial constraint, not the platform.'],
+  ];
+  for (const [path, selector, wording] of scenarios) {
+    const page = await pageFor(t, path, { viewport: { width: 390, height: 844 } });
+    const heading = page.locator(selector);
+    assert.equal(await heading.textContent(), wording);
+    const measure = () => heading.evaluate(node => {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const text = range.getBoundingClientRect();
+      const box = node.getBoundingClientRect();
+      const style = getComputedStyle(node);
+      // Font ink can be taller than line-height; count rendered text rows instead.
+      const tops = [];
+      for (const rect of range.getClientRects()) {
+        if (rect.width > 0 && rect.height > 0 && !tops.some(top => Math.abs(top - rect.top) < 2)) tops.push(rect.top);
+      }
+      return {
+        rows: tops.length,
+        contained: text.left >= box.left - 2 && text.right <= box.right + 2 && text.right <= innerWidth,
+        wrapsNaturally: style.whiteSpace !== 'nowrap',
+        unclipped: style.textOverflow !== 'ellipsis' && style.overflowX === 'visible',
+      };
+    });
+    await page.evaluate(() => document.fonts.ready);
+    const mobile = await measure();
+    assert.ok(mobile.wrapsNaturally && mobile.contained && mobile.rows > 1,
+      `${path}: full heading wraps naturally on mobile: ${JSON.stringify(mobile)}`);
+    for (const width of [1024, 1280, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.evaluate(() => document.fonts.ready);
+      const desktop = await measure();
+      assert.ok(desktop.rows === 1 && desktop.contained && desktop.unclipped,
+        `${path}: full heading fits one unclipped line at ${width}px: ${JSON.stringify(desktop)}`);
+    }
+  }
+});
+
+test('the Adakçı case study is linked, localized and usable on narrow screens', async t => {
+  const routes = [
+    ['/calismalar/', '/calismalar/adakci/', 'tr-TR'],
+    ['/en/work/', '/en/work/adakci/', 'en'],
+    ['/az/isler/', '/az/isler/adakci/', 'az-AZ'],
+  ];
+  for (const [index, detail, language] of routes) {
+    const listing = await pageFor(t, index, { viewport: { width: 390, height: 844 } });
+    const card = listing.locator(`main a[href="${detail}"]`).first();
+    assert.equal(await card.isVisible(), true, `${index}: discoverable project card`);
+    await assertNoHorizontalOverflow(listing, index);
+    const page = await pageFor(t, detail, { viewport: { width: 390, height: 844 } });
+    assert.match(await page.locator('main h1').textContent(), /Adakçı/);
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), `https://qctcommerce.com${detail}`);
+    for (const [, alternate, hreflang] of routes) {
+      assert.equal(await page.locator(`link[rel="alternate"][hreflang="${hreflang}"]`).getAttribute('href'), `https://qctcommerce.com${alternate}`);
+    }
+    const link = page.locator('main a[href="https://adakciozha.org.tr/"]');
+    assert.equal(await link.count(), 1, `${detail}: live site link`);
+    assert.equal(await link.isVisible(), true);
+    const steps = page.locator('main :is(.qct-work-steps, .qct-int-case__grid) > article');
+    assert.equal(await steps.count(), 3, `${detail}: all case steps preserved`);
+    assert.equal(await steps.locator('h3').count(), 3, `${detail}: all step headings preserved`);
+    assert.equal(await steps.locator('p').count(), 3, `${detail}: all step text preserved`);
+    assert.equal(await steps.locator(':scope > span').count(), 0, `${detail}: decorative step numbers removed`);
+    const cover = page.locator('main img[src="/images/work/adakci/adakci-web-deneyimi.webp"]');
+    assert.equal(await cover.count(), 1);
+    await cover.scrollIntoViewIfNeeded();
+    await cover.evaluate(image => image.decode());
+    assert.equal(await cover.evaluate(image => image.naturalWidth), 1600);
+    assert.equal(await cover.evaluate(image => image.naturalHeight), 900);
+    await assertNoHorizontalOverflow(page, detail);
+    const heroText = 'main :is(.qct-work-case__hero, .qct-int-case__hero) :is(h1, .qct-work-case__lead, .page-hero__lead)';
+    assert.equal(await page.locator(heroText).count(), 2);
+    for (const style of await page.locator(heroText).evaluateAll(nodes => nodes.map(node => getComputedStyle(node).whiteSpace))) {
+      assert.notEqual(style, 'nowrap', `${language}: mobile hero copy wraps naturally`);
+    }
+    const desktop = await pageFor(t, detail, { viewport: { width: 1280, height: 900 } });
+    for (const width of [1280, 1440, 1920]) {
+      await desktop.setViewportSize({ width, height: 900 });
+      await desktop.evaluate(() => document.fonts.ready);
+      const textLayout = await desktop.locator(heroText).evaluateAll(nodes => nodes.map(node => {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const text = range.getBoundingClientRect();
+        const box = node.getBoundingClientRect();
+        const style = getComputedStyle(node);
+        return { height: text.height, lineHeight: parseFloat(style.lineHeight), contained: text.left >= box.left - 2 && text.right <= box.right + 2 && text.right <= innerWidth, noClip: style.textOverflow !== 'ellipsis' && style.overflowX === 'visible' };
+      }));
+      assert.equal(textLayout.length, 2);
+      assert.ok(textLayout.every(({ height, lineHeight, contained, noClip }) => height > 0 && height <= lineHeight * 1.2 && contained && noClip),
+        `${language}: heading and description fit one unclipped line at ${width}px: ${JSON.stringify(textLayout)}`);
+      const desktopImage = desktop.locator('main img[src="/images/work/adakci/adakci-web-deneyimi.webp"]');
+      const bounds = await desktopImage.boundingBox();
+      assert.ok(bounds && bounds.width <= 841 && bounds.x >= 0 && bounds.x + bounds.width <= width + 1,
+        `${language}: compact cover stays within viewport at ${width}px`);
+    }
+  }
+});
+

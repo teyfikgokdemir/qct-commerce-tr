@@ -6,7 +6,7 @@ export type SeoPage =
   | 'blog-google-not-visible' | 'blog-chatgpt-visibility' | 'blog-dynamic-seo-2026' | 'blog-chatgpt-ads-2026' | 'blog-chatgpt-searchbot-2026' | 'blog-multimodal-search-2026' | 'blog-web-pricing-2026'
   | 'blog-ikas-shopify-2026' | 'blog-mobile-ecommerce-conversion' | 'blog-ikas-cost-2026' | 'blog-marketplace-commission-2026'
   | 'blog-shopify-pos-tr-2026' | 'blog-micro-export-etgb-2026' | 'blog-b2b-wholesale-portal-2026'
-  | 'work' | 'work-headwear' | 'work-misima' | 'work-artman';
+  | 'work' | 'work-headwear' | 'work-misima' | 'work-artman' | 'work-adakci';
 
 interface SeoEntry { title: string; description: string; }
 
@@ -46,6 +46,7 @@ const seo: Record<SeoPage, SeoEntry> = {
   work: { title: 'Seçili Web ve E-ticaret Çalışmaları — QCT Commerce', description: 'QCT ekosistemi kapsamında gerçekleştirilen seçili web, e-ticaret ve dijital deneyim çalışmalarını doğrulanabilir kapsam ve çıktılarıyla inceleyin.' },
   'work-headwear': { title: 'HEADWEAR E-ticaret Vaka Çalışması — QCT Commerce', description: 'HEADWEAR için ürün keşfi, çok dilli mağaza yapısı, mobil alışveriş ve teknik arama temellerini birleştiren e-ticaret çalışmasını inceleyin.' },
   'work-misima': { title: 'Misima Group Web Vaka Çalışması — QCT Commerce', description: 'Misima Group için web stratejisi, bilgi mimarisi, arayüz tasarımı ve geliştirmeyi birleştiren kurumsal dijital deneyimi inceleyin.' },
+  'work-adakci': { title: 'Adakçı Çok Dilli Web Sitesi | QCT Commerce', description: 'Adakçı’nın dört dilde program bilgileri sunan mobil uyumlu tanıtım sitesinin proje kapsamını ve canlı yayını inceleyin.' },
   'work-artman': { title: 'Artman Group Web Vaka Çalışması — QCT Commerce', description: 'Artman Group’un geniş kurumsal hizmet portföyünü açık kategoriler, güven içeriği ve iletişim yollarıyla düzenleyen web çalışmasını inceleyin.' },
 };
 

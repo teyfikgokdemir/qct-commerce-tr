@@ -46,6 +46,7 @@ const servicePaths = new Set([
   '/yeni-nesil-web-altyapisi/', '/en/next-generation-web-foundation/', '/az/yeni-nesil-veb-infrastrukturu/',
 ]);
 const caseStudyPaths = new Set([
+  '/calismalar/adakci/', '/en/work/adakci/', '/az/isler/adakci/',
   '/calismalar/headwear/', '/calismalar/misima/', '/calismalar/artman/',
   '/en/work/headwear/', '/en/work/misima/', '/en/work/artman/',
   '/az/isler/headwear/', '/az/isler/misima/', '/az/isler/artman/',

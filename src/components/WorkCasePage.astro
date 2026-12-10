@@ -15,6 +15,8 @@ const { work, seoKey } = Astro.props;
 const seo = getPageSeo(seoKey);
 const siteUrl = 'https://qctcommerce.com';
 const canonical = `${siteUrl}/calismalar/${work.slug}/`;
+const isAdakci = work.slug === 'adakci';
+const commerce = { '@id': `${siteUrl}/#organization`, name: 'QCT Commerce' };
 const studio = { '@type': 'Organization', '@id': 'https://qctstudio.com/#organization', name: 'QCT Studio', url: 'https://qctstudio.com' };
 const creativeWorkSchema = {
   '@context': 'https://schema.org',
@@ -26,8 +28,8 @@ const creativeWorkSchema = {
   inLanguage: 'tr-TR',
   image: `${siteUrl}${work.image.src}`,
   about: work.sector,
-  creator: studio,
-  provider: studio,
+  creator: isAdakci ? commerce : studio,
+  provider: isAdakci ? commerce : studio,
   mainEntityOfPage: { '@id': `${canonical}#webpage` },
 };
 ---
@@ -49,13 +51,13 @@ const creativeWorkSchema = {
   <Header slot="header" lang="tr" />
   <script slot="schema" type="application/ld+json" set:html={JSON.stringify(creativeWorkSchema)} />
 
-  <article class="qct-work-case">
+  <article class:list={['qct-work-case', { 'qct-work-case--adakci': isAdakci }]}>
     <header class="qct-work-case__hero">
       <div class="container">
         <nav class="qct-work-breadcrumb" aria-label="Sayfa yolu"><a href="/">Ana sayfa</a><span aria-hidden="true">/</span><a href="/calismalar/">Çalışmalar</a><span aria-hidden="true">/</span><span>{work.name}</span></nav>
         <p class="qct-work-eyebrow">{work.eyebrow}</p>
         <h1>{work.title}</h1>
-        <p class="qct-work-case__lead">{work.summary}</p>
+        <p class="qct-work-case__lead">{work.heroDescription ?? work.summary}</p>
         <div class="qct-work-case__actions">
           <a class="qct-button qct-button--primary" href={work.liveUrl} target="_blank" rel="noopener noreferrer">{work.liveLabel} <span aria-hidden="true">↗</span></a>
           <a class="qct-work-link" href="#proje-kapsami">Proje kapsamına geçin <span aria-hidden="true">↓</span></a>
@@ -65,7 +67,7 @@ const creativeWorkSchema = {
 
     <figure class="qct-work-case__cover container">
       <img src={work.image.src} width={work.image.width} height={work.image.height} alt={work.image.alt} loading="eager" decoding="async" />
-      <figcaption>{work.name} — canlı web deneyiminden güncel görünüm.</figcaption>
+      <figcaption>{work.image.caption ?? `${work.name} — canlı web deneyiminden güncel görünüm.`}</figcaption>
     </figure>
 
     <section id="proje-kapsami" class="qct-work-case__overview">
@@ -84,11 +86,13 @@ const creativeWorkSchema = {
     <section class="qct-work-case__approach">
       <div class="container qct-work-case__split">
         <div>
-          <p class="qct-work-eyebrow">QCT STUDIO YAKLAŞIMI</p>
+          <p class="qct-work-eyebrow">{isAdakci ? 'QCT COMMERCE YAKLAŞIMI' : 'QCT STUDIO YAKLAŞIMI'}</p>
           <h2>{work.approach.title}</h2>
           <p>{work.approach.text}</p>
         </div>
-        <p class="qct-work-source-note">Bu çalışma QCT Studio ağı kapsamında gerçekleştirilmiştir.<br />Sayfada yalnızca projenin web, e-ticaret ve dijital deneyim kapsamı ele alınır.</p>
+        {isAdakci
+          ? <p class="qct-work-source-note">Bu vaka çalışması Adakçı’nın yayımlanan bilgilendirme sitesini kapsar.</p>
+          : <p class="qct-work-source-note">Bu çalışma QCT Studio ağı kapsamında gerçekleştirilmiştir.<br />Sayfada yalnızca projenin web, e-ticaret ve dijital deneyim kapsamı ele alınır.</p>}
       </div>
     </section>
 
@@ -97,7 +101,7 @@ const creativeWorkSchema = {
         <p class="qct-work-eyebrow">YAPILAN ÇALIŞMALAR</p>
         <h2 id="qct-work-done-title">Dijital kapsamın temel parçaları</h2>
         <div class="qct-work-steps">
-          {work.work.map((item, index) => <article><span>0{index + 1}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}
+          {work.work.map((item, index) => <article>{!isAdakci && <span>0{index + 1}</span>}<h3>{item.title}</h3><p>{item.text}</p></article>)}
         </div>
       </div>
     </section>
@@ -140,3 +144,14 @@ const creativeWorkSchema = {
 
   <Footer slot="footer" lang="tr" />
 </BaseLayout>
+
+<style>
+  .qct-work-steps h3:first-child { margin-top: 0; }
+  .qct-work-case--adakci .qct-work-case__cover { max-width: 840px; margin-inline: auto; }
+  .qct-work-case--adakci .qct-work-case__cover img { aspect-ratio: 16 / 9; }
+  @media (min-width: 1024px) {
+    .qct-work-case--adakci .qct-work-case__hero h1 { max-width: none; }
+    .qct-work-case--adakci .qct-work-case__lead { max-width: none; }
+    .qct-work-case--adakci #qct-work-related-title { max-width: none; text-wrap: wrap; }
+  }
+</style>

@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 
-type Slug = 'headwear' | 'misima' | 'artman';
+type Slug = 'headwear' | 'misima' | 'artman' | 'adakci';
 interface Props { slug: Slug; }
 const { slug } = Astro.props;
 
@@ -97,10 +97,38 @@ const cases = {
       ['/images/work/mobile/artman-mobile-home.webp', 'Artman Group mobile homepage presenting the corporate offer, primary actions and proof points', 'Homepage and enquiry actions'],
       ['/images/work/mobile/artman-mobile-services.webp', 'Artman Group mobile service page showing searchable service categories and detailed scope', 'Service discovery structure']
     ]
-  }
+  },
+  adakci: {
+    name: 'Adakçı',
+    eyebrow: 'Multilingual informational website',
+    title: 'Adakçı’s website in four languages',
+    summary: 'A responsive informational website covering votive offerings, aqiqah, thanksgiving offerings and meal programmes in Turkish, English, Azerbaijani and Arabic.',
+    sector: 'Social support programmes',
+    image: '/images/work/adakci/adakci-web-deneyimi.webp',
+    alt: 'Cover artwork used on the Adakçı website homepage',
+    liveUrl: 'https://adakciozha.org.tr/',
+    needTitle: 'Help visitors find the programme they came to learn about.',
+    needText: 'Visitors needed to find the right programme and understand what it involves in their own language.',
+    constraints: ['Four published languages', 'Right-to-left layout for Arabic', 'Responsive navigation', 'Public informational launch'],
+    approachTitle: 'Organise navigation around the programmes.',
+    approachText: 'The homepage introduces each programme and links to its details. The language structure and layouts keep information easy to find on a phone or desktop.',
+    work: [
+      ['Programme pages', 'Votive offerings, aqiqah, thanksgiving offerings and meal programmes have their own clearly labelled pages.'],
+      ['Four published languages', 'The website supports Turkish, English, Azerbaijani and Arabic, with a right-to-left layout for Arabic.'],
+      ['Search and sharing basics', 'Language-specific URLs, page metadata and a sitemap help visitors and search engines find the published content.'],
+    ],
+    outputs: ['Public informational website', 'Programme pages and navigation in four languages', 'Responsive layouts for mobile and desktop'],
+    facts: [['Project type', 'Informational website'], ['Published languages', 'TR · EN · AZ · AR'], ['Status', 'Public site live']],
+    outcomeTitle: 'Programme information is live in four languages.',
+    outcomeText: 'Visitors can read about the programmes and find published contact information. This case study covers the public informational website only.',
+    services: [['Website design', '/en/web-design/'], ['Search visibility', '/en/search-visibility/']],
+    mobile: [],
+  },
 } as const;
 
 const work = cases[slug];
+const isAdakci = slug === 'adakci';
+const imageHeight = isAdakci ? 900 : 1000;
 const canonical = `https://qctcommerce.com/en/work/${slug}/`;
 const schema = {
   '@context': 'https://schema.org', '@type': 'CreativeWork', '@id': `${canonical}#project`, url: canonical,
@@ -108,31 +136,31 @@ const schema = {
   about: work.sector, creator: { '@id': 'https://qctcommerce.com/#organization' }, mainEntityOfPage: { '@id': `${canonical}#webpage` }
 };
 ---
-<BaseLayout title={`${work.name} Case Study | QCT Commerce`} description={work.summary} lang="en" image={work.image} imageWidth={1600} imageHeight={1000} pageType="WebPage" breadcrumbLabel={work.name} includeWorkStyles={true} areaServed={['Türkiye']}>
+<BaseLayout title={`${work.name} Case Study | QCT Commerce`} description={work.summary} lang="en" image={work.image} imageWidth={1600} imageHeight={imageHeight} pageType="WebPage" breadcrumbLabel={work.name} includeWorkStyles={true} areaServed={['Türkiye']}>
   <Header slot="header" lang="en" />
   <script slot="schema" type="application/ld+json" set:html={JSON.stringify(schema)} />
-  <article class="qct-int-case">
+  <article class:list={['qct-int-case', { 'qct-int-case--adakci': isAdakci }]}>
     <header class="page-hero section qct-int-case__hero">
       <div class="container">
         <p class="qct-int-case__crumb"><a href="/en/">Home</a> / <a href="/en/work/">Work</a> / {work.name}</p>
         <p class="eyebrow">{work.eyebrow}</p>
         <h1>{work.title}</h1>
-        <p class="page-hero__lead">{work.summary}</p>
+        <p class="page-hero__lead">{isAdakci ? "A mobile-friendly guide to sacrificial offerings and meal programmes in four languages." : work.summary}</p>
         <div class="hero__actions"><a class="button button--primary" href={work.liveUrl} target="_blank" rel="noopener noreferrer">Visit live project ↗</a><a class="button button--secondary" href="#scope">Review the scope</a></div>
       </div>
     </header>
 
-    <figure class="container qct-int-case__cover"><img src={work.image} alt={work.alt} width="1600" height="1000" loading="eager" decoding="async" /><figcaption>{work.name} — current view from the live digital experience.</figcaption></figure>
+    <figure class="container qct-int-case__cover"><img src={work.image} alt={work.alt} width="1600" height={imageHeight} loading="eager" decoding="async" /><figcaption>{isAdakci ? "Cover artwork used on Adakçı’s live homepage." : `${work.name} — current view from the live digital experience.`}</figcaption></figure>
 
-    <section id="scope" class="section qct-int-case__section"><div class="container qct-int-case__split"><div><p class="eyebrow">Commercial need</p><h2>{work.needTitle}</h2><p>{work.needText}</p></div><dl class="qct-int-case__facts">{work.facts.map(([label,value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl></div></section>
+    <section id="scope" class="section qct-int-case__section"><div class="container qct-int-case__split"><div><p class="eyebrow">{isAdakci ? 'Project need' : 'Commercial need'}</p><h2>{work.needTitle}</h2><p>{work.needText}</p></div><dl class="qct-int-case__facts">{work.facts.map(([label,value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl></div></section>
 
-    <section class="section qct-int-case__dark"><div class="container qct-int-case__split"><div><p class="eyebrow">Constraints</p><h2>The system had to work within real commercial conditions.</h2></div><ul class="qct-int-case__constraints">{work.constraints.map((item) => <li>{item}</li>)}</ul></div></section>
+    <section class="section qct-int-case__dark"><div class="container qct-int-case__split"><div><p class="eyebrow">Constraints</p><h2>{isAdakci ? 'What the public website needed to support.' : 'The system had to work within real commercial conditions.'}</h2></div><ul class="qct-int-case__constraints">{work.constraints.map((item) => <li>{item}</li>)}</ul></div></section>
 
-    <section class="section qct-int-case__section"><div class="container qct-int-case__split"><div><p class="eyebrow">System approach</p><h2>{work.approachTitle}</h2><p>{work.approachText}</p></div><p class="qct-int-case__note">This project was delivered within the QCT Studio network. Only observable digital scope and live outputs are described here.</p></div></section>
+    <section class="section qct-int-case__section"><div class="container qct-int-case__split"><div><p class="eyebrow">System approach</p><h2>{work.approachTitle}</h2><p>{work.approachText}</p></div><p class="qct-int-case__note">{isAdakci ? 'This case study describes the published informational website.' : 'This project was delivered within the QCT Studio network. Only observable digital scope and live outputs are described here.'}</p></div></section>
 
-    <section class="section qct-int-case__work"><div class="container"><p class="eyebrow">Work delivered</p><h2>Core parts of the digital scope</h2><div class="qct-int-case__grid">{work.work.map(([title,text], index) => <article><span>0{index + 1}</span><h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
+    <section class="section qct-int-case__work"><div class="container"><p class="eyebrow">Work delivered</p><h2>Core parts of the digital scope</h2><div class="qct-int-case__grid">{work.work.map(([title,text], index) => <article>{!isAdakci && <span>0{index + 1}</span>}<h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
 
-    <section class="section qct-int-case__mobile"><div class="container"><div class="section-heading"><p class="eyebrow">Mobile proof</p><h2>Real screens from the published mobile experience.</h2><p>These captures show how the live system behaves on a phone without using speculative device mock-ups.</p></div><div class="qct-int-case__mobile-grid">{work.mobile.map(([src, alt, caption]) => <figure><div class="qct-int-case__phone"><img src={src} alt={alt} width="946" height="2048" loading="lazy" decoding="async" /></div><figcaption>{caption}</figcaption></figure>)}</div></div></section>
+    {work.mobile.length > 0 && (<section class="section qct-int-case__mobile"><div class="container"><div class="section-heading"><p class="eyebrow">Mobile proof</p><h2>Real screens from the published mobile experience.</h2><p>These captures show how the live system behaves on a phone without using speculative device mock-ups.</p></div><div class="qct-int-case__mobile-grid">{work.mobile.map(([src, alt, caption]) => <figure><div class="qct-int-case__phone"><img src={src} alt={alt} width="946" height="2048" loading="lazy" decoding="async" /></div><figcaption>{caption}</figcaption></figure>)}</div></div></section>)}
 
     <section class="section qct-int-case__section"><div class="container qct-int-case__split"><div><p class="eyebrow">Verified outputs</p><h2>Published elements that can be inspected directly</h2></div><ul class="qct-int-case__outputs">{work.outputs.map((item) => <li>{item}</li>)}</ul></div></section>
 
@@ -152,6 +180,12 @@ const schema = {
   .qct-int-case__crumb a { color:inherit; }
   .qct-int-case__cover { margin-top:clamp(-28px,-3vw,-54px); position:relative; z-index:2; }
   .qct-int-case__cover img { border-radius:28px; box-shadow:0 28px 80px rgba(23,21,20,.18); display:block; height:auto; width:100%; }
+  .qct-int-case--adakci .qct-int-case__cover { max-width: 840px; margin-inline: auto; }
+  @media (min-width: 1024px) {
+    .qct-int-case--adakci .qct-int-case__hero h1 { max-width: none; font-size: clamp(3rem, 4vw, 3.75rem); }
+    .qct-int-case--adakci .qct-int-case__hero .page-hero__lead { max-width: none; }
+    .qct-int-case--adakci .qct-int-case__related h2 { max-width: none; text-wrap: wrap; font-size: 1.875rem; }
+  }
   .qct-int-case__cover figcaption { color:#6a615b; font-size:.84rem; margin-top:12px; }
   .qct-int-case__split { align-items:start; display:grid; gap:clamp(36px,7vw,96px); grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr); }
   .qct-int-case h2 { font-size:clamp(2.2rem,4vw,4rem); letter-spacing:-.045em; line-height:1; margin:.7rem 0 1.2rem; }
@@ -170,6 +204,7 @@ const schema = {
   .qct-int-case__grid article { background:#fffaf5; min-height:260px; padding:clamp(24px,4vw,42px); }
   .qct-int-case__grid span { color:#002fa7; font-size:.78rem; font-weight:900; letter-spacing:.12em; }
   .qct-int-case__grid h3 { font-size:1.45rem; margin:34px 0 12px; }
+  .qct-int-case__grid h3:first-child { margin-top: 0; }
   .qct-int-case__grid p { color:#655d58; line-height:1.7; }
   .qct-int-case__mobile { background:#171514; color:#fffaf5; }
   .qct-int-case__mobile .section-heading { margin-bottom:40px; }
