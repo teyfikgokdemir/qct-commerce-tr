@@ -2,57 +2,73 @@ name: Production Verification
 
 on:
   workflow_run:
-    workflows: [ "Cloudflare Pages Build Verification" ]
+    workflows: [ "CI" ]
     types: [ completed ]
+    branches: [ main ]
   workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: read
 
 jobs:
   verify-production:
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    # The immediate producer is CI itself; workflow_run's own ref is not proof of origin.
+    if: >-
+      ${{ (github.event_name == 'workflow_run' &&
+           github.event.workflow_run.event == 'push' &&
+           github.event.workflow_run.path == '.github/workflows/ci.yml' &&
+           github.event.workflow_run.conclusion == 'success' &&
+           github.event.workflow_run.head_branch == 'main' &&
+           github.event.workflow_run.head_repository.id == github.event.repository.id &&
+           github.event.workflow_run.repository.id == github.event.repository.id) ||
+          (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') }}
+    concurrency:
+      group: qct-commerce-verified-production
+      cancel-in-progress: false
     runs-on: ubuntu-latest
-    timeout-minutes: 12
-    permissions:
-      contents: read
+    timeout-minutes: 18
+    env:
+      EXPECTED_RELEASE_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
     steps:
-      - name: Checkout verified commit
-        uses: actions/checkout@v4
+      - name: Checkout trusted main commit
+        uses: actions/checkout@v6
         with:
-          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ env.EXPECTED_RELEASE_SHA }}
           fetch-depth: 2
+          persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: 22.23.4
-          cache: 'npm'
+          cache: npm
+
+      - name: Await native Pages success and exact live revision
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/verify-release.mjs
 
       - name: Install dependencies
+        if: steps.release.outputs.released == 'true'
         run: npm ci
 
-      - name: Verify deployed production
-        run: node scripts/verify-production.mjs
-
       - name: Run security dependency audit
+        if: steps.release.outputs.released == 'true'
         run: node .github/scripts/npm-audit-with-temporary-exception.mjs
 
-  notify-indexnow:
-    name: Notify IndexNow — changed published pages only
-    needs: verify-production
-    # Only successful production verification for our own main branch may notify engines.
-    if: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository }}
-    runs-on: ubuntu-latest
-    continue-on-error: true
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout verified main commit
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.workflow_run.head_sha }}
-          fetch-depth: 2
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22.23.4
-      - name: Notify changed static page URLs; never bulk-submit by default
+      - name: Verify deployed production content and discovery
+        if: steps.release.outputs.released == 'true'
+        run: node scripts/verify-production.mjs
+
+      - name: Recheck the released commit just before notifying search engines
+        id: recheck
+        if: ${{ github.event_name == 'workflow_run' && steps.release.outputs.released == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/verify-release.mjs --once
+
+      - name: Notify IndexNow of changed published page URLs
+        if: steps.recheck.outputs.released == 'true'
         run: node scripts/indexnow-submit.mjs --changed-from=HEAD^
