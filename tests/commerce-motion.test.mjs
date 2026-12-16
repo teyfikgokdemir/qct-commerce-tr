@@ -40,9 +40,15 @@ test('homepage commerce model is static, localized and within its transfer budge
       assert.equal((comparison.match(new RegExp('data-portfolio-project="' + project + '"', 'g')) || []).length, 2);
     }
 
-    const images = [...comparison.matchAll(/<img[^>]*src="(\/images\/work\/portfolio-previews\/[^"]+)"[^>]*>/g)];
+    const images = [...comparison.matchAll(/<img[^>]*src="(\/images\/work\/portfolio-mobile\/[^"]+)"[^>]*>/g)];
     assert.equal(images.length, 20, locale + ': 10 captures in both halves');
     assert.equal(new Set(images.map(([,src]) => src)).size, 10);
+    assert.equal((comparison.match(/class="qct-project-band__phone"/g) || []).length, 20);
+    for (const [tag] of images) {
+      const width = Number(tag.match(/width="(\d+)"/)?.[1]);
+      const height = Number(tag.match(/height="(\d+)"/)?.[1]);
+      assert.ok(width > 0 && height > width, locale + ': portrait preview');
+    }
     let bytes = 0;
     for (const src of new Set(images.map(([,src]) => src))) {
       const asset = readFileSync(new URL('../dist' + src, import.meta.url));
@@ -50,7 +56,7 @@ test('homepage commerce model is static, localized and within its transfer budge
       assert.ok(asset.length < 65000);
       bytes += asset.length;
     }
-    assert.ok(bytes <= 490000, locale + ': total unique preview transfer budget');
+    assert.ok(bytes <= 390000, locale + ': total unique preview transfer budget');
     assert.doesNotMatch(comparison, /<button|type="radio"|data-motion-toggle/);
     assert.doesNotMatch(model, /data-motion-toggle/);
     assert.equal((model.match(/<svg\b/g) || []).length,9);
@@ -65,6 +71,7 @@ test('work indexes retain existing cases and render eight additional portfolio c
     assert.equal((html.match(/<article class="qct-work-card"/g) || []).length, 12, path);
     assert.equal((html.match(/data-portfolio-entry=/g) || []).length, 8, path);
     assert.equal((html.match(/qct-portfolio-card__placeholder">/g) || []).length, 0, path);
+    assert.equal((html.match(/<img[^>]*src="\/images\/work\/portfolio-previews\//g) || []).length, 8, path);
     for (const name of ['CTSEG', 'QCT Studio', 'Olivon', 'Mythborn', 'QCTONE', 'Ramazan Bozkurt', 'Bubivela', 'Teyfik Gökdemir']) assert.ok(html.includes(name), path + ': ' + name);
     for (const id of ['adakci', 'artman', 'misima', 'headwear']) assert.ok(html.includes('/' + id + '/'), path + ': existing ' + id);
   }

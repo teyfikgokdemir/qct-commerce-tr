@@ -40,7 +40,7 @@ Shorter reference: https://qctcommerce.com/llms.txt
 - Contact: https://qctcommerce.com/iletisim/ | https://qctcommerce.com/en/contact/ | https://qctcommerce.com/az/elaqe/
 
 ## Project evidence and site previews
-- The three work indexes present 12 projects. Each homepage shows ten selected projects with captured website previews.
+- The three work indexes present 12 projects. Each homepage shows ten selected projects with captured mobile website previews.
 - Full case studies: Adakçı / Öz-Ha, HEADWEAR, Misima Group and Artman Group. Translated versions are available through the work indexes.
 - Additional portfolio entries: CTSEG (B2B trade and sourcing), QCT Studio (multilingual studio site), Olivon (digital agency), Mythborn (content platform), QCTONE (advertising and measurement), Ramazan Bozkurt (WordPress theme), Bubivela (WooCommerce theme), and Teyfik Gökdemir’s multilingual personal website.
 - A project entry documents the work shown and links to the verified public site. It does not imply a separate case study, client endorsement, traffic level, sales result or ownership claim.

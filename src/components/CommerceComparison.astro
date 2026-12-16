@@ -1,5 +1,5 @@
 ---
-import { featuredProjects, portfolioPreview, type PortfolioLocale } from '../data/portfolio-projects';
+import { featuredProjects, portfolioPhonePreview, type PortfolioLocale } from '../data/portfolio-projects';
 interface Props { lang: PortfolioLocale }
 const { lang } = Astro.props;
 const copy = {
@@ -24,10 +24,12 @@ const projects = featuredProjects.map(project => project.id === "adakci" && lang
       {[false, true].map(isCopy => (
         <ul class="qct-project-band__set" role="list" aria-hidden={isCopy ? 'true' : undefined} data-project-copy={isCopy ? '' : undefined}>
           {projects.map(project => {
-            const preview = portfolioPreview[project.id];
+            const preview = portfolioPhonePreview[project.id];
             return (
               <li class="qct-project-band__card" data-portfolio-project={project.id}>
-                {preview ? <img class="qct-project-band__preview" src={preview.src} width={preview.width} height={preview.height} loading="lazy" decoding="async" alt="" /> :
+                {preview ? <div class="qct-project-band__phone">
+                  <img class="qct-project-band__preview" src={preview.src} width={preview.width} height={preview.height} loading="lazy" decoding="async" alt="" />
+                </div> :
                   <div class="qct-project-band__placeholder"><span>{copy.noPreview}</span></div>}
                 <strong>{project.name}</strong>
               </li>

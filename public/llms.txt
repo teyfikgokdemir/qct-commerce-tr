@@ -25,7 +25,7 @@ Digital audit: /audit/ · /en/audit/ · /az/reqemsal-audit/
 Contact: /iletisim/ · /en/contact/ · /az/elaqe/
 
 ## Selected project portfolio
-The three work indexes list 12 projects, including Bubivela, Teyfik Gökdemir’s personal site, CTSEG and QCT Studio. The homepages show ten website previews; the work indexes distinguish full case studies from project entries.
+The three work indexes list 12 projects, including Bubivela, Teyfik Gökdemir’s personal site, CTSEG and QCT Studio. The homepages show ten mobile website previews; the work indexes distinguish full case studies from project entries.
 
 ## Marketplace setup — TR, EN and AZ
 - [Marketplace store setup](https://qctcommerce.com/pazaryeri-kurulumu/): Marketplace channel selection, seller-account preparation, product catalog, stock/order synchronization and quote-based project scope for Trendyol, Hepsiburada, n11, Etsy and Amazon.

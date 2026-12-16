@@ -43,3 +43,11 @@ export const portfolioPreview: Readonly<Record<string, PortfolioPreview | undefi
   bubivela: screenshot('bubivela', 960, 600),
   'ramazan-bozkurt': screenshot('ramazan-bozkurt', 960, 516),
 };
+
+const phoneScreenshot = (id: string): PortfolioPreview => ({
+  src: `/images/work/portfolio-mobile/${id}.webp`, width: 390, height: 720,
+});
+
+// True narrow-viewport captures belong to the ribbon; work cards keep desktop captures.
+export const portfolioPhonePreview: Readonly<Record<string, PortfolioPreview | undefined>> =
+  Object.fromEntries(featuredProjects.map(({ id }) => [id, phoneScreenshot(id)]));

@@ -229,14 +229,14 @@ html[lang="en"] .site-main .qct-motion-home .qct-hero h1 em,
 .qct-project-band__track{display:flex;width:max-content;--portfolio-gap:clamp(12px,1vw,18px)}
 .qct-project-band__set{display:flex;gap:var(--portfolio-gap);margin:0;padding:0 var(--portfolio-gap) 0 0;list-style:none}
 .qct-project-band__set[data-project-copy]{display:none}
-.qct-project-band__card{position:relative;overflow:hidden;display:grid;grid-template-rows:1fr auto;flex:none;width:clamp(270px,33.5vw,620px);height:clamp(216px,24vw,388px);color:#e9eae1;background:#181d22;border:1px solid #ffffff35;border-radius:15px}
-.qct-project-band__preview,.qct-project-band__placeholder{display:block;width:100%;height:100%;min-height:0}
-.qct-project-band__preview{object-fit:cover;object-position:top}
-.qct-project-band__placeholder{display:grid;place-items:center;padding:20px;text-align:center;background:#252333;color:#e3dce8}
-.qct-project-band__card strong{display:block;padding:10px 14px;font:700 clamp(1rem,1.5vw,1.5rem)/1.2 Arial,sans-serif;letter-spacing:-.025em}
+.qct-project-band__card{position:relative;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;flex:none;width:clamp(184px,18vw,276px);height:clamp(278px,29vw,424px);padding:clamp(12px,1.4vw,21px) 8px 0;color:#e9eae1;background:radial-gradient(ellipse at 50% 45%,#28313b,#171c21 74%);border:1px solid #ffffff35;border-radius:16px}
+.qct-project-band__phone{height:100%;max-width:100%;aspect-ratio:39/72;display:block;overflow:hidden;padding:4px;border-radius:clamp(14px,1.6vw,24px);border:1px solid #86919b;background:#080a0d;box-shadow:0 8px 20px #0008}
+.qct-project-band__preview{display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:top;border-radius:clamp(10px,1.25vw,19px)}
+.qct-project-band__placeholder{display:grid;place-items:center;padding:20px;text-align:center;color:#e3dce8}
+.qct-project-band__card strong{display:block;padding:10px 7px 12px;font:700 clamp(.94rem,1.3vw,1.22rem)/1.2 Arial,sans-serif;letter-spacing:-.025em;text-align:center}
 /* Keyboard focus reveals the whole set without relying on animation or script. */
 .qct-project-band__viewport:focus .qct-project-band__track{width:100%}
-.qct-project-band__viewport:focus .qct-project-band__set:not([data-project-copy]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));width:100%;padding:0 18px}
+.qct-project-band__viewport:focus .qct-project-band__set:not([data-project-copy]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,182px),1fr));width:100%;padding:0 18px}
 .qct-project-band__viewport:focus .qct-project-band__card{width:100%}
 @keyframes qct-work-marquee{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:no-preference){
