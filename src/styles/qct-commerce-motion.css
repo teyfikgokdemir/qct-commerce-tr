@@ -242,3 +242,8 @@ html[lang="en"] .site-main .qct-motion-home .qct-hero h1 em,
 @media(max-width:760px){.qct-comparison-grid{grid-template-columns:minmax(0,1fr);gap:17px}.qct-comparison-control{padding:9px}.qct-compare-page{padding:12px;min-height:233px}.qct-comparison-copy h2{font-size:32px}}
 @media(prefers-reduced-motion:no-preference){.qct-compare-page{animation:qct-flow-in .35s ease both}}
 @media(prefers-reduced-motion:reduce){.qct-compare-page{animation:none!important}}
+
+/* Existing homepage sections: correct inherited low-contrast labels and dark CTA. */
+.qct-motion-home .qct-search-faq .qct-section-head p { color:#475569 !important; }
+.qct-motion-home .qct-close .qct-section-label,
+.qct-motion-home .qct-close h2 em { color:#9dcaff !important; -webkit-text-fill-color:#9dcaff !important; }
