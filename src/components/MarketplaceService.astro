@@ -1,4 +1,5 @@
 ---
+import { whatsappHref } from '../lib/whatsapp-source.mjs';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
@@ -276,7 +277,7 @@ const quoteMessage = isAzerbaijani ? [
   'Merhaba, ürün kategorim ve yaklaşık ürün sayım için kurulum teklifi almak istiyorum.',
 ].join('\n');
 
-const contact = 'https://wa.me/905326226336?text=' + encodeURIComponent(quoteMessage);
+const contact = whatsappHref(lang, quoteMessage);
 
 const breadcrumbName = isAzerbaijani
   ? (us ? 'Amazon Amerika Mağaza Qurulması' : tr ? 'Amazon Türkiyə Mağaza Qurulması' : 'Pazaryeri Mağaza Qurulması')

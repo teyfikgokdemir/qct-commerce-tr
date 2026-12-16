@@ -137,6 +137,8 @@ test('premium infrastructure is discoverable in every service index and gets a s
     assert.equal(await page.locator(totalSelector).textContent(), expectedTotal);
     const whatsappMessage = new URL(await page.locator(whatsappSelector).getAttribute('href')).searchParams.get('text');
     assert.ok(whatsappMessage.includes(expectedMessage));
+    const sourceLabel = path.startsWith('/en/') ? 'Source' : path.startsWith('/az/') ? 'Mənbə' : 'Kaynak';
+    assert.ok(whatsappMessage.endsWith('\n\n' + sourceLabel + ': qctcommerce.com'));
     await assertNoHorizontalOverflow(page, path);
   }
 });

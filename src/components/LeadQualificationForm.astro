@@ -1,7 +1,9 @@
 ---
+import { whatsappBase, whatsappSource } from '../lib/whatsapp-source.mjs';
 interface Props { lang: 'tr' | 'en'; }
 const { lang } = Astro.props;
 const isEnglish = lang === 'en';
+const sourceLabel = whatsappSource(lang);
 const copy = isEnglish ? {
   eyebrow:'SHORT PROJECT BRIEF',
   title:'Give us the commercial context before the first call.',
@@ -49,7 +51,7 @@ const copy = isEnglish ? {
   </div>
 </section>
 
-<script is:inline define:vars={{ isEnglish }}>
+<script is:inline define:vars={{ isEnglish, whatsappBase, sourceLabel }}>
 (() => {
   const form = document.querySelector('[data-lead-brief]');
   if (!(form instanceof HTMLFormElement)) return;
@@ -79,7 +81,7 @@ const copy = isEnglish ? {
     const message = [intro, ...lines].join('\n');
     // Opening a chat does not confirm that a message was sent or a lead was received.
     track('whatsapp_click');
-    window.open('https://wa.me/905326226336?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
+    window.open(whatsappBase + '?text=' + encodeURIComponent(message + '\n\n' + sourceLabel), '_blank', 'noopener,noreferrer');
   });
 })();
 </script>

@@ -1,10 +1,10 @@
 ---
+import { whatsappHref } from '../lib/whatsapp-source.mjs';
 interface Props {
   lang: string;
 }
 
 const { lang } = Astro.props;
-const phoneNumber = '905326226336';
 
 const copyMap: Record<string, { whatsappLabel: string; whatsappMessage: string; topLabel: string }> = {
   tr: {
@@ -25,7 +25,7 @@ const copyMap: Record<string, { whatsappLabel: string; whatsappMessage: string; 
 };
 
 const c = copyMap[lang] || copyMap.tr;
-const href = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(c.whatsappMessage)}`;
+const href = whatsappHref(lang, c.whatsappMessage);
 ---
 
 <!-- Floating WhatsApp on LEFT -->

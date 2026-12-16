@@ -1,10 +1,11 @@
 ---
+import { whatsappHref } from '../../../lib/whatsapp-source.mjs';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import LeadQualificationForm from '../../../components/LeadQualificationForm.astro';
 
-const whatsappUrl = 'https://wa.me/905326226336?text=Hello%20QCT%20Commerce.%20I%20would%20like%20to%20discuss%20an%20international%20digital%20project.';
+const whatsappUrl = whatsappHref('en', 'Hello QCT Commerce. I would like to discuss an international digital project.');
 ---
 <BaseLayout
   title="Contact QCT Commerce | International Digital Projects"

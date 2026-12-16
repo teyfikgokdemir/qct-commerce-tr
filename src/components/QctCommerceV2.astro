@@ -1,4 +1,7 @@
 ---
+import { whatsappBase, whatsappHref, whatsappSource } from '../lib/whatsapp-source.mjs';
+const sourceLabel = whatsappSource('tr');
+const defaultWhatsAppLink = whatsappHref('tr');
 const services = [
   { value: 'corporate', label: 'Kurumsal web sitesi', base: 8900 },
   { value: 'ecommerce', label: 'Yeni e-ticaret sitesi', base: 9900 },
@@ -123,7 +126,7 @@ const platforms = [
               <small data-result-note>İhtiyacınızı seçtiğinizde başlangıç fiyatı anında hesaplanır.</small>
               <small class="qct-external-cost-note">QCT hizmet bedelidir; platform/lisans, ücretli tema veya uygulama, ödeme komisyonu ve reklam bütçesi dahil değildir.</small>
             </div>
-            <a class="qct-btn qct-btn-primary qct-result-btn is-disabled" data-whatsapp aria-disabled="true" href="https://wa.me/905326226336" target="_blank" rel="noopener">Detaylandır <span>→</span></a>
+            <a class="qct-btn qct-btn-primary qct-result-btn is-disabled" data-whatsapp aria-disabled="true" href={defaultWhatsAppLink} target="_blank" rel="noopener">Detaylandır <span>→</span></a>
           </div>
         </form>
       </aside>
@@ -353,7 +356,7 @@ const platforms = [
   </section>
 </div>
 
-<script is:inline>
+<script is:inline define:vars={{ whatsappBase, sourceLabel, defaultWhatsAppLink }}>
 (() => {
   const root = document.querySelector('[data-qct-v2]');
   if (!root || root.dataset.ready === 'true') return;
@@ -447,8 +450,8 @@ const platforms = [
       whatsapp.classList.toggle('is-disabled', !hasService);
       whatsapp.setAttribute('aria-disabled', String(!hasService));
       whatsapp.href = hasService
-        ? 'https://wa.me/905326226336?text=' + encodeURIComponent(message)
-        : 'https://wa.me/905326226336';
+        ? whatsappBase + '?text=' + encodeURIComponent(message + '\n\n' + sourceLabel)
+        : defaultWhatsAppLink;
       whatsapp.dataset.analyticsService = service?.value || '';
       whatsapp.dataset.analyticsPlatform = platform?.value || '';
       whatsapp.dataset.analyticsProductScope = products?.value || '';
