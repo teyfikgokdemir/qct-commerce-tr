@@ -15,7 +15,7 @@ const cases = {
   "summary": "A multilingual donation website bringing campaign pages, a mobile donation basket and a field media gallery together.",
   "sector": "Donation website",
   "image": "/images/work/adakci/adakci-ozha-cover.jpg",
-  "alt": "Adakçı / Öz-Ha project brand artwork",
+  "alt": "Sacrifice, meal and Ramadan iftar donation cards on the Adakçı / Öz-Ha website",
   "liveUrl": "https://adakciozha.org.tr/",
   "needTitle": "Make the right campaign and donation options easy to find",
   "needText": "The website needed to bring distinct donation campaigns and field media together without making visitors search across unrelated pages.",
@@ -184,7 +184,7 @@ const schema = {
       </div>
     </header>
 
-    <figure class="container qct-int-case__cover"><img src={work.image} alt={work.alt} width={slug === 'adakci' ? 1200 : 1600} height={slug === 'adakci' ? 630 : 1000} loading="eager" decoding="async" /><figcaption>{work.name} — {slug === 'adakci' ? 'project brand artwork.' : 'current view from the live digital experience.'}</figcaption></figure>
+    <figure class="container qct-int-case__cover"><img src={work.image} alt={work.alt} width={slug === 'adakci' ? 1200 : 1600} height={slug === 'adakci' ? 630 : 1000} loading="eager" decoding="async" /><figcaption>{work.name} — {slug === 'adakci' ? 'screenshot of the donation campaigns.' : 'current view from the live digital experience.'}</figcaption></figure>
 
     <section id="scope" class="section qct-int-case__section"><div class="container qct-int-case__split"><div><p class="eyebrow">Commercial need</p><h2>{work.needTitle}</h2><p>{work.needText}</p></div><dl class="qct-int-case__facts">{work.facts.map(([label,value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl></div></section>
 

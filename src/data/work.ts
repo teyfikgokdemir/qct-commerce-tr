@@ -55,7 +55,7 @@ export const workCases: WorkCase[] = [
     "src": "/images/work/adakci/adakci-ozha-cover.jpg",
     "width": 1200,
     "height": 630,
-    "alt": "Adakçı / Öz-Ha proje marka görseli"
+    "alt": "Adakçı / Öz-Ha sitesindeki kurban, yemek ve Ramazan iftar bağışı kartları"
   },
   "need": {
     "title": "Ziyaretçinin doğru kampanyayı bulmasını kolaylaştırmak",
