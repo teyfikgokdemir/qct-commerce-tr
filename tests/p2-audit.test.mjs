@@ -585,8 +585,9 @@ test('three localized commerce models work with keyboard and without JavaScript,
     const viewport = comparison.locator('[data-project-viewport]');
     assert.equal(await comparison.locator('[data-portfolio-project]').count(), 18);
     await viewport.focus();
-    await page.keyboard.press('ArrowRight');
-    await page.waitForFunction(() => document.querySelector('[data-project-viewport]').scrollLeft > 0);
+    assert.equal(await viewport.evaluate(el => document.activeElement === el), true);
+    assert.equal(await viewport.locator('ul:not([aria-hidden])').evaluate(el => getComputedStyle(el).display), 'grid');
+    assert.equal(await viewport.evaluate(el => el.scrollWidth <= el.clientWidth), true);
     assert.equal(await comparison.locator('[data-project-track]').evaluate(el => getComputedStyle(el).animationName), 'none');
     await assertNoHorizontalOverflow(page, path);
     await page.close();

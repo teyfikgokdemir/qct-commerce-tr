@@ -240,6 +240,11 @@ html[lang="en"] .site-main .qct-motion-home .qct-hero h1 em,
 .qct-project-band__card[data-portfolio-project=qctone]{--tile:#193434;--ink:#d8f2ea;--art:#79b4a4}
 .qct-project-band__card[data-portfolio-project=ramazan-bozkurt]{--tile:#352c29;--ink:#f3e5db;--art:#bf9680}
 .qct-project-band__card[data-portfolio-project=babyloviess]{--tile:#3c2b35;--ink:#f8dfe8;--art:#ca9cab}
+/* Keyboard focus reveals the whole set without relying on animation or script. */
+.qct-project-band__viewport:focus .qct-project-band__track{width:100%}
+.qct-project-band__viewport:focus .qct-project-band__set:not([data-project-copy]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));width:100%;padding:0 18px}
+.qct-project-band__viewport:focus .qct-project-band__card{width:100%}
+.qct-project-band__viewport:focus .qct-project-band__card strong{font-size:clamp(1.8rem,3.1vw,3.6rem)}
 @keyframes qct-work-marquee{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:no-preference){
  [data-project-enhanced] .qct-project-band__viewport:not(:focus){overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6% 94%,transparent)}
