@@ -1,4 +1,5 @@
 ---
+import motionStyles from "../styles/qct-commerce-motion.css?raw";
 import CookieConsent from '../components/CookieConsent.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import EdgeToast from '../components/EdgeToast.astro';
@@ -228,6 +229,11 @@ const graphSchema = { '@context': 'https://schema.org', '@graph': [organizationS
   {includeServiceCardStyles && <link rel="stylesheet" href="/styles/service-cards-isolated.css?v=20261104-impeccable-v1" />}
   {isInternational && <link rel="stylesheet" href="/styles/international.css?v=20261028-brand-blue" />}
   {includeWorkStyles && <><link rel="stylesheet" href="/styles/work.css?v=20261101-elite-v3" /><link rel="stylesheet" href="/styles/case-study-overrides.css?v=20261028-brand-blue" /></>}
+  {isHome && <>
+    <link rel="stylesheet" href="/styles/qct-v2.css?v=20261120-kinetic-2027" />
+    {!isAzerbaijani && <link rel="stylesheet" href="/styles/qct-design-refinement.css?v=20261120-kinetic-2027" />}
+    <style is:inline data-qct-motion-styles set:html={motionStyles} />
+  </>}
 </head>
 <body>
   <div id="page" class="site">

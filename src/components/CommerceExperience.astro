@@ -1,0 +1,90 @@
+---
+interface Props { lang: 'tr' | 'en' | 'az'; mode?: 'hero' | 'lab' }
+const { lang, mode = 'lab' } = Astro.props;
+const copy = {
+  tr: {
+    title: 'Bir web sitesi değil, çalışan bir sistem.',
+    intro: 'Üç katmanı keşfedin: teknik temel, görünürlük ve satış. Her biri diğerini besler.',
+    legend: 'Dijital sistem katmanı', demo: 'Etkileşimli sistem modeli · gerçek zamanlı müşteri verisi değildir.',
+    explore: 'Sistemi keşfedin', service: 'Hizmeti inceleyin',
+    layers: [
+      {name:'Altyapı', short:'Hız ve deneyim', heading:'Hızlı bir temel, akıcı bir deneyim.', detail:'Statik ve taranabilir sayfalar, mobil öncelikli tasarım ve sade teknik mimari.', nodes:['İçerik','Web altyapısı','Cihazlar'], tags:['Astro','Edge','Mobil UX'], href:'/yeni-nesil-web-altyapisi/'},
+      {name:'Görünürlük', short:'Arama ve AI', heading:'Keşfedilebilirliği mimariye dahil edin.', detail:'Teknik SEO, yapılandırılmış veri ve içerik bütünlüğü ile arama ve AI keşfine uygun bir temel.', nodes:['Sayfa','Arama & AI','Ziyaretçi'], tags:['SEO','GEO','AEO / AIO'], href:'/seo-geo/'},
+      {name:'Ticaret', short:'Talep ve dönüşüm', heading:'Ziyareti doğru satış akışına bağlayın.', detail:'Ürün ve hizmet sunumundan teklif, ölçüm ve satış kanallarına kadar bağlantılı bir deneyim.', nodes:['Ziyaret','Ürün & hizmet','Talep'], tags:['E-ticaret','Analitik','WhatsApp'], href:'/e-ticaret/'},
+    ],
+  },
+  en: {
+    title:'Not just a website. A connected system.',
+    intro:'Explore three connected layers: technical foundation, discoverability and commerce.',
+    legend:'Digital system layer', demo:'Interactive system model · not real-time customer data.',
+    explore:'Explore the system', service:'Explore the service',
+    layers:[
+      {name:'Foundation', short:'Speed & experience', heading:'A fast foundation. A seamless experience.', detail:'Static, crawlable pages, mobile-first design and focused technical architecture.', nodes:['Content','Web foundation','Devices'], tags:['Astro','Edge','Mobile UX'], href:'/en/next-generation-web-foundation/'},
+      {name:'Visibility', short:'Search & AI', heading:'Build discovery into the architecture.', detail:'Technical SEO, structured data and consistent content create a foundation for search and AI discovery.', nodes:['Page','Search & AI','Visitor'], tags:['SEO','GEO','AEO / AIO'], href:'/en/search-visibility/'},
+      {name:'Commerce', short:'Demand & conversion', heading:'Connect visits to the right sales journey.', detail:'A connected experience from product and service presentation to enquiries, measurement and sales channels.', nodes:['Visit','Product & service','Enquiry'], tags:['E-commerce','Analytics','WhatsApp'], href:'/en/ecommerce/'},
+    ],
+  },
+  az: {
+    title:'Sadəcə veb sayt deyil, vahid sistem.',
+    intro:'Üç əlaqəli təbəqəni kəşf edin: texniki təməl, görünürlük və satış.',
+    legend:'Rəqəmsal sistem təbəqəsi', demo:'İnteraktiv sistem modeli · real vaxt müştəri məlumatı deyil.',
+    explore:'Sistemi kəşf edin', service:'Xidmətə baxın',
+    layers:[
+      {name:'İnfrastruktur', short:'Sürət və təcrübə', heading:'Sürətli təməl, rahat təcrübə.', detail:'Statik, tarana bilən səhifələr, mobil-öncül dizayn və sadə texniki arxitektura.', nodes:['Məzmun','Veb infrastrukturu','Cihazlar'], tags:['Astro','Edge','Mobil UX'], href:'/az/yeni-nesil-veb-infrastrukturu/'},
+      {name:'Görünürlük', short:'Axtarış və AI', heading:'Görünürlüyü arxitekturaya daxil edin.', detail:'Texniki SEO, strukturlaşdırılmış məlumat və uyğun məzmun axtarış və AI kəşfi üçün təməl yaradır.', nodes:['Səhifə','Axtarış və AI','Ziyarətçi'], tags:['SEO','GEO','AEO / AIO'], href:'/az/seo-geo/'},
+      {name:'Ticarət', short:'Tələb və satış', heading:'Ziyarəti düzgün satış axınına bağlayın.', detail:'Məhsul və xidmət təqdimatından sorğu, ölçmə və satış kanallarına qədər əlaqəli təcrübə.', nodes:['Ziyarət','Məhsul və xidmət','Sorğu'], tags:['E-ticarət','Analitika','WhatsApp'], href:'/az/e-ticaret/'},
+    ],
+  },
+}[lang];
+---
+{mode === 'hero' ? (
+  <a class="qct-signal" href="#qct-system-model">
+    <span class="qct-signal-track" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="qct-signal-labels">{copy.layers.map(layer => <span>{layer.name}</span>)}</span>
+    <span class="qct-signal-link">{copy.explore} <span aria-hidden="true">↘</span></span>
+  </a>
+) : (
+  <section class="qct-system" id="qct-system-model" aria-labelledby="qct-system-title">
+    <div class="qct-shell">
+      <div class="qct-system-heading">
+        <h2 id="qct-system-title">{copy.title}</h2>
+        <p>{copy.intro}</p>
+      </div>
+      <fieldset class="qct-system-console">
+        <legend class="qct-system-legend">{copy.legend}</legend>
+        {copy.layers.map((layer, index) => (
+          <Fragment>
+            <input class="qct-system-radio" type="radio" name="qct-system-layer" id={`qct-layer-${index}`} value={index} checked={index === 0} />
+            <label class="qct-layer-choice" for={`qct-layer-${index}`}>
+              <span class={`qct-layer-symbol qct-layer-symbol--${index}`} aria-hidden="true"><i></i><i></i><i></i></span>
+              <span><b>{layer.name}</b><small>{layer.short}</small></span>
+              <span class="qct-layer-arrow" aria-hidden="true">↗</span>
+            </label>
+          </Fragment>
+        ))}
+        <div class="qct-system-stage">
+          {copy.layers.map((layer, index) => (
+            <article class={`qct-system-panel qct-system-panel--${index}`} data-system-panel={index}>
+              <div class="qct-system-detail">
+                <h3>{layer.heading}</h3><p>{layer.detail}</p>
+                <ul class="qct-system-tags">{layer.tags.map(tag => <li>{tag}</li>)}</ul>
+                <a class="qct-system-service" href={layer.href}>{copy.service} <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="qct-system-diagram" aria-hidden="true">
+                <div class="qct-system-orbit"><i></i><i></i></div>
+                <div class="qct-system-flow">
+                  {layer.nodes.map((node, i) => <Fragment>
+                    {i > 0 && <span class="qct-system-rail"><i></i></span>}
+                    <div class={`qct-system-node qct-system-node--${i}`}><span class="qct-node-drawing"><i></i><i></i><i></i></span><b>{node}</b></div>
+                  </Fragment>)}
+                </div>
+                <div class="qct-system-baseline"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p class="qct-system-caption">{copy.demo}</p>
+      </fieldset>
+    </div>
+  </section>
+)}
