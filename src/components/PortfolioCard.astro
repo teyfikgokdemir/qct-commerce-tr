@@ -27,6 +27,7 @@ const copy = {
 const displayUrl = liveUrl?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 ---
 <article class="qct-work-card" id={`portfolio-${id}`} data-portfolio-entry={added ? id : undefined}>
+  {id === 'bubivela' && <span id="portfolio-babyloviess" class="qct-portfolio-card__alias" aria-hidden="true"></span>}
   <PreviewTag class="qct-portfolio-card__preview" href={link && image ? link : undefined} aria-label={link && image ? `${name}: ${caseHref ? copy.caseStudy : copy.visit}` : undefined}>
     <div class="qct-work-browser-frame">
       <div class="qct-work-browser-bar" aria-hidden="true">

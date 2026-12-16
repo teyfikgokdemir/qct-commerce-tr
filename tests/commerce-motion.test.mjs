@@ -36,7 +36,7 @@ test('homepage commerce model is static, localized and within its transfer budge
     assert.ok(comparison, locale + ': portfolio HTML');
     assert.equal((comparison.match(/data-portfolio-project=/g) || []).length, 18);
     assert.equal((comparison.match(/data-project-copy\b/g) || []).length, 1);
-    for (const project of ['adakci','artman','ctseg','qctstudio','olivon','mythborn','qctone','ramazan-bozkurt','babyloviess']) {
+    for (const project of ['adakci','artman','ctseg','qctstudio','olivon','mythborn','qctone','ramazan-bozkurt','bubivela']) {
       assert.equal((comparison.match(new RegExp('data-portfolio-project="' + project + '"', 'g')) || []).length, 2);
     }
 
@@ -65,7 +65,7 @@ test('work indexes retain existing cases and render seven additional portfolio c
     assert.equal((html.match(/<article class="qct-work-card"/g) || []).length, 11, path);
     assert.equal((html.match(/data-portfolio-entry=/g) || []).length, 7, path);
     assert.equal((html.match(/qct-portfolio-card__placeholder">/g) || []).length, 1, path);
-    for (const name of ['CTSEG', 'QCT Studio', 'Olivon', 'Mythborn', 'QCTONE', 'Ramazan Bozkurt', 'Babyloviess']) assert.ok(html.includes(name), path + ': ' + name);
+    for (const name of ['CTSEG', 'QCT Studio', 'Olivon', 'Mythborn', 'QCTONE', 'Ramazan Bozkurt', 'Bubivela']) assert.ok(html.includes(name), path + ': ' + name);
     for (const id of ['adakci', 'artman', 'misima', 'headwear']) assert.ok(html.includes('/' + id + '/'), path + ': existing ' + id);
   }
 });
