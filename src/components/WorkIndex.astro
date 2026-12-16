@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
-import PortfolioExtras from './PortfolioExtras.astro';
+import PortfolioGrid from './PortfolioGrid.astro';
 import { addedProjects } from '../data/portfolio-projects';
 import { workCases } from '../data/work';
 import { getPageSeo } from '../i18n/seo';
@@ -42,41 +42,14 @@ const itemListSchema = {
   </section>
 
   <section class="qct-work-list" aria-label="Vaka çalışmaları">
-    <div class="container qct-work-list__grid">
-      {workCases.map((item, index) => (
-        <article class="qct-work-card">
-          <a class="qct-work-card__image" href={`/calismalar/${item.slug}/`} aria-label={`${item.name} çalışmasını görüntüleyin`}>
-            <div class="qct-work-browser-frame">
-              <div class="qct-work-browser-bar">
-                <span class="qct-work-browser-dots"><i /><i /><i /></span>
-                <span class="qct-work-browser-url">{item.liveUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</span>
-              </div>
-              <img src={item.image.src} width={item.image.width} height={item.image.height} alt={item.image.alt} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
-            </div>
-          </a>
-          <div class="qct-work-card__body">
-            <div class="qct-work-card__meta"><span>{item.sector}</span></div>
-            <h2>{item.name}</h2>
-            <p>{item.summary}</p>
-            <div class="qct-work-facts-grid">
-              {item.facts.map((fact) => (
-                <div class="qct-work-fact-pill">
-                  <small>{fact.label}</small>
-                  <strong>
-                    {fact.value.toLowerCase().includes('canlı') && <span class="qct-spec-live-dot" aria-hidden="true"></span>}
-                    {fact.value}
-                  </strong>
-                </div>
-              ))}
-            </div>
-            <a class="qct-work-link" href={`/calismalar/${item.slug}/`}>{item.name} vaka çalışmasını okuyun <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-      ))}
+    <div class="container">
+      <PortfolioGrid lang="tr" existing={workCases.map((item,index) => ({
+        id: item.slug, name: item.name, sector: item.sector, summary: item.summary,
+        image: item.image, facts: item.facts, liveUrl: item.liveUrl,
+        caseHref: `/calismalar/${item.slug}/`, eager: index === 0,
+      }))} />
     </div>
   </section>
-
-  <PortfolioExtras lang="tr" />
 
   <Footer slot="footer" lang="tr" />
 </BaseLayout>

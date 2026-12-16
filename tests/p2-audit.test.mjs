@@ -682,3 +682,29 @@ test('portfolio ribbon loops, pauses on hover and out of view, and respects redu
   assert.equal(await band.locator('[data-project-track]').evaluate(el => getComputedStyle(el).animationIterationCount), 'infinite');
   await assertNoHorizontalOverflow(mobile,'mobile portfolio');
 });
+
+test('all work indexes use two columns at desktop widths and one on phones', async t => {
+  for (const path of ['/calismalar/', '/en/work/', '/az/isler/']) {
+    const page = await pageFor(t, path, { viewport: { width: 1440, height: 900 } });
+    const grid = page.locator('[data-work-grid]');
+    const cards = grid.locator('article');
+    assert.equal(await cards.count(), 11, path);
+    const layout = () => cards.evaluateAll(elements => elements.slice(0,3).map(el => {
+      const { x, y, width } = el.getBoundingClientRect();
+      return { x,y,width };
+    }));
+    let [one,two,three] = await layout();
+    assert.equal(one.y,two.y,path + ': first row');
+    assert.ok(one.x < two.x && three.y > one.y,path + ': desktop grid');
+    assert.ok(Math.abs(one.width - two.width) <= 1,path + ': equal card widths');
+    await page.setViewportSize({ width: 390, height: 844 });
+    [one,two,three] = await layout();
+    assert.equal(one.x,two.x,path + ': mobile columns');
+    assert.ok(one.y < two.y && two.y < three.y,path + ': mobile rows');
+    await assertNoHorizontalOverflow(page,path);
+    const first = cards.first().locator('img');
+    await first.scrollIntoViewIfNeeded();
+    await first.evaluate(img => img.decode());
+    await page.close();
+  }
+});

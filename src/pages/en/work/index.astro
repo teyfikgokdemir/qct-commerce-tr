@@ -2,8 +2,9 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
-import PortfolioExtras from '../../../components/PortfolioExtras.astro';
+import PortfolioGrid from '../../../components/PortfolioGrid.astro';
 
+const ids = ['adakci', 'headwear', 'misima', 'artman'];
 const cases = [
 {
   "name": "Adakçı / Öz-Ha",
@@ -84,6 +85,7 @@ const cases = [
   lang="en"
   pageType="CollectionPage"
   breadcrumbLabel="Selected work"
+  includeWorkStyles={true}
   areaServed={['Türkiye']}
 >
   <Header slot="header" lang="en" />
@@ -107,35 +109,15 @@ const cases = [
         <h2>Different project needs. Focused digital structures.</h2>
         <p>We describe only observable scope and live outputs. No invented performance figures or unsupported growth claims.</p>
       </div>
-      <div class="qct-work-showcase__list">
-        {cases.map((item, index) => (
-          <article class="qct-work-showcase__card">
-            <a class="qct-work-showcase__image" href={item.caseStudyUrl} aria-label={`Read the ${item.name} case study`}>
-              <img src={item.image} alt={item.alt} width={item.caseStudyUrl === '/en/work/adakci/' ? 1200 : 1600} height={item.caseStudyUrl === '/en/work/adakci/' ? 630 : 1000} loading="lazy" decoding="async" />
-            </a>
-            <div class="qct-work-showcase__content">
-              <p class="qct-work-showcase__index">0{index + 1} / {item.sector}</p>
-              <h2>{item.name}</h2>
-              <div class="qct-work-showcase__detail"><h3>Commercial need</h3><p>{item.challenge}</p></div>
-              <div class="qct-work-showcase__detail"><h3>System delivered</h3><p>{item.system}</p></div>
-              <div class="qct-work-showcase__detail"><h3>Live outcome</h3><p>{item.outcome}</p></div>
-              <ul class="qct-work-showcase__facts">{item.facts.map((fact) => <li>{fact}</li>)}</ul>
-              <div class="qct-work-showcase__services" aria-label={`Related QCT Commerce services for ${item.name}`}>
-                <span>Related capabilities</span>
-                {item.relatedServices.map((service) => <a href={service.href}>{service.label}</a>)}
-              </div>
-              <div class="qct-work-showcase__actions">
-                <a class="qct-work-showcase__link qct-work-showcase__link--primary" href={item.caseStudyUrl}>Read case study <span aria-hidden="true">→</span></a>
-                <a class="qct-work-showcase__link qct-work-showcase__link--secondary" href={item.liveUrl} target="_blank" rel="noopener noreferrer">Visit live project <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
+      <PortfolioGrid lang="en" existing={cases.map((item,index) => ({
+        id: ids[index], name: item.name, sector: item.sector, summary: item.outcome,
+        image: { src: item.image, width: index === 0 ? 1200 : 1600, height: index === 0 ? 630 : 1000, alt: item.alt },
+        facts: item.facts.map(value => ({ value })), caseHref: item.caseStudyUrl,
+        liveUrl: item.liveUrl, relatedServices: item.relatedServices,
+        details: [{ label: 'Commercial need', value: item.challenge }, { label: 'System delivered', value: item.system }],
+      }))} />
     </div>
   </section>
-
-  <PortfolioExtras lang="en" />
 
   <section class="section qct-international-cta">
     <div class="container">
@@ -154,31 +136,4 @@ const cases = [
 <style>
   .qct-work-hero h1 { max-width: 920px; }
   .qct-work-showcase { background: #ebe4dc; }
-  .qct-work-showcase__list { display: grid; gap: clamp(42px, 7vw, 86px); }
-  .qct-work-showcase__card { align-items: start; border-top: 1px solid rgba(23,21,20,.18); display: grid; gap: clamp(30px,5vw,68px); grid-template-columns: minmax(0,1.08fr) minmax(320px,.92fr); padding-top: clamp(26px,4vw,44px); }
-  .qct-work-showcase__card:nth-child(even) .qct-work-showcase__image { order: 2; }
-  .qct-work-showcase__image { aspect-ratio: 16 / 10; background: #171514; border-radius: 26px; box-shadow: 0 24px 70px rgba(23,21,20,.12); display: block; overflow: hidden; }
-  .qct-work-showcase__image img { display: block; height: 100%; object-fit: cover; transition: transform .35s ease; width: 100%; }
-  .qct-work-showcase__image:hover img, .qct-work-showcase__image:focus-visible img { transform: scale(1.025); }
-  .qct-work-showcase__content { padding-top: 4px; }
-  .qct-work-showcase__index { color: #e66b5f; font-size: .78rem; font-weight: 900; letter-spacing: .12em; margin: 0 0 18px; text-transform: uppercase; }
-  .qct-work-showcase__content > h2 { color: #171514; font-size: clamp(2.2rem,3.7vw,3.7rem); letter-spacing: -.045em; line-height: 1; margin: 0 0 30px; }
-  .qct-work-showcase__detail { border-top: 1px solid rgba(23,21,20,.11); padding: 20px 0; }
-  .qct-work-showcase__detail h3 { color: #171514; font-size: 1rem; margin: 0 0 8px; }
-  .qct-work-showcase__detail p { color: #655d58; line-height: 1.68; margin: 0; }
-  .qct-work-showcase__facts { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 22px 0 0; padding: 0; }
-  .qct-work-showcase__facts li { background: #fffaf5; border: 1px solid rgba(23,21,20,.1); border-radius: 999px; color: #4f4843; font-size: .83rem; font-weight: 700; padding: 9px 13px; }
-  .qct-work-showcase__services { border-top: 1px solid rgba(23,21,20,.11); display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; padding-top: 20px; }
-  .qct-work-showcase__services > span { color: #655d58; flex-basis: 100%; font-size: .74rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
-  .qct-work-showcase__services a { border: 1px solid rgba(182,65,55,.22); border-radius: 999px; color: #b64137; font-size: .84rem; font-weight: 800; padding: 8px 12px; text-decoration: none; }
-  .qct-work-showcase__services a:hover, .qct-work-showcase__services a:focus-visible { background: rgba(230,107,95,.08); border-color: rgba(182,65,55,.42); }
-  .qct-work-showcase__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-  .qct-work-showcase__link { align-items: center; border: 1px solid transparent; border-radius: 999px; display: inline-flex; font-weight: 850; gap: 8px; justify-content: center; min-height: 48px; padding: 12px 17px; text-decoration: none; transition: background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease; }
-  .qct-work-showcase__link:hover, .qct-work-showcase__link:focus-visible { transform: translateY(-2px); }
-  .qct-work-showcase__link--primary { background: #e66b5f; border-color: #e66b5f; color: #171514; }
-  .qct-work-showcase__link--primary:hover, .qct-work-showcase__link--primary:focus-visible { background: #f08a7f; border-color: #f08a7f; }
-  .qct-work-showcase__link--secondary { background: #fffaf5; border-color: rgba(23,21,20,.16); color: #171514; }
-  .qct-work-showcase__link--secondary:hover, .qct-work-showcase__link--secondary:focus-visible { border-color: rgba(23,21,20,.34); }
-  @media (max-width: 960px) { .qct-work-showcase__card { grid-template-columns: 1fr; } .qct-work-showcase__card:nth-child(even) .qct-work-showcase__image { order: initial; } }
-  @media (max-width: 640px) { .qct-work-showcase__image { border-radius: 20px; } .qct-work-showcase__content > h2 { font-size: clamp(2rem,10vw,2.8rem); } .qct-work-showcase__actions { display:grid; } .qct-work-showcase__link { width:100%; } }
 </style>

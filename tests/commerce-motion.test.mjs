@@ -39,6 +39,18 @@ test('homepage commerce model is static, localized and within its transfer budge
     for (const project of ['adakci','artman','ctseg','qctstudio','olivon','mythborn','qctone','ramazan-bozkurt','babyloviess']) {
       assert.equal((comparison.match(new RegExp('data-portfolio-project="' + project + '"', 'g')) || []).length, 2);
     }
+
+    const images = [...comparison.matchAll(/<img[^>]*src="(\/images\/work\/portfolio-previews\/[^"]+)"[^>]*>/g)];
+    assert.equal(images.length, 16, locale + ': 8 captures in both halves');
+    assert.equal(new Set(images.map(([,src]) => src)).size, 8);
+    let bytes = 0;
+    for (const src of new Set(images.map(([,src]) => src))) {
+      const asset = readFileSync(new URL('../dist' + src, import.meta.url));
+      assert.equal(asset.subarray(8,12).toString(), 'WEBP');
+      assert.ok(asset.length < 65000);
+      bytes += asset.length;
+    }
+    assert.ok(bytes <= 420000, locale + ': total unique preview transfer budget');
     assert.doesNotMatch(comparison, /<button|type="radio"|data-motion-toggle/);
     assert.doesNotMatch(model, /data-motion-toggle/);
     assert.equal((model.match(/<svg\b/g) || []).length,9);
@@ -49,7 +61,10 @@ test('homepage commerce model is static, localized and within its transfer budge
 test('work indexes retain existing cases and render seven additional portfolio cards', () => {
   for (const path of ['dist/calismalar/index.html', 'dist/en/work/index.html', 'dist/az/isler/index.html']) {
     const html = read(path);
+    assert.equal((html.match(/data-work-grid/g) || []).length, 1, path);
+    assert.equal((html.match(/<article class="qct-work-card"/g) || []).length, 11, path);
     assert.equal((html.match(/data-portfolio-entry=/g) || []).length, 7, path);
+    assert.equal((html.match(/qct-portfolio-card__placeholder">/g) || []).length, 1, path);
     for (const name of ['CTSEG', 'QCT Studio', 'Olivon', 'Mythborn', 'QCTONE', 'Ramazan Bozkurt', 'Babyloviess']) assert.ok(html.includes(name), path + ': ' + name);
     for (const id of ['adakci', 'artman', 'misima', 'headwear']) assert.ok(html.includes('/' + id + '/'), path + ': existing ' + id);
   }
