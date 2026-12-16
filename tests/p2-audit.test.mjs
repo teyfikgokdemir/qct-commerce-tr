@@ -603,3 +603,30 @@ test('commerce motion experience is responsive on desktop and mobile', async t =
     }
   }
 });
+
+test('compact quote builder fits desktop fold and is reachable within one mobile viewport scroll in all locales', async t => {
+  for (const path of ['/', '/en/', '/az/']) {
+    for (const viewport of [{width:1920,height:900},{width:1280,height:720},{width:390,height:844},{width:360,height:800}]) {
+      const page = await pageFor(t, path, { viewport, reducedMotion:'reduce' });
+      await page.evaluate(() => window.scrollTo(0,0));
+      const calc = page.locator('.qct-calculator');
+      const box = await calc.boundingBox();
+      const result = await calc.locator('.qct-result-btn').boundingBox();
+      const header = await page.locator('#masthead').boundingBox();
+      assert.ok(box && result && header, path + ': layout exists');
+      assert.ok(header.height <= 75, path + ': compact header');
+      if (viewport.width >= 1000) {
+        assert.ok(box.y + box.height <= viewport.height + 2, path + ': full calculator within initial viewport');
+      } else {
+        assert.ok(box.y < viewport.height, path + ': calculator starts in first viewport');
+        assert.ok(box.y + box.height <= 2 * viewport.height, path + ': result reachable within one viewport of scroll');
+      }
+      for (const select of await calc.locator('select').all()) assert.ok((await select.boundingBox()).height >= 44, path + ': select touch target');
+      assert.ok(result.height >= 44, path + ': quote touch target');
+      assert.ok(await calc.locator('.qct-external-cost-note').isVisible(), path + ': price exclusions preserved');
+      assert.match(await page.locator('#masthead .site-title img').getAttribute('src'), /horizontal-dark\.webp$/);
+      await assertNoHorizontalOverflow(page,path);
+      await page.close();
+    }
+  }
+});
