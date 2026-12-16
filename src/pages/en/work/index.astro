@@ -136,4 +136,17 @@ const cases = [
 <style>
   .qct-work-hero h1 { max-width: 920px; }
   .qct-work-showcase { background: #ebe4dc; }
+  @media (max-width: 680px) {
+    :is(.qct-work-hero,.qct-work-showcase,.qct-international-cta) > .container {
+      width: calc(100% - 36px);
+      padding-inline: 0;
+    }
+    .qct-international-cta .section-heading { width: 100%; padding-inline: 18px; max-width: none; }
+    :is(.qct-work-hero,.qct-work-showcase,.qct-international-cta) :is(h1,h2) {
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+    .qct-work-hero h1 { font-size: clamp(2rem,8.5vw,3.15rem); }
+    :is(.qct-work-showcase,.qct-international-cta) .section-heading h2 { font-size: clamp(1.85rem,7.5vw,2.65rem); }
+  }
 </style>
