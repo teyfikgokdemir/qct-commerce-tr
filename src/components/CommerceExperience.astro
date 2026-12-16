@@ -5,7 +5,7 @@ const copy = {
   tr: {
     title: 'Bir web sitesi değil, çalışan bir sistem.',
     intro: 'Üç katmanı keşfedin: teknik temel, görünürlük ve satış. Her biri diğerini besler.',
-    legend: 'Dijital sistem katmanı', pause:'Hareketi duraklat', resume:'Hareketi sürdür', demo: 'Etkileşimli sistem modeli · gerçek zamanlı müşteri verisi değildir.',
+    legend: 'Dijital sistem katmanı',  demo: 'Etkileşimli sistem modeli · gerçek zamanlı müşteri verisi değildir.',
     explore: 'Sistemi keşfedin', service: 'Hizmeti inceleyin',
     layers: [
       {name:'Altyapı', short:'Hız ve deneyim', heading:'Hızlı bir temel, akıcı bir deneyim.', detail:'Statik ve taranabilir sayfalar, mobil öncelikli tasarım ve sade teknik mimari.', nodes:['İçerik','Web altyapısı','Cihazlar'], tags:['Astro','Edge','Mobil UX'], href:'/yeni-nesil-web-altyapisi/'},
@@ -16,7 +16,7 @@ const copy = {
   en: {
     title:'Not just a website. A connected system.',
     intro:'Explore three connected layers: technical foundation, discoverability and commerce.',
-    legend:'Digital system layer', pause:'Pause motion', resume:'Resume motion', demo:'Interactive system model · not real-time customer data.',
+    legend:'Digital system layer',  demo:'Interactive system model · not real-time customer data.',
     explore:'Explore the system', service:'Explore the service',
     layers:[
       {name:'Foundation', short:'Speed & experience', heading:'A fast foundation. A seamless experience.', detail:'Static, crawlable pages, mobile-first design and focused technical architecture.', nodes:['Content','Web foundation','Devices'], tags:['Astro','Edge','Mobile UX'], href:'/en/next-generation-web-foundation/'},
@@ -27,7 +27,7 @@ const copy = {
   az: {
     title:'Sadəcə veb sayt deyil, vahid sistem.',
     intro:'Üç əlaqəli təbəqəni kəşf edin: texniki təməl, görünürlük və satış.',
-    legend:'Rəqəmsal sistem təbəqəsi', pause:'Hərəkəti dayandır', resume:'Hərəkəti davam etdir', demo:'İnteraktiv sistem modeli · real vaxt müştəri məlumatı deyil.',
+    legend:'Rəqəmsal sistem təbəqəsi',  demo:'İnteraktiv sistem modeli · real vaxt müştəri məlumatı deyil.',
     explore:'Sistemi kəşf edin', service:'Xidmətə baxın',
     layers:[
       {name:'İnfrastruktur', short:'Sürət və təcrübə', heading:'Sürətli təməl, rahat təcrübə.', detail:'Statik, tarana bilən səhifələr, mobil-öncül dizayn və sadə texniki arxitektura.', nodes:['Məzmun','Veb infrastrukturu','Cihazlar'], tags:['Astro','Edge','Mobil UX'], href:'/az/yeni-nesil-veb-infrastrukturu/'},
@@ -92,7 +92,7 @@ const copy = {
             </article>
           ))}
         </div>
-        <div class="qct-system-caption qct-system-footer"><p>{copy.demo}</p><button class="qct-motion-toggle" data-motion-toggle data-pause={copy.pause} data-resume={copy.resume} aria-label={copy.pause} title={copy.pause} type="button" hidden><span aria-hidden="true">Ⅱ</span></button></div>
+        <p class="qct-system-caption">{copy.demo}</p>
       </fieldset>
     </div>
   </section>

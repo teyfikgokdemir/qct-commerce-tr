@@ -473,41 +473,23 @@
 (function(){
   var motion=window.matchMedia('(prefers-reduced-motion: reduce)');
   var language=document.documentElement.lang.split('-')[0];
-  var copy={
-    tr:{pause:'Duraklat',resume:'Devam et',strip:'Ekosistem şeridi',film:'Marka videosu'},
-    en:{pause:'Pause',resume:'Resume',strip:'Ecosystem strip',film:'Brand video'},
-    az:{pause:'Dayandır',resume:'Davam et',strip:'Ekosistem zolağı',film:'Brend videosu'}
-  }[language] || {pause:'Pause',resume:'Resume',strip:'Ecosystem strip',film:'Brand video'};
   var filmCopy={
     tr:{pause:'QCT Commerce marka videosunu duraklatmak için Enter veya Boşluk tuşuna basın',resume:'QCT Commerce marka videosunu oynatmak için Enter veya Boşluk tuşuna basın'},
     en:{pause:'Press Enter or Space to pause the QCT Commerce brand video',resume:'Press Enter or Space to play the QCT Commerce brand video'},
     az:{pause:'QCT Commerce brend videosunu dayandırmaq üçün Enter və ya Boşluq düyməsini basın',resume:'QCT Commerce brend videosunu oynatmaq üçün Enter və ya Boşluq düyməsini basın'}
   }[language] || {pause:'Press Enter or Space to pause the QCT Commerce brand video',resume:'Press Enter or Space to play the QCT Commerce brand video'};
-  function control(target,kind,index){
-    if(!target.id)target.id='qct-motion-'+kind+'-'+index;
-    var button=document.createElement('button');
-    button.type='button';
-    button.className='qct-motion-control qct-'+kind+'-toggle';
-    button.setAttribute('aria-controls',target.id);
-    button.setAttribute('data-'+kind+'-toggle','');
-    return button;
-  }
-  function label(button,paused,kind){
-    button.textContent=paused?copy.resume:copy.pause;
-    button.setAttribute('aria-label',copy[kind]+': '+button.textContent);
-    button.setAttribute('aria-pressed',String(paused));
-  }
-  document.querySelectorAll('[data-marquee]').forEach(function(marquee,index){
-    var button=control(marquee,'marquee',index);
-    var paused=motion.matches;
+  document.querySelectorAll('[data-marquee]').forEach(function(marquee){
+    if(!('IntersectionObserver' in window))return;
+    var visible=false;
     function sync(){
-      marquee.classList.toggle('is-paused',paused);
-      label(button,paused,'strip');
-      button.disabled=motion.matches;
+      marquee.toggleAttribute('data-marquee-active',visible&&!motion.matches&&!document.hidden);
     }
-    button.addEventListener('click',function(){paused=!paused;sync();});
-    motion.addEventListener('change',function(event){if(event.matches)paused=true;sync();});
-    marquee.before(button);
+    new IntersectionObserver(function(entries){
+      visible=entries[0].isIntersecting;
+      sync();
+    },{threshold:0}).observe(marquee);
+    motion.addEventListener('change',sync);
+    document.addEventListener('visibilitychange',sync);
     sync();
   });
   document.querySelectorAll('[data-qct-brand-film]').forEach(function(video){
