@@ -41,8 +41,8 @@ test('homepage commerce model is static, localized and within its transfer budge
     }
 
     const images = [...comparison.matchAll(/<img[^>]*src="(\/images\/work\/portfolio-previews\/[^"]+)"[^>]*>/g)];
-    assert.equal(images.length, 16, locale + ': 8 captures in both halves');
-    assert.equal(new Set(images.map(([,src]) => src)).size, 8);
+    assert.equal(images.length, 18, locale + ': 9 captures in both halves');
+    assert.equal(new Set(images.map(([,src]) => src)).size, 9);
     let bytes = 0;
     for (const src of new Set(images.map(([,src]) => src))) {
       const asset = readFileSync(new URL('../dist' + src, import.meta.url));
@@ -50,7 +50,7 @@ test('homepage commerce model is static, localized and within its transfer budge
       assert.ok(asset.length < 65000);
       bytes += asset.length;
     }
-    assert.ok(bytes <= 420000, locale + ': total unique preview transfer budget');
+    assert.ok(bytes <= 470000, locale + ': total unique preview transfer budget');
     assert.doesNotMatch(comparison, /<button|type="radio"|data-motion-toggle/);
     assert.doesNotMatch(model, /data-motion-toggle/);
     assert.equal((model.match(/<svg\b/g) || []).length,9);
@@ -64,7 +64,7 @@ test('work indexes retain existing cases and render seven additional portfolio c
     assert.equal((html.match(/data-work-grid/g) || []).length, 1, path);
     assert.equal((html.match(/<article class="qct-work-card"/g) || []).length, 11, path);
     assert.equal((html.match(/data-portfolio-entry=/g) || []).length, 7, path);
-    assert.equal((html.match(/qct-portfolio-card__placeholder">/g) || []).length, 1, path);
+    assert.equal((html.match(/qct-portfolio-card__placeholder">/g) || []).length, 0, path);
     for (const name of ['CTSEG', 'QCT Studio', 'Olivon', 'Mythborn', 'QCTONE', 'Ramazan Bozkurt', 'Bubivela']) assert.ok(html.includes(name), path + ': ' + name);
     for (const id of ['adakci', 'artman', 'misima', 'headwear']) assert.ok(html.includes('/' + id + '/'), path + ': existing ' + id);
   }

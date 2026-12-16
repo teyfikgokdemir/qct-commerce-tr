@@ -15,7 +15,7 @@ export const addedProjects: PortfolioProject[] = [
   { id: 'mythborn', name: 'Mythborn', sector: { tr: "Kültür ve içerik platformu", en: "Culture and content platform", az: "Mədəniyyət və məzmun platforması" }, label: { tr: "Mitoloji, astroloji ve Jung psikolojisi üzerine içerikleri bir araya getiren çok dilli platform.", en: "A multilingual platform for content on mythology, astrology and Jungian psychology.", az: "Mifologiya, astrologiya və Yunq psixologiyası mövzularında çoxdilli platforma." }, url: 'https://mythborn.co/' },
   { id: 'qctone', name: 'QCTONE', sector: { tr: "Reklam ve ölçüm sitesi", en: "Advertising and measurement website", az: "Reklam və ölçmə saytı" }, label: { tr: "Dijital reklam, dönüşüm ölçümü ve büyüme hizmetlerini anlatan QCTONE sitesi.", en: "The QCTONE website presenting digital advertising, conversion measurement and growth services.", az: "Rəqəmsal reklam, dönüşüm ölçümü və inkişaf xidmətlərini təqdim edən QCTONE saytı." }, url: 'https://qctone.com/' },
   { id: 'ramazan-bozkurt', name: 'Ramazan Bozkurt', sector: { tr: "WordPress tema geliştirme", en: "WordPress theme development", az: "WordPress mövzusunun hazırlanması" }, label: { tr: "Ramazan Bozkurt markasının ürünlerini ve kurumsal içeriğini sunan WordPress tema çalışması.", en: "A WordPress theme for the Ramazan Bozkurt brand’s products and company content.", az: "Ramazan Bozkurt brendinin məhsullarını və şirkət məlumatlarını təqdim edən WordPress mövzusu." }, url: 'https://ramazanbozkurt.com/' },
-  { id: 'bubivela', name: 'Bubivela', sector: { tr: "E-ticaret tema geliştirme", en: "E-commerce theme development", az: "E-ticarət mövzusunun hazırlanması" }, label: { tr: "Bubivela bebek giyim mağazası için WordPress ve WooCommerce tema geliştirme çalışması.", en: "A WordPress and WooCommerce theme development project for the Bubivela babywear store.", az: "Bubivela körpə geyimi mağazası üçün WordPress və WooCommerce mövzusunun hazırlanması." } },
+  { id: 'bubivela', name: 'Bubivela', sector: { tr: "E-ticaret tema geliştirme", en: "E-commerce theme development", az: "E-ticarət mövzusunun hazırlanması" }, label: { tr: "Bubivela bebek giyim mağazası için WordPress ve WooCommerce tema geliştirme çalışması.", en: "A WordPress and WooCommerce theme development project for the Bubivela babywear store.", az: "Bubivela körpə geyimi mağazası üçün WordPress və WooCommerce mövzusunun hazırlanması." }, url: 'https://bubivela.com/' },
 ];
 
 export const featuredProjects = [
@@ -38,5 +38,6 @@ export const portfolioPreview: Readonly<Record<string, PortfolioPreview | undefi
   olivon: screenshot('olivon', 960, 442),
   mythborn: screenshot('mythborn', 960, 535),
   qctone: screenshot('qctone', 960, 533),
+  bubivela: screenshot('bubivela', 960, 600),
   'ramazan-bozkurt': screenshot('ramazan-bozkurt', 960, 516),
 };
