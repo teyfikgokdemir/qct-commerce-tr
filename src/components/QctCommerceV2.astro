@@ -1,4 +1,6 @@
 ---
+import CommerceExperience from "./CommerceExperience.astro";
+import CommerceComparison from "./CommerceComparison.astro";
 import { whatsappBase, whatsappHref, whatsappSource } from '../lib/whatsapp-source.mjs';
 const sourceLabel = whatsappSource('tr');
 const defaultWhatsAppLink = whatsappHref('tr');
@@ -32,7 +34,7 @@ const platforms = [
 ];
 ---
 
-<div class="qct-v2" data-qct-v2>
+<div class="qct-v2 qct-motion-home" data-qct-v2>
   <section class="qct-hero" aria-labelledby="qct-hero-title">
     <div class="qct-shell qct-hero-grid">
       <div class="qct-hero-copy">
@@ -48,6 +50,7 @@ const platforms = [
           <span>Kurulum + geliştirme</span>
           <span>Mobil uyumlu web tasarım</span>
         </div>
+        <CommerceExperience lang="tr" mode="hero" />
       </div>
 
       <aside class="qct-calculator" id="fiyat-hesapla" aria-labelledby="calculator-title">
@@ -177,6 +180,7 @@ const platforms = [
     </div>
   </section>
 
+  <CommerceExperience lang="tr" />
   <section class="qct-edge" aria-labelledby="qct-edge-title">
   <div class="qct-shell">
     <div class="qct-edge-topline">
@@ -293,6 +297,7 @@ const platforms = [
     </div>
   </section>
 
+  <CommerceComparison lang="tr" />
   <section class="qct-offers">
     <div class="qct-shell">
       <div class="qct-section-head">

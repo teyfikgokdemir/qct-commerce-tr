@@ -1,0 +1,40 @@
+---
+interface Props { lang: 'tr' | 'en' | 'az' }
+const {lang} = Astro.props;
+const copy = {
+ tr: {title:'Tasarımın dönüşüme etkisini görün.',intro:'Aynı hizmet, iki farklı deneyim. Görsel hiyerarşi ve net bir sonraki adımın farkını inceleyin.',legend:'Tasarım yaklaşımını seçin',before:'Dağınık yaklaşım',after:'Odaklı yaklaşım',old:'Hizmetlerimiz',new:'İhtiyacınıza uygun çözüm.',action:'Teklif alın',oldDesc:'Çok sayıda eşit önemde seçenek, belirsiz odak.',newDesc:'Tek bir değer önerisi, belirgin eylem ve destekleyici içerik.',caption:'Temsili arayüz karşılaştırması; müşteri projesi veya ölçülmüş dönüşüm sonucu değildir.',link:'Web tasarım hizmetini inceleyin',href:'/web-tasarim/'},
+ en: {title:'See what focused design changes.',intro:'The same service, two different experiences. Explore the difference made by visual hierarchy and a clear next step.',legend:'Choose a design approach',before:'Unfocused approach',after:'Focused approach',old:'Our services',new:'A solution for your needs.',action:'Get a quote',oldDesc:'Many equally weighted choices with no clear focus.',newDesc:'One value proposition, a clear action and supporting content.',caption:'Illustrative interface comparison; not a client project or measured conversion result.',link:'Explore website design',href:'/en/web-design/'},
+ az: {title:'Dizaynın fərqini görün.',intro:'Eyni xidmət, iki fərqli təcrübə. Vizual iyerarxiyanın və aydın növbəti addımın fərqini kəşf edin.',legend:'Dizayn yanaşmasını seçin',before:'Dağınıq yanaşma',after:'Fokuslu yanaşma',old:'Xidmətlərimiz',new:'Ehtiyacınıza uyğun həll.',action:'Təklif alın',oldDesc:'Çoxsaylı bərabər əhəmiyyətli seçimlər, qeyri-müəyyən fokus.',newDesc:'Vahid dəyər təklifi, aydın fəaliyyət və dəstəkləyici məzmun.',caption:'Nümunəvi interfeys müqayisəsi; müştəri layihəsi və ya ölçülmüş nəticə deyil.',link:'Veb dizayn xidmətinə baxın',href:'/az/veb-dizayn/'},
+}[lang];
+---
+<section class="qct-comparison" aria-labelledby="qct-comparison-title">
+ <div class="qct-shell qct-comparison-grid">
+  <div class="qct-comparison-copy">
+   <h2 id="qct-comparison-title">{copy.title}</h2>
+   <p>{copy.intro}</p>
+   <div class="qct-comparison-explanation"><b>{copy.before}</b><p>{copy.oldDesc}</p><b>{copy.after}</b><p>{copy.newDesc}</p></div>
+   <a href={copy.href}>{copy.link} <span aria-hidden="true">↗</span></a>
+  </div>
+  <fieldset class="qct-comparison-control">
+   <legend>{copy.legend}</legend>
+   <input class="qct-system-radio" type="radio" name="qct-design-mode" id="qct-design-old" checked />
+   <label for="qct-design-old">{copy.before}</label>
+   <input class="qct-system-radio" type="radio" name="qct-design-mode" id="qct-design-new" />
+   <label for="qct-design-new">{copy.after}</label>
+   <div class="qct-compare-frame" aria-hidden="true">
+    <div class="qct-compare-chrome"><span></span><span></span><span></span><i></i></div>
+    <div class="qct-compare-page qct-compare-before">
+      <div class="qct-compare-nav"><i></i><i></i><i></i><i></i><i></i></div>
+      <strong>{copy.old}</strong>
+      <div class="qct-compare-clutter">{Array.from({length:6},()=> <div><i></i><i></i><i></i></div>)}</div>
+    </div>
+    <div class="qct-compare-page qct-compare-after">
+      <div class="qct-compare-nav"><i></i><i></i><i></i></div>
+      <div class="qct-compare-modern"><div><strong>{copy.new}</strong><i></i><i></i><span>{copy.action} ↗</span></div><div class="qct-compare-art"><i></i><i></i><i></i></div></div>
+      <div class="qct-compare-support"><i></i><i></i><i></i></div>
+    </div>
+   </div>
+   <p class="qct-compare-caption">{copy.caption}</p>
+  </fieldset>
+ </div>
+</section>

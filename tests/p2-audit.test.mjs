@@ -39,7 +39,7 @@ before(async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   base = `http://127.0.0.1:${server.address().port}`;
   const channel = process.env.P2_BROWSER_CHANNEL || (process.platform === 'win32' ? 'chrome' : undefined);
-  browser = await chromium.launch({ channel, headless: true });
+  browser = await chromium.launch({ channel, executablePath: process.env.P2_BROWSER_EXECUTABLE || undefined, headless: true });
 });
 after(async () => { await browser?.close(); await new Promise(resolve => server?.close(resolve)); });
 
@@ -549,3 +549,57 @@ for (const path of ['/pazaryeri-kurulumu/', '/amazon-turkiye-magaza-kurulumu/', 
     assert.equal(await page.locator('.marketplace-channel-track').evaluate(el => getComputedStyle(el).animationName), 'none');
   });
 }
+
+test('three localized commerce models work with keyboard and without JavaScript, with reduced motion', async t => {
+  for (const path of ['/', '/en/', '/az/']) {
+    const page = await pageFor(t, path, { javaScriptEnabled: false, reducedMotion: 'reduce' });
+    const model = page.locator('#qct-system-model');
+    await model.scrollIntoViewIfNeeded();
+    const radios = model.locator('input[type=radio]');
+    const panels = model.locator('[data-system-panel]');
+    assert.equal(await radios.count(), 3);
+    assert.equal(await radios.nth(0).isChecked(), true);
+    assert.equal(await panels.nth(0).isVisible(), true);
+    await radios.nth(0).focus();
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await radios.nth(1).isChecked(), true);
+    assert.equal(await panels.nth(1).isVisible(), true);
+    assert.equal(await panels.nth(0).isVisible(), false);
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await radios.nth(2).isChecked(), true);
+    assert.equal(await panels.nth(2).isVisible(), true);
+    assert.equal(await panels.nth(2).evaluate(el => getComputedStyle(el).animationName), 'none');
+    assert.equal(await panels.nth(2).locator('a').count(), 1);
+    await model.locator('label').nth(0).click();
+    assert.equal(await panels.nth(0).isVisible(), true);
+    const comparison = page.locator('.qct-comparison');
+    await comparison.locator('label[for="qct-design-new"]').click();
+    assert.equal(await comparison.locator('.qct-compare-after').isVisible(), true);
+    assert.equal(await comparison.locator('.qct-compare-before').isVisible(), false);
+    await comparison.locator('#qct-design-new').focus();
+    await page.keyboard.press('ArrowLeft');
+    assert.equal(await comparison.locator('.qct-compare-before').isVisible(), true);
+    assert.equal(await comparison.locator('.qct-compare-before').evaluate(el => getComputedStyle(el).animationName), 'none');
+    await assertNoHorizontalOverflow(page, path);
+    await page.close();
+  }
+});
+
+test('commerce motion experience is responsive on desktop and mobile', async t => {
+  for (const path of ['/', '/en/', '/az/']) {
+    for (const viewport of [{width: 360, height: 800}, {width: 1440, height: 900}]) {
+      const page = await pageFor(t, path, { viewport });
+      const model = page.locator('#qct-system-model');
+      const panels = model.locator('[data-system-panel]');
+      await model.locator('label').nth(1).click();
+      assert.equal(await panels.nth(1).isVisible(), true);
+      const panel = await panels.nth(1).boundingBox();
+      const diagram = await panels.nth(1).locator('.qct-system-diagram').boundingBox();
+      assert.ok(panel && diagram && diagram.x >= panel.x && diagram.x + diagram.width <= panel.x + panel.width + 1);
+      await assertNoHorizontalOverflow(page, path);
+      const heading = page.locator('.qct-hero h1');
+      assert.equal(await heading.evaluate(el => getComputedStyle(el).opacity), '1');
+      await page.close();
+    }
+  }
+});
