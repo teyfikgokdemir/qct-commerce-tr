@@ -3,11 +3,73 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 
-type Slug = 'headwear' | 'misima' | 'artman';
+type Slug = 'headwear' | 'misima' | 'artman' | 'adakci';
 interface Props { slug: Slug; }
 const { slug } = Astro.props;
 
 const cases = {
+  adakci: {
+  "name": "Adakçı / Öz-Ha",
+  "eyebrow": "Multilingual donation website",
+  "title": "A mobile-friendly donation platform for Adakçı / Öz-Ha",
+  "summary": "A multilingual donation website bringing campaign pages, a mobile donation basket and a field media gallery together.",
+  "sector": "Donation website",
+  "image": "/images/work/adakci/adakci-ozha-cover.jpg",
+  "alt": "Adakçı / Öz-Ha project brand artwork",
+  "liveUrl": "https://adakciozha.org.tr/",
+  "needTitle": "Make the right campaign and donation options easy to find",
+  "needText": "The website needed to bring distinct donation campaigns and field media together without making visitors search across unrelated pages.",
+  "constraints": [
+    "Multiple donation campaigns",
+    "Multilingual navigation",
+    "Mobile donation flow"
+  ],
+  "approachTitle": "Connect campaign discovery, donation and field updates",
+  "approachText": "Campaign pages, the donation basket and the media gallery work as distinct, connected parts of the site.",
+  "work": [
+    [
+      "Campaign pages",
+      "Dedicated pages present meal and sacrifice donation campaigns."
+    ],
+    [
+      "Mobile donation flow",
+      "Visitors can choose a campaign and amount before continuing to the donation basket."
+    ],
+    [
+      "Field media gallery",
+      "Photos and videos sit in a dedicated gallery."
+    ]
+  ],
+  "outputs": [
+    "Live multilingual website",
+    "Donation campaign pages",
+    "Mobile donation basket",
+    "Photo and video gallery"
+  ],
+  "outcomeTitle": "Campaign information and the donation basket in one live website",
+  "outcomeText": "Visitors can explore campaigns and field media, then continue from the relevant campaign to the donation basket.",
+  "facts": [
+    [
+      "Project type",
+      "Donation website"
+    ],
+    [
+      "Scope",
+      "Multilingual web experience"
+    ],
+    [
+      "Status",
+      "Live website"
+    ]
+  ],
+  "services": [
+    [
+      "Web design",
+      "/en/web-design/"
+    ]
+  ],
+  "mobile": []
+},
   headwear: {
     name: 'HEADWEAR',
     eyebrow: 'Multilingual e-commerce',
@@ -108,7 +170,7 @@ const schema = {
   about: work.sector, creator: { '@id': 'https://qctcommerce.com/#organization' }, mainEntityOfPage: { '@id': `${canonical}#webpage` }
 };
 ---
-<BaseLayout title={`${work.name} Case Study | QCT Commerce`} description={work.summary} lang="en" image={work.image} imageWidth={1600} imageHeight={1000} pageType="WebPage" breadcrumbLabel={work.name} includeWorkStyles={true} areaServed={['Türkiye']}>
+<BaseLayout title={`${work.name} Case Study | QCT Commerce`} description={work.summary} lang="en" image={work.image} imageWidth={slug === 'adakci' ? 1200 : 1600} imageHeight={slug === 'adakci' ? 630 : 1000} pageType="WebPage" breadcrumbLabel={work.name} includeWorkStyles={true} areaServed={['Türkiye']}>
   <Header slot="header" lang="en" />
   <script slot="schema" type="application/ld+json" set:html={JSON.stringify(schema)} />
   <article class="qct-int-case">
@@ -122,7 +184,7 @@ const schema = {
       </div>
     </header>
 
-    <figure class="container qct-int-case__cover"><img src={work.image} alt={work.alt} width="1600" height="1000" loading="eager" decoding="async" /><figcaption>{work.name} — current view from the live digital experience.</figcaption></figure>
+    <figure class="container qct-int-case__cover"><img src={work.image} alt={work.alt} width={slug === 'adakci' ? 1200 : 1600} height={slug === 'adakci' ? 630 : 1000} loading="eager" decoding="async" /><figcaption>{work.name} — {slug === 'adakci' ? 'project brand artwork.' : 'current view from the live digital experience.'}</figcaption></figure>
 
     <section id="scope" class="section qct-int-case__section"><div class="container qct-int-case__split"><div><p class="eyebrow">Commercial need</p><h2>{work.needTitle}</h2><p>{work.needText}</p></div><dl class="qct-int-case__facts">{work.facts.map(([label,value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl></div></section>
 
@@ -132,7 +194,7 @@ const schema = {
 
     <section class="section qct-int-case__work"><div class="container"><p class="eyebrow">Work delivered</p><h2>Core parts of the digital scope</h2><div class="qct-int-case__grid">{work.work.map(([title,text], index) => <article><span>0{index + 1}</span><h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
 
-    <section class="section qct-int-case__mobile"><div class="container"><div class="section-heading"><p class="eyebrow">Mobile proof</p><h2>Real screens from the published mobile experience.</h2><p>These captures show how the live system behaves on a phone without using speculative device mock-ups.</p></div><div class="qct-int-case__mobile-grid">{work.mobile.map(([src, alt, caption]) => <figure><div class="qct-int-case__phone"><img src={src} alt={alt} width="946" height="2048" loading="lazy" decoding="async" /></div><figcaption>{caption}</figcaption></figure>)}</div></div></section>
+    {slug !== 'adakci' && (<section class="section qct-int-case__mobile"><div class="container"><div class="section-heading"><p class="eyebrow">Mobile proof</p><h2>Real screens from the published mobile experience.</h2><p>These captures show how the live system behaves on a phone without using speculative device mock-ups.</p></div><div class="qct-int-case__mobile-grid">{work.mobile.map(([src, alt, caption]) => <figure><div class="qct-int-case__phone"><img src={src} alt={alt} width="946" height="2048" loading="lazy" decoding="async" /></div><figcaption>{caption}</figcaption></figure>)}</div></div></section>)}
 
     <section class="section qct-int-case__section"><div class="container qct-int-case__split"><div><p class="eyebrow">Verified outputs</p><h2>Published elements that can be inspected directly</h2></div><ul class="qct-int-case__outputs">{work.outputs.map((item) => <li>{item}</li>)}</ul></div></section>
 

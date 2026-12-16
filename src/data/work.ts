@@ -9,7 +9,7 @@ export interface WorkItem {
 }
 
 export interface WorkCase {
-  slug: 'headwear' | 'misima' | 'artman';
+  slug: 'headwear' | 'misima' | 'artman' | 'adakci';
   name: string;
   eyebrow: string;
   title: string;
@@ -42,6 +42,74 @@ export interface WorkCase {
 }
 
 export const workCases: WorkCase[] = [
+{
+  "slug": "adakci",
+  "name": "Adakçı / Öz-Ha",
+  "eyebrow": "Çok dilli bağış platformu",
+  "title": "Adakçı / Öz-Ha için kampanyadan bağışa uzanan mobil deneyim",
+  "summary": "Adakçı / Öz-Ha için kampanyaları, mobil bağış sepetini ve medya galerisini bir araya getiren çok dilli bağış platformu.",
+  "sector": "Bağış platformu ve kurumsal web",
+  "liveUrl": "https://adakciozha.org.tr/",
+  "liveLabel": "Adakçı / Öz-Ha sitesini ziyaret edin",
+  "image": {
+    "src": "/images/work/adakci/adakci-ozha-cover.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "Adakçı / Öz-Ha proje marka görseli"
+  },
+  "need": {
+    "title": "Ziyaretçinin doğru kampanyayı bulmasını kolaylaştırmak",
+    "text": "Kurban ve yemek bağışı gibi farklı kampanyaların, bağış seçeneklerinin ve saha çalışmalarının tek bir sitede açıkça sunulması gerekiyordu."
+  },
+  "approach": {
+    "title": "Kampanya, bağış ve saha içeriklerini bir araya getirmek",
+    "text": "Kampanya sayfaları, mobil bağış sepeti ve medya galerisi ayrı ama birbirini tamamlayan bölümler olarak düzenlendi."
+  },
+  "work": [
+    {
+      "title": "Kampanya sayfaları",
+      "text": "Kurban ve yemek bağışı gibi faaliyetlere doğrudan erişim sağlandı."
+    },
+    {
+      "title": "Mobil bağış akışı",
+      "text": "Kampanya ve tutar seçimi telefon ekranlarına uygun bağış sepetine bağlandı."
+    },
+    {
+      "title": "Medya galerisi",
+      "text": "Saha fotoğrafları ve videoları için ayrı bir galeri oluşturuldu."
+    }
+  ],
+  "outputs": [
+    "Canlı çok dilli web sitesi",
+    "Kampanya ve bağış sayfaları",
+    "Mobil bağış sepeti",
+    "Fotoğraf ve video galerisi"
+  ],
+  "facts": [
+    {
+      "label": "Proje türü",
+      "value": "Bağış platformu"
+    },
+    {
+      "label": "Kapsam",
+      "value": "Çok dilli web deneyimi"
+    },
+    {
+      "label": "Durum",
+      "value": "Canlı site"
+    }
+  ],
+  "outcome": {
+    "title": "Kampanyaları ve saha çalışmalarını tek sitede buluşturan platform",
+    "text": "Canlı sitede kampanyalar incelenebiliyor, bağış sepetine geçilebiliyor ve saha çalışmaları medya galerisinde görülebiliyor."
+  },
+  "services": [
+    {
+      "label": "Web tasarım",
+      "href": "/web-tasarim/"
+    }
+  ]
+},
   {
     slug: 'headwear',
     name: 'HEADWEAR',

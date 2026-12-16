@@ -49,6 +49,7 @@ const caseStudyPaths = new Set([
   '/calismalar/headwear/', '/calismalar/misima/', '/calismalar/artman/',
   '/en/work/headwear/', '/en/work/misima/', '/en/work/artman/',
   '/az/isler/headwear/', '/az/isler/misima/', '/az/isler/artman/',
+  '/calismalar/adakci/', '/en/work/adakci/', '/az/isler/adakci/',
 ]);
 const requiredPaths = new Set(['/en/audit/', ...caseStudyPaths]);
 
