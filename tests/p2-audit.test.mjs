@@ -707,3 +707,27 @@ test('all work indexes use two columns at desktop widths and one on phones', asy
     await page.close();
   }
 });
+
+test('new case studies are reachable from their work cards and preserve the existing responsive case layout', async t => {
+  for (const [index, codes] of [['/calismalar/', 'tr'], ['/en/work/', 'en'], ['/az/isler/', 'az']]) {
+    for (const id of ['ctseg', 'bubivela']) {
+      const expected = index + id + '/';
+      const page = await pageFor(t, index, { viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+      const card = page.locator(`[data-portfolio-entry="${id}"]`);
+      assert.equal(await card.locator('a.qct-portfolio-card__preview').getAttribute('href'), expected);
+      await card.locator('a.qct-portfolio-card__preview').click();
+      assert.equal(new URL(page.url()).pathname, expected);
+      const article = page.locator('.qct-work-case');
+      assert.equal(await article.count(), 1);
+      assert.equal(await page.locator('html').getAttribute('lang'), codes);
+      assert.equal(await article.locator('h1').count(), 1);
+      assert.equal(await article.locator('.qct-work-steps article').count(), 3);
+      assert.equal(await article.locator('.qct-work-case__actions a').first().getAttribute('href'), id === 'ctseg' ? 'https://ctseg.com.tr/' : 'https://bubivela.com/');
+      assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://qctcommerce.com' + expected);
+      await assertNoHorizontalOverflow(page, expected);
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await assertNoHorizontalOverflow(page, expected + ' desktop');
+      await page.close();
+    }
+  }
+});

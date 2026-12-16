@@ -1,5 +1,6 @@
 ---
 import PortfolioCard from './PortfolioCard.astro';
+import { getAddedCasePath } from '../data/portfolio-discovery';
 import { addedProjects, portfolioPreview, type PortfolioLocale } from '../data/portfolio-projects';
 
 type Card = Omit<import('astro').ComponentProps<typeof PortfolioCard>, 'lang'>;
@@ -19,6 +20,7 @@ const additions: Card[] = addedProjects.map(project => {
     summary: project.label[lang],
     ...(preview ? { image: { ...preview, alt: `${project.name} ${labels.preview}` } } : {}),
     liveUrl: project.url,
+    caseHref: getAddedCasePath(project.id, lang),
     facts: [{ label: labels.type, value: project.sector[lang] }],
     added: true,
   };

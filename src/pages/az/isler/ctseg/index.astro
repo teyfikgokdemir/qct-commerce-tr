@@ -1,0 +1,5 @@
+---
+import WorkCasePage from '../../../../components/WorkCasePage.astro';
+import { getPortfolioCase } from '../../../../data/portfolio-cases';
+---
+<WorkCasePage {...getPortfolioCase('ctseg', 'az')} commerceCase={true} />

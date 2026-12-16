@@ -41,9 +41,12 @@ Shorter reference: https://qctcommerce.com/llms.txt
 
 ## Project evidence and site previews
 - The three work indexes present 12 projects. Each homepage shows ten selected projects with captured mobile website previews.
-- Full case studies: Adakçı / Öz-Ha, HEADWEAR, Misima Group and Artman Group. Translated versions are available through the work indexes.
-- Additional portfolio entries: CTSEG (B2B trade and sourcing), QCT Studio (multilingual studio site), Olivon (digital agency), Mythborn (content platform), QCTONE (advertising and measurement), Ramazan Bozkurt (WordPress theme), Bubivela (WooCommerce theme), and Teyfik Gökdemir’s multilingual personal website.
+- Full case studies: Adakçı / Öz-Ha, HEADWEAR, Misima Group, Artman Group, CTSEG and Bubivela. Translated versions are available through the work indexes.
+- Additional portfolio entries: QCT Studio (multilingual studio site), Olivon (digital agency), Mythborn (content platform), QCTONE (advertising and measurement), Ramazan Bozkurt (WordPress theme), and Teyfik Gökdemir’s multilingual personal website.
 - A project entry documents the work shown and links to the verified public site. It does not imply a separate case study, client endorsement, traffic level, sales result or ownership claim.
+
+- CTSEG (multilingual B2B sourcing): https://qctcommerce.com/calismalar/ctseg/ | https://qctcommerce.com/en/work/ctseg/ | https://qctcommerce.com/az/isler/ctseg/
+- Bubivela (WooCommerce storefront and theme): https://qctcommerce.com/calismalar/bubivela/ | https://qctcommerce.com/en/work/bubivela/ | https://qctcommerce.com/az/isler/bubivela/
 
 ## Platform-specific services
 - Shopify setup: https://qctcommerce.com/shopify-magaza-kurulumu/

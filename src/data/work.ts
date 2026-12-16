@@ -9,7 +9,7 @@ export interface WorkItem {
 }
 
 export interface WorkCase {
-  slug: 'headwear' | 'misima' | 'artman' | 'adakci';
+  slug: 'headwear' | 'misima' | 'artman' | 'adakci' | 'ctseg' | 'bubivela';
   name: string;
   eyebrow: string;
   title: string;
