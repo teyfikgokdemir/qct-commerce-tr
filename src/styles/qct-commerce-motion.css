@@ -338,3 +338,6 @@ html[lang="en"] .site-main .qct-motion-home .qct-hero h1 em,
   .qct-v2.qct-motion-home .qct-check { min-height:48px!important; padding:6px 7px!important; }
   .qct-v2.qct-motion-home .qct-price-result { gap:6px!important; }
 }
+
+.qct-motion-home .qct-search-faq .qct-section-head p{color:#4b5e7a}
+.qct-motion-home .qct-close .qct-section-label,.qct-motion-home .qct-close h2 em{color:#a8c9fb}
