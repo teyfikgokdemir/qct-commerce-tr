@@ -36,7 +36,9 @@ test('homepage commerce model is static, localized and within its transfer budge
     assert.equal((comparison.match(/type="radio"/g) || []).length, 2);
     assert.equal((comparison.match(/loading="lazy"/g) || []).length, 4);
     assert.doesNotMatch(comparison, /data-showcase-replay/);
-    assert.match(comparison, /data-motion-toggle/);
+    assert.doesNotMatch(comparison, /data-motion-toggle/);
+    assert.doesNotMatch(model, /data-motion-toggle/);
+    assert.match(comparison, /qct-showcase-route/);
     assert.match(comparison, /qct-design-adakci/);
     assert.match(comparison, /qct-design-artman/);
     assert.equal((model.match(/<svg\b/g) || []).length,9);

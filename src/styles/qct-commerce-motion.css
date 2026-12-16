@@ -155,16 +155,19 @@ html[lang="en"] .site-main .qct-motion-home .qct-hero h1 em,
   .qct-system-caption { font-size:11px; }
 }
 @keyframes qct-signal-pass{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
-@keyframes qct-flow-node{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes qct-flow-node{0%,100%{transform:translateY(0)}20%,55%{transform:translateY(-9px)}75%{transform:translateY(-2px)}}
+@keyframes qct-flow-halo{0%,100%{transform:scale(.75);opacity:.4}25%,45%{transform:scale(1.2);opacity:1}}
 @keyframes qct-orbit-spin{to{transform:rotate(360deg)}}
 @keyframes qct-beacon{0%,100%{opacity:.5}50%{opacity:1}}
 @keyframes qct-flow-in { from{transform:translateY(8px);opacity:.78;} to{transform:translateY(0);opacity:1;} }
 @media (prefers-reduced-motion:no-preference) {
   .qct-layer-choice { transition:background .2s,border-color .2s; }
   [data-qct-flow-active] .qct-node-drawing{animation:qct-flow-node 3.6s ease-in-out infinite}
-  [data-qct-flow-active] .qct-system-node--1 .qct-node-drawing{animation-delay:.35s}
-  [data-qct-flow-active] .qct-system-node--2 .qct-node-drawing{animation-delay:.7s}
+  [data-qct-flow-active] .qct-system-node::before{animation:qct-flow-halo 3.6s ease-in-out infinite}
+  [data-qct-flow-active] .qct-system-node--1 :is(.qct-node-drawing),[data-qct-flow-active] .qct-system-node--1::before{animation-delay:.6s}
+  [data-qct-flow-active] .qct-system-node--2 .qct-node-drawing,[data-qct-flow-active] .qct-system-node--2::before{animation-delay:1.2s}
   [data-qct-flow-active] .qct-system-rail i{animation:qct-signal-pass 1.8s linear infinite}
+  [data-qct-flow-active] .qct-system-rail:nth-child(4) i{animation-delay:.6s}
   [data-qct-flow-active] .qct-system-baseline i{animation:qct-signal-pass 3.6s linear infinite}
   [data-qct-flow-active] .qct-system-orbit i:first-child{animation:qct-orbit-spin 14s linear infinite}
   [data-qct-flow-active] .qct-illustration-beacon{animation:qct-beacon 1.8s ease-in-out infinite}
@@ -223,12 +226,13 @@ html[lang="en"] .site-main .qct-motion-home .qct-hero h1 em,
 .qct-comparison-control legend{color:#b7ccec;font-size:13px;font-weight:650;padding:0 8px;}
 .qct-comparison-control label{min-height:44px;display:grid;place-items:center;padding:8px;border:1px solid #425c86;border-radius:10px;background:#172b4a;color:#c5d9f5;font-size:14px;font-weight:700;cursor:pointer;text-align:center;}
 .qct-comparison-control input:checked+label{background:#2859a4;color:#fff;border-color:#83b5ff;}
-.qct-comparison-control :is(input:focus-visible+label,button:focus-visible,a:focus-visible){outline:3px solid #9dcaff;outline-offset:3px;}
+.qct-comparison-control :is(input:focus-visible+label,a:focus-visible){outline:3px solid #9dcaff;outline-offset:3px;}
 .qct-compare-frame,.qct-showcase-footer{grid-column:1/-1;min-width:0;}
 .qct-compare-page{display:none;}
 #qct-design-adakci:checked~.qct-compare-frame .qct-compare-adakci,#qct-design-artman:checked~.qct-compare-frame .qct-compare-artman{display:block;}
 .qct-showcase-stage{isolation:isolate;position:relative;overflow:hidden;aspect-ratio:1.65;background:radial-gradient(ellipse at 45% 30%,#35578d 0%,transparent 65%),#0b152b;border:1px solid #5277ab;border-radius:17px;perspective:1000px;}
 .qct-showcase-grid{position:absolute;inset:0;background:linear-gradient(90deg,#9bb8f014 1px,transparent 1px),linear-gradient(#9bb8f014 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(to top,#000,transparent 90%);pointer-events:none;}
+.qct-showcase-route{position:absolute;left:7%;right:7%;bottom:4%;height:3px;overflow:hidden;border-radius:4px;background:#5f90b94a}.qct-showcase-route i{position:absolute;inset:0;background:linear-gradient(90deg,transparent,#bbf4ff,transparent);transform:translateX(-100%)}
 .qct-showcase-light{position:absolute;inset:0;background:radial-gradient(ellipse at center,#568fff40,transparent 65%);transform:translateX(-35%);opacity:.6;pointer-events:none;}
 .qct-showcase-browser{position:absolute;top:10%;left:5%;width:81%;border:1px solid #9bb7e7;overflow:hidden;border-radius:10px;background:#142345;box-shadow:0 18px 40px #02091d99;transform:rotateY(-5deg) rotateX(3deg);transform-origin:center;}
 .qct-showcase-chrome{height:25px;display:flex;gap:5px;align-items:center;padding:0 10px;background:#142541;}
@@ -246,20 +250,18 @@ html[lang="en"] .site-main .qct-motion-home .qct-hero h1 em,
 .qct-showcase-project h3{font-size:22px;line-height:1.15;margin:4px 0;color:#fff;}
 .qct-showcase-project p{font-size:12px;line-height:1.5;margin:0;color:#bccfea;}
 .qct-showcase-project a{flex-shrink:0;min-height:44px;display:inline-flex;align-items:center;gap:8px;color:#b2d6ff;font-weight:700;font-size:13px;text-underline-offset:4px;}
-.qct-showcase-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.qct-showcase-footer{padding:3px 4px 1px;}
 .qct-compare-caption{color:#b5c8e4;font-size:11px;line-height:1.45;margin:0;}
-.qct-system-footer{display:flex;align-items:center;justify-content:space-between;gap:10px}.qct-system-footer p{margin:0}
-.qct-motion-toggle{display:grid;place-items:center;flex:none;background:#1c3152;color:#c7dcfc;border:1px solid #4f6a94;border-radius:9px;min-width:44px;min-height:44px;font-size:17px;font-weight:700;cursor:pointer}
-.qct-motion-toggle[hidden]{display:none}.qct-motion-toggle:focus-visible{outline:3px solid #9dcaff;outline-offset:3px}
-@keyframes qct-browser-enter{0%,100%{transform:translate3d(0,0,0) rotateY(-5deg) rotateX(3deg)}50%{transform:translate3d(1%,-4%,0) rotateY(5deg) rotateX(-2deg)}}
-@keyframes qct-phone-enter{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-8%) rotate(-3deg)}}
+@keyframes qct-browser-enter{0%,100%{transform:translate3d(0,0,0) rotateY(-8deg) rotateX(4deg)}45%{transform:translate3d(-2%,-5%,0) rotateY(8deg) rotateX(-3deg)}75%{transform:translate3d(1%,-2%,0) rotateY(-2deg) rotateX(1deg)}}
+@keyframes qct-phone-enter{0%,100%{transform:translate3d(0,0,0) rotate(4deg)}45%{transform:translate3d(-3%,-11%,0) rotate(-6deg)}75%{transform:translate3d(3%,-3%,0) rotate(2deg)}}
 @keyframes qct-showcase-sweep{0%,15%{transform:translateX(0) skewX(-15deg);opacity:0}25%,65%{opacity:.8}80%,100%{transform:translateX(570%) skewX(-15deg);opacity:0}}
 @keyframes qct-showcase-glow{0%,100%{transform:translateX(-35%);opacity:.5}50%{transform:translateX(28%);opacity:.9}}
 @media(prefers-reduced-motion:no-preference){
- [data-showcase-running] .qct-showcase-browser{animation:qct-browser-enter 5s ease-in-out infinite;}
- [data-showcase-running] .qct-showcase-phone{animation:qct-phone-enter 5s ease-in-out infinite;}
- [data-showcase-running] .qct-showcase-scan{animation:qct-showcase-sweep 5s linear infinite;}
- [data-showcase-running] .qct-showcase-light{animation:qct-showcase-glow 5s ease-in-out infinite;}
+ [data-showcase-running] .qct-showcase-browser{animation:qct-browser-enter 7s ease-in-out infinite;}
+ [data-showcase-running] .qct-showcase-route i{animation:qct-signal-pass 2.4s linear infinite;}
+ [data-showcase-running] .qct-showcase-phone{animation:qct-phone-enter 7s .3s ease-in-out infinite;}
+ [data-showcase-running] .qct-showcase-scan{animation:qct-showcase-sweep 7s linear infinite;}
+ [data-showcase-running] .qct-showcase-light{animation:qct-showcase-glow 7s ease-in-out infinite;}
 }
 @media(max-width:760px){
  .qct-comparison-grid{grid-template-columns:minmax(0,1fr);gap:24px;}
@@ -270,7 +272,6 @@ html[lang="en"] .site-main .qct-motion-home .qct-hero h1 em,
  .qct-showcase-browser{top:16%;left:4%;width:84%;}
  .qct-showcase-phone{width:25%;right:4%;bottom:9%;}
  .qct-showcase-project{align-items:start;flex-direction:column;gap:3px;padding:12px 2px 4px;}
- .qct-showcase-footer{align-items:center;}
  .qct-showcase-device{font-size:10px;padding:5px 7px;}
 }
 @media(prefers-reduced-motion:reduce){.qct-showcase-stage *{animation:none!important;transition:none!important;}}
@@ -349,3 +350,6 @@ html[lang="en"] .site-main .qct-motion-home .qct-hero h1 em,
 .qct-motion-home .qct-search-faq .qct-section-head p{color:#4b5e7a}
 .qct-motion-home .qct-close .qct-section-label,.qct-motion-home .qct-close h2 em{color:#a8c9fb}
 .qct-motion-home .qct-m-reveal{opacity:1;will-change:auto}
+
+.qct-motion-home .qct-marquee:not([data-marquee-active]) .qct-marquee-track,.qct-motion-home .qct-marquee:active .qct-marquee-track{animation-play-state:paused}
+.qct-motion-home .qct-marquee:not([data-marquee-active]){overflow-x:auto;scrollbar-width:none}

@@ -469,18 +469,27 @@ for (const path of ['/', '/en/', '/az/']) {
 }
 
 for (const path of ['/', '/en/', '/az/']) {
-  test(`marquee pause/resume is keyboard accessible and honours reduced motion: ${path}`, async t => {
-    const page = await pageFor(t, path);
-    const control = page.locator('[data-marquee-toggle]');
-    assert.equal(await control.count(), 1, 'Missing marquee control');
-    await control.focus();
-    await page.keyboard.press('Enter');
-    assert.equal(await control.getAttribute('aria-pressed'), 'true');
-    assert.equal(await page.locator('.qct-marquee-track').evaluate(el => getComputedStyle(el).animationPlayState), 'paused');
-    await page.keyboard.press('Space');
-    assert.equal(await control.getAttribute('aria-pressed'), 'false');
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    assert.equal(await page.locator('.qct-marquee-track').evaluate(el => getComputedStyle(el).animationName), 'none');
+  test(`marquee stops on hover, focus and offscreen without a control: ${path}`, async t => {
+    const page = await pageFor(t,path,{viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+    const marquee=page.locator('[data-marquee]');
+    const track=marquee.locator('.qct-marquee-track');
+    assert.equal(await page.locator('[data-marquee-toggle]').count(),0);
+    await marquee.scrollIntoViewIfNeeded();
+    await page.waitForFunction(()=>document.querySelector('[data-marquee]').hasAttribute('data-marquee-active'));
+    await page.mouse.move(5,5);
+    assert.equal(await track.evaluate(el=>getComputedStyle(el).animationPlayState),'running');
+    await marquee.hover();
+    assert.equal(await track.evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
+    await page.mouse.move(5,5);
+    assert.equal(await track.evaluate(el=>getComputedStyle(el).animationPlayState),'running');
+    await marquee.locator('.qct-marquee-item').first().focus();
+    assert.equal(await track.evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
+    await page.evaluate(()=>document.activeElement.blur());
+    await page.locator('h1').scrollIntoViewIfNeeded();
+    await page.waitForFunction(()=>!document.querySelector('[data-marquee]').hasAttribute('data-marquee-active'));
+    assert.equal(await track.evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
+    await page.emulateMedia({reducedMotion:'reduce'});
+    assert.equal(await track.evaluate(el=>getComputedStyle(el).animationName),'none');
   });
   test(`video manual pause survives visibility changes and resume works: ${path}`, async t => {
     const page = await pageFor(t, path);
@@ -656,10 +665,9 @@ test('real project showcase animates on viewport entry, loops continuously and r
     assert.equal(await showcase.locator('[data-showcase-replay]').count(),0);
     const artmanFrame=showcase.locator('.qct-compare-artman .qct-showcase-browser');
     assert.equal(await artmanFrame.evaluate(el=>getComputedStyle(el).animationIterationCount),'infinite');
-    await showcase.locator('[data-motion-toggle]').click();
-    await page.waitForFunction(()=>!document.querySelector('[data-project-showcase]').hasAttribute('data-showcase-running'));
-    await showcase.locator('[data-motion-toggle]').click();
-    await page.waitForFunction(()=>document.querySelector('[data-project-showcase]').hasAttribute('data-showcase-running'));
+    assert.equal(await showcase.locator('[data-motion-toggle]').count(),0);
+    assert.equal(await flow.locator('[data-motion-toggle]').count(),0);
+    assert.equal(await showcase.locator('.qct-compare-artman .qct-showcase-route i').evaluate(el=>getComputedStyle(el).animationName),'qct-signal-pass');
     await flow.locator('.qct-system-stage').scrollIntoViewIfNeeded();
     await page.waitForFunction(()=>!document.querySelector('[data-project-showcase]').hasAttribute('data-showcase-running'));
     assert.equal(await flow.locator('.qct-system-panel--0 .qct-node-drawing').first().evaluate(el=>getComputedStyle(el).animationIterationCount),'infinite');
@@ -667,7 +675,7 @@ test('real project showcase animates on viewport entry, loops continuously and r
     await page.waitForFunction(()=>document.querySelector('[data-project-showcase]').hasAttribute('data-showcase-running'));
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(()=>!document.querySelector('[data-project-showcase]').hasAttribute('data-showcase-running'));
-    assert.equal(await showcase.locator('[data-motion-toggle]').isVisible(),false);
+    assert.equal(await showcase.locator('[data-motion-toggle]').count(),0);
     assert.equal(await showcase.locator('.qct-compare-artman .qct-showcase-browser').evaluate(el=>getComputedStyle(el).animationName),'none');
     await assertNoHorizontalOverflow(page,path);
     await page.close();
@@ -676,7 +684,7 @@ test('real project showcase animates on viewport entry, loops continuously and r
   await mobile.locator('.qct-compare-frame').scrollIntoViewIfNeeded();
   await mobile.waitForFunction(()=>document.querySelector('[data-project-showcase]').hasAttribute('data-showcase-running'));
   assert.equal(await mobile.locator('.qct-compare-adakci .qct-showcase-phone').evaluate(el=>getComputedStyle(el).animationName),'qct-phone-enter');
-  await mobile.waitForTimeout(5200);
+  await mobile.waitForTimeout(7300);
   assert.equal(await mobile.locator('.qct-compare-adakci .qct-showcase-phone').evaluate(el=>getComputedStyle(el).animationIterationCount),'infinite');
   assert.equal(await mobile.locator('[data-project-showcase]').getAttribute('data-showcase-running'),'');
   await assertNoHorizontalOverflow(mobile,'mobile showcase');
