@@ -6,7 +6,7 @@ export type SeoPage =
   | 'blog-google-not-visible' | 'blog-chatgpt-visibility' | 'blog-dynamic-seo-2026' | 'blog-chatgpt-ads-2026' | 'blog-chatgpt-searchbot-2026' | 'blog-multimodal-search-2026' | 'blog-web-pricing-2026'
   | 'blog-ikas-shopify-2026' | 'blog-mobile-ecommerce-conversion' | 'blog-ikas-cost-2026' | 'blog-marketplace-commission-2026'
   | 'blog-shopify-pos-tr-2026' | 'blog-micro-export-etgb-2026' | 'blog-b2b-wholesale-portal-2026'
-  | 'work' | 'work-headwear' | 'work-misima' | 'work-artman';
+  | 'work' | 'work-headwear' | 'work-misima' | 'work-artman' | 'work-adakci';
 
 interface SeoEntry { title: string; description: string; }
 
@@ -47,6 +47,7 @@ const seo: Record<SeoPage, SeoEntry> = {
   'work-headwear': { title: 'HEADWEAR E-ticaret Vaka Çalışması — QCT Commerce', description: 'HEADWEAR için ürün keşfi, çok dilli mağaza yapısı, mobil alışveriş ve teknik arama temellerini birleştiren e-ticaret çalışmasını inceleyin.' },
   'work-misima': { title: 'Misima Group Web Vaka Çalışması — QCT Commerce', description: 'Misima Group için web stratejisi, bilgi mimarisi, arayüz tasarımı ve geliştirmeyi birleştiren kurumsal dijital deneyimi inceleyin.' },
   'work-artman': { title: 'Artman Group Web Vaka Çalışması — QCT Commerce', description: 'Artman Group’un geniş kurumsal hizmet portföyünü açık kategoriler, güven içeriği ve iletişim yollarıyla düzenleyen web çalışmasını inceleyin.' },
+  'work-adakci': { title: 'Adakçı / Öz-Ha Bağış Sitesi — QCT Commerce', description: "Adakçı / Öz-Ha için kampanyaları, mobil bağış sepetini ve medya galerisini bir araya getiren çok dilli bağış platformu." },
 };
 
 export function getPageSeo(page: SeoPage): SeoEntry { return seo[page]; }

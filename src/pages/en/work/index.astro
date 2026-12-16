@@ -4,6 +4,29 @@ import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 
 const cases = [
+{
+  "name": "Adakçı / Öz-Ha",
+  "sector": "Multilingual donation website",
+  "image": "/images/work/adakci/adakci-ozha-cover.jpg",
+  "alt": "Sacrifice, meal and Ramadan iftar donation cards on the Adakçı / Öz-Ha website",
+  "challenge": "Make it easy to find the right campaign and understand the donation options.",
+  "system": "Multilingual campaign pages, a mobile donation basket and a dedicated field media gallery.",
+  "outcome": "A multilingual donation website bringing campaign pages, a mobile donation basket and a field media gallery together.",
+  "facts": [
+    "Live donation website",
+    "Multilingual routes",
+    "Campaign and donation flow",
+    "Photo and video gallery"
+  ],
+  "caseStudyUrl": "/en/work/adakci/",
+  "liveUrl": "https://adakciozha.org.tr/",
+  "relatedServices": [
+    {
+      "label": "Web design",
+      "href": "/en/web-design/"
+    }
+  ]
+},
   {
     name: 'HEADWEAR',
     sector: 'Multilingual e-commerce',
@@ -80,14 +103,14 @@ const cases = [
     <div class="container">
       <div class="section-heading">
         <p class="eyebrow">Evidence before claims</p>
-        <h2>Three different business models. Three focused digital structures.</h2>
+        <h2>Different project needs. Focused digital structures.</h2>
         <p>We describe only observable scope and live outputs. No invented performance figures or unsupported growth claims.</p>
       </div>
       <div class="qct-work-showcase__list">
         {cases.map((item, index) => (
           <article class="qct-work-showcase__card">
             <a class="qct-work-showcase__image" href={item.caseStudyUrl} aria-label={`Read the ${item.name} case study`}>
-              <img src={item.image} alt={item.alt} width="1600" height="1000" loading="lazy" decoding="async" />
+              <img src={item.image} alt={item.alt} width={item.caseStudyUrl === '/en/work/adakci/' ? 1200 : 1600} height={item.caseStudyUrl === '/en/work/adakci/' ? 630 : 1000} loading="lazy" decoding="async" />
             </a>
             <div class="qct-work-showcase__content">
               <p class="qct-work-showcase__index">0{index + 1} / {item.sector}</p>
