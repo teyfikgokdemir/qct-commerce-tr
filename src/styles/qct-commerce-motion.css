@@ -229,22 +229,15 @@ html[lang="en"] .site-main .qct-motion-home .qct-hero h1 em,
 .qct-project-band__track{display:flex;width:max-content;--portfolio-gap:clamp(12px,1vw,18px)}
 .qct-project-band__set{display:flex;gap:var(--portfolio-gap);margin:0;padding:0 var(--portfolio-gap) 0 0;list-style:none}
 .qct-project-band__set[data-project-copy]{display:none}
-.qct-project-band__card{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;width:clamp(270px,32.3vw,620px);height:clamp(174px,15vw,292px);padding:clamp(16px,1.5vw,28px);color:var(--ink,#dfebce);background:var(--tile,#202922);border:1px solid #ffffff35;border-radius:18px}
-.qct-project-band__card strong{font:800 clamp(2.2rem,4.7vw,5.4rem)/.92 Arial,sans-serif;letter-spacing:-.075em;text-wrap:balance}
-.qct-project-band__card svg{position:absolute;inset:0 0 0 auto;width:63%;height:100%;z-index:-1;color:var(--art,#a2af75)}
-.qct-project-band__card[data-portfolio-project=artman]{--tile:#302b3d;--ink:#edddff;--art:#b5a0da}
-.qct-project-band__card[data-portfolio-project=ctseg]{--tile:#202e38;--ink:#ddebff;--art:#829db6}
-.qct-project-band__card[data-portfolio-project=qctstudio]{--tile:#302e20;--ink:#eee8ad;--art:#a7ab65}
-.qct-project-band__card[data-portfolio-project=olivon]{--tile:#283426;--ink:#e1ecc7;--art:#97ad79}
-.qct-project-band__card[data-portfolio-project=mythborn]{--tile:#35263b;--ink:#f2dafa;--art:#bb8da6}
-.qct-project-band__card[data-portfolio-project=qctone]{--tile:#193434;--ink:#d8f2ea;--art:#79b4a4}
-.qct-project-band__card[data-portfolio-project=ramazan-bozkurt]{--tile:#352c29;--ink:#f3e5db;--art:#bf9680}
-.qct-project-band__card[data-portfolio-project=babyloviess]{--tile:#3c2b35;--ink:#f8dfe8;--art:#ca9cab}
+.qct-project-band__card{position:relative;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;flex:none;width:clamp(184px,18vw,276px);height:clamp(278px,29vw,424px);padding:clamp(12px,1.4vw,21px) 8px 0;color:#e9eae1;background:radial-gradient(ellipse at 50% 45%,#28313b,#171c21 74%);border:1px solid #ffffff35;border-radius:16px}
+.qct-project-band__phone{height:100%;max-width:100%;aspect-ratio:39/72;display:block;overflow:hidden;padding:4px;border-radius:clamp(14px,1.6vw,24px);border:1px solid #86919b;background:#080a0d;box-shadow:0 8px 20px #0008}
+.qct-project-band__preview{display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:top;border-radius:clamp(10px,1.25vw,19px)}
+.qct-project-band__placeholder{display:grid;place-items:center;padding:20px;text-align:center;color:#e3dce8}
+.qct-project-band__card strong{display:block;padding:10px 7px 12px;font:700 clamp(.94rem,1.3vw,1.22rem)/1.2 Arial,sans-serif;letter-spacing:-.025em;text-align:center}
 /* Keyboard focus reveals the whole set without relying on animation or script. */
 .qct-project-band__viewport:focus .qct-project-band__track{width:100%}
-.qct-project-band__viewport:focus .qct-project-band__set:not([data-project-copy]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));width:100%;padding:0 18px}
+.qct-project-band__viewport:focus .qct-project-band__set:not([data-project-copy]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,182px),1fr));width:100%;padding:0 18px}
 .qct-project-band__viewport:focus .qct-project-band__card{width:100%}
-.qct-project-band__viewport:focus .qct-project-band__card strong{font-size:clamp(1.8rem,3.1vw,3.6rem)}
 @keyframes qct-work-marquee{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:no-preference){
  [data-project-enhanced] .qct-project-band__viewport:not(:focus){overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6% 94%,transparent)}
@@ -258,7 +251,6 @@ html[lang="en"] .site-main .qct-motion-home .qct-hero h1 em,
 @media(max-width:680px){
  .qct-project-band__heading{width:calc(100% - 36px);align-items:start;flex-direction:column;gap:9px}
  .qct-project-band__set{padding-inline-start:18px}
- .qct-project-band__card strong{font-size:clamp(2.55rem,9vw,3.5rem)}
 }
 /* Compact quote builder: all controls, prices and exclusions remain visible. */
 .qct-v2.qct-motion-home > .qct-hero { padding-top:clamp(22px,3vw,44px)!important; }

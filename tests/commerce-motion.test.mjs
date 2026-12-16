@@ -34,11 +34,29 @@ test('homepage commerce model is static, localized and within its transfer budge
     assert.ok(gzipSync(model).length <= 2200, locale + ': model HTML budget');
     const comparison = html.match(/<section class="qct-project-band"[^>]*>[\s\S]*?<\/section>/)?.[0];
     assert.ok(comparison, locale + ': portfolio HTML');
-    assert.equal((comparison.match(/data-portfolio-project=/g) || []).length, 18);
+    assert.equal((comparison.match(/data-portfolio-project=/g) || []).length, 20);
     assert.equal((comparison.match(/data-project-copy\b/g) || []).length, 1);
-    for (const project of ['adakci','artman','ctseg','qctstudio','olivon','mythborn','qctone','ramazan-bozkurt','babyloviess']) {
+    for (const project of ['adakci','artman','ctseg','qctstudio','olivon','mythborn','qctone','ramazan-bozkurt','bubivela','teyfikgokdemir']) {
       assert.equal((comparison.match(new RegExp('data-portfolio-project="' + project + '"', 'g')) || []).length, 2);
     }
+
+    const images = [...comparison.matchAll(/<img[^>]*src="(\/images\/work\/portfolio-mobile\/[^"]+)"[^>]*>/g)];
+    assert.equal(images.length, 20, locale + ': 10 captures in both halves');
+    assert.equal(new Set(images.map(([,src]) => src)).size, 10);
+    assert.equal((comparison.match(/class="qct-project-band__phone"/g) || []).length, 20);
+    for (const [tag] of images) {
+      const width = Number(tag.match(/width="(\d+)"/)?.[1]);
+      const height = Number(tag.match(/height="(\d+)"/)?.[1]);
+      assert.ok(width > 0 && height > width, locale + ': portrait preview');
+    }
+    let bytes = 0;
+    for (const src of new Set(images.map(([,src]) => src))) {
+      const asset = readFileSync(new URL('../dist' + src, import.meta.url));
+      assert.equal(asset.subarray(8,12).toString(), 'WEBP');
+      assert.ok(asset.length < 65000);
+      bytes += asset.length;
+    }
+    assert.ok(bytes <= 390000, locale + ': total unique preview transfer budget');
     assert.doesNotMatch(comparison, /<button|type="radio"|data-motion-toggle/);
     assert.doesNotMatch(model, /data-motion-toggle/);
     assert.equal((model.match(/<svg\b/g) || []).length,9);
@@ -46,11 +64,47 @@ test('homepage commerce model is static, localized and within its transfer budge
   }
 });
 
-test('work indexes retain existing cases and render seven additional portfolio cards', () => {
+test('work indexes retain existing cases and render eight additional portfolio cards', () => {
   for (const path of ['dist/calismalar/index.html', 'dist/en/work/index.html', 'dist/az/isler/index.html']) {
     const html = read(path);
-    assert.equal((html.match(/data-portfolio-entry=/g) || []).length, 7, path);
-    for (const name of ['CTSEG', 'QCT Studio', 'Olivon', 'Mythborn', 'QCTONE', 'Ramazan Bozkurt', 'Babyloviess']) assert.ok(html.includes(name), path + ': ' + name);
+    assert.equal((html.match(/data-work-grid/g) || []).length, 1, path);
+    assert.equal((html.match(/<article class="qct-work-card"/g) || []).length, 12, path);
+    assert.equal((html.match(/data-portfolio-entry=/g) || []).length, 8, path);
+    assert.equal((html.match(/qct-portfolio-card__placeholder">/g) || []).length, 0, path);
+    assert.equal((html.match(/<img[^>]*src="\/images\/work\/portfolio-previews\//g) || []).length, 8, path);
+    for (const name of ['CTSEG', 'QCT Studio', 'Olivon', 'Mythborn', 'QCTONE', 'Ramazan Bozkurt', 'Bubivela', 'Teyfik Gökdemir']) assert.ok(html.includes(name), path + ': ' + name);
     for (const id of ['adakci', 'artman', 'misima', 'headwear']) assert.ok(html.includes('/' + id + '/'), path + ': existing ' + id);
+  }
+});
+
+test('portfolio schema, sitemap and discovery files reflect the localized published collection', () => {
+  const origin = 'https://qctcommerce.com';
+  const sitemap = read('dist/sitemap-0.xml');
+  const short = read('dist/llms.txt');
+  const full = read('dist/llms-full.txt');
+  for (const path of ['/', '/en/', '/az/', '/calismalar/', '/en/work/', '/az/isler/']) {
+    const node = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].find(match => match[1].includes(`<loc>${origin}${path}</loc>`));
+    assert.ok(node, path + ': sitemap entry');
+    assert.match(node[1], /<lastmod>\d{4}-\d{2}-\d{2}/, path + ': substantive update timestamp');
+  }
+  for (const path of ['/calismalar/', '/en/work/', '/az/isler/']) {
+    const html = read('dist' + path + 'index.html');
+    const data = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+      .map(([, json]) => JSON.parse(json)).find(entry => entry['@type'] === 'ItemList');
+    assert.ok(data, path + ': portfolio ItemList');
+    assert.equal(data.numberOfItems, 12);
+    assert.equal(data.itemListElement.length, 12);
+    for (const item of data.itemListElement) {
+      const itemUrl = new URL(item.url);
+      assert.equal(itemUrl.origin, origin);
+      if (itemUrl.hash) assert.ok(html.includes(`id="${itemUrl.hash.slice(1)}"`), item.url);
+      else assert.ok(read('dist' + itemUrl.pathname + 'index.html').includes('<h1'), item.url);
+    }
+    assert.ok(short.includes(origin + path) && full.includes(origin + path), path + ': discovery source links');
+  }
+  for (const doc of [short, full]) {
+    assert.match(doc, /Bubivela/);
+    assert.match(doc, /Teyfik Gökdemir/);
+    assert.match(doc, /\+90 532 622 63 36/);
   }
 });

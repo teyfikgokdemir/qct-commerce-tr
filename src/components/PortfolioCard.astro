@@ -1,0 +1,70 @@
+---
+import type { PortfolioLocale } from '../data/portfolio-projects';
+
+interface Props {
+  id: string;
+  name: string;
+  sector: string;
+  summary: string;
+  lang: PortfolioLocale;
+  image?: { src: string; width: number; height: number; alt: string };
+  facts?: { label?: string; value: string }[];
+  details?: { label: string; value: string }[];
+  relatedServices?: { label: string; href: string }[];
+  caseHref?: string;
+  liveUrl?: string;
+  added?: boolean;
+  eager?: boolean;
+}
+const { id, name, sector, summary, lang, image, facts = [], details = [], relatedServices = [], caseHref, liveUrl, added, eager } = Astro.props;
+const link = caseHref || liveUrl;
+const PreviewTag = link && image ? 'a' : 'div';
+const copy = {
+  tr: { caseStudy: 'Vaka çalışmasını okuyun', visit: 'Siteyi ziyaret edin', project: 'Portföy projesi', noPreview: 'Site ön izlemesi mevcut değil', related: 'İlgili hizmetler' },
+  en: { caseStudy: 'Read case study', visit: 'Visit website', project: 'Portfolio project', noPreview: 'Website preview unavailable', related: 'Related capabilities' },
+  az: { caseStudy: 'Layihənin təfərrüatlarına baxın', visit: 'Sayta keçin', project: 'Portfel layihəsi', noPreview: 'Saytın önizləməsi mövcud deyil', related: 'Əlaqəli xidmətlər' },
+}[lang];
+const displayUrl = liveUrl?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+---
+<article class="qct-work-card" id={`portfolio-${id}`} data-portfolio-entry={added ? id : undefined}>
+  {id === 'bubivela' && <span id="portfolio-babyloviess" class="qct-portfolio-card__alias" aria-hidden="true"></span>}
+  <PreviewTag class="qct-portfolio-card__preview" href={link && image ? link : undefined} aria-label={link && image ? `${name}: ${caseHref ? copy.caseStudy : copy.visit}` : undefined}>
+    <div class="qct-work-browser-frame">
+      <div class="qct-work-browser-bar" aria-hidden="true">
+        <span class="qct-work-browser-dots"><i /><i /><i /></span>
+        <span class="qct-work-browser-url">{displayUrl || copy.project}</span>
+      </div>
+      {image ? (
+        <img class="qct-portfolio-card__screenshot" src={image.src} width={image.width} height={image.height} alt={image.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      ) : (
+        <div class="qct-portfolio-card__placeholder"><strong>{name}</strong><span>{copy.noPreview}</span></div>
+      )}
+    </div>
+  </PreviewTag>
+  <div class="qct-work-card__body">
+    <div class="qct-work-card__meta"><span>{sector}</span></div>
+    <h2>{name}</h2>
+    <p>{summary}</p>
+    {details.length > 0 && <dl class="qct-portfolio-card__details">
+      {details.map(item => <div><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
+    </dl>}
+    {facts.length > 0 && <ul role="list" class="qct-work-facts-grid">
+      {facts.map(fact => (
+        <li class="qct-work-fact-pill">
+          {fact.label && <small>{fact.label}</small>}
+          <strong>
+            {lang === 'tr' && fact.value.toLowerCase().includes('canlı') && <span class="qct-spec-live-dot" aria-hidden="true"></span>}
+            {fact.value}
+          </strong>
+        </li>
+      ))}
+    </ul>}
+    {relatedServices.length > 0 && <div class="qct-portfolio-card__services" aria-label={copy.related}>
+      {relatedServices.map(service => <a href={service.href}>{service.label}</a>)}
+    </div>}
+    {link && <div class="qct-portfolio-card__actions">
+      <a class="qct-work-link" href={link} aria-label={`${name}: ${caseHref ? copy.caseStudy : copy.visit}`}>{caseHref ? copy.caseStudy : copy.visit} <span aria-hidden="true">{caseHref ? '→' : '↗'}</span></a>
+      {lang === 'en' && caseHref && liveUrl && <a class="qct-work-link" href={liveUrl} aria-label={`${name}: ${copy.visit}`}>{copy.visit} <span aria-hidden="true">↗</span></a>}
+    </div>}
+  </div>
+</article>

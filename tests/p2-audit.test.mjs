@@ -583,7 +583,7 @@ test('three localized commerce models work with keyboard and without JavaScript,
     assert.equal(await panels.nth(0).isVisible(), true);
     const comparison = page.locator('[data-project-showcase]');
     const viewport = comparison.locator('[data-project-viewport]');
-    assert.equal(await comparison.locator('[data-portfolio-project]').count(), 18);
+    assert.equal(await comparison.locator('[data-portfolio-project]').count(), 20);
     await viewport.focus();
     assert.equal(await viewport.evaluate(el => document.activeElement === el), true);
     assert.equal(await viewport.locator('ul:not([aria-hidden])').evaluate(el => getComputedStyle(el).display), 'grid');
@@ -681,4 +681,29 @@ test('portfolio ribbon loops, pauses on hover and out of view, and respects redu
   await mobile.waitForFunction(() => document.querySelector('[data-project-showcase]').hasAttribute('data-showcase-running'));
   assert.equal(await band.locator('[data-project-track]').evaluate(el => getComputedStyle(el).animationIterationCount), 'infinite');
   await assertNoHorizontalOverflow(mobile,'mobile portfolio');
+});
+
+test('all work indexes use two columns at desktop widths and one on phones', async t => {
+  for (const path of ['/calismalar/', '/en/work/', '/az/isler/']) {
+    const page = await pageFor(t, path, { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+    const grid = page.locator('[data-work-grid]');
+    const cards = grid.locator('article');
+    assert.equal(await cards.count(), 12, path);
+    const layout = () => cards.evaluateAll(elements => elements.slice(0,3).map(el => ({
+      x: el.offsetLeft, y: el.offsetTop, width: el.offsetWidth,
+    })));
+    let [one,two,three] = await layout();
+    assert.equal(one.y,two.y,path + ': first row');
+    assert.ok(one.x < two.x && three.y > one.y,path + ': desktop grid');
+    assert.ok(Math.abs(one.width - two.width) <= 1,path + ': equal card widths');
+    await page.setViewportSize({ width: 390, height: 844 });
+    [one,two,three] = await layout();
+    assert.equal(one.x,two.x,path + ': mobile columns');
+    assert.ok(one.y < two.y && two.y < three.y,path + ': mobile rows');
+    await assertNoHorizontalOverflow(page,path);
+    const first = cards.first().locator('img');
+    await first.scrollIntoViewIfNeeded();
+    await first.evaluate(img => img.decode());
+    await page.close();
+  }
 });

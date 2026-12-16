@@ -1,0 +1,79 @@
+---
+import PortfolioCard from './PortfolioCard.astro';
+import { addedProjects, portfolioPreview, type PortfolioLocale } from '../data/portfolio-projects';
+
+type Card = Omit<import('astro').ComponentProps<typeof PortfolioCard>, 'lang'>;
+interface Props { lang: PortfolioLocale; existing: Card[] }
+const { lang, existing } = Astro.props;
+const labels = {
+  tr: { type: 'Proje türü', list: 'Portföy projeleri', preview: 'sitesinin masaüstü ön izlemesi' },
+  en: { type: 'Project type', list: 'Portfolio projects', preview: 'desktop website preview' },
+  az: { type: 'Layihə növü', list: 'Portfel layihələri', preview: 'saytının masaüstü önizləməsi' },
+}[lang];
+const additions: Card[] = addedProjects.map(project => {
+  const preview = portfolioPreview[project.id];
+  return {
+    id: project.id,
+    name: project.name,
+    sector: project.sector[lang],
+    summary: project.label[lang],
+    ...(preview ? { image: { ...preview, alt: `${project.name} ${labels.preview}` } } : {}),
+    liveUrl: project.url,
+    facts: [{ label: labels.type, value: project.sector[lang] }],
+    added: true,
+  };
+});
+---
+<div class="qct-work-list__grid qct-portfolio-grid" data-work-grid aria-label={labels.list}>
+  {[...existing, ...additions].map(card => <PortfolioCard {...card} lang={lang} />)}
+</div>
+<style is:global>
+  .qct-work-list__grid.qct-portfolio-grid {
+    grid-template-columns: minmax(0,1fr);
+    gap: clamp(24px,3.2vw,48px);
+  }
+  @media (min-width: 900px) {
+    .qct-work-list__grid.qct-portfolio-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  }
+  .qct-portfolio-grid > .qct-work-card {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto 1fr;
+    position: relative;
+    align-items: stretch;
+    align-content: start;
+    min-width: 0;
+    gap: 0;
+    padding: 0;
+    border: 1px solid var(--qct-color-line-strong,#cbd5e1);
+    background: var(--qct-color-surface,#fff);
+    border-radius: 18px;
+    overflow: hidden;
+    scroll-margin-top: 96px;
+  }
+  .qct-portfolio-card__alias { position: absolute; top: 0; scroll-margin-top: 96px; }
+  .qct-portfolio-card__preview { display: block; }
+  a.qct-portfolio-card__preview:focus-visible { position: relative; z-index: 1; outline: 3px solid #2563eb; outline-offset: -4px; }
+  .qct-portfolio-grid .qct-work-browser-frame { border: 0; border-radius: 0; box-shadow: none; }
+  .qct-portfolio-card__screenshot,.qct-portfolio-card__placeholder {
+    display: block; aspect-ratio: 16/10; width: 100%;
+  }
+  .qct-portfolio-card__screenshot { object-fit: cover; object-position: top; height: auto; }
+  .qct-portfolio-card__placeholder {
+    display: grid; gap: 5px; place-content: center; text-align: center;
+    background: #121e31; color: #e1e8f4; padding: 18px;
+  }
+  .qct-portfolio-card__placeholder strong { font-size: clamp(1.4rem,3vw,2.7rem); letter-spacing: -.04em; }
+  .qct-portfolio-card__placeholder span { color: #aebdd2; font-size: .88rem; }
+  .qct-portfolio-grid .qct-work-card__body { display: flex; flex-direction: column; padding: clamp(20px,3vw,34px); }
+  .qct-portfolio-grid .qct-work-card h2 { margin: 10px 0 12px; overflow-wrap: anywhere; font-size: clamp(1.85rem,3vw,2.8rem); }
+  .qct-portfolio-grid .qct-work-facts-grid { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 16px 0 0; }
+  .qct-portfolio-grid .qct-work-fact-pill { max-width: 100%; overflow-wrap: anywhere; }
+  .qct-portfolio-card__details { margin: 16px 0 0; }
+  .qct-portfolio-card__details div { border-top: 1px solid var(--qct-color-line,#e2e8f0); padding: 11px 0; }
+  .qct-portfolio-card__details dt { font-weight: 700; }
+  .qct-portfolio-card__details dd { margin: 4px 0 0; color: var(--qct-color-muted,#475569); }
+  .qct-portfolio-card__services,.qct-portfolio-card__actions { display: flex; gap: 6px 20px; flex-wrap: wrap; }
+  .qct-portfolio-card__services { margin-top: 16px; font-size: .88rem; }
+  .qct-portfolio-card__actions { margin-top: auto; padding-top: 14px; }
+  .qct-portfolio-grid .qct-work-link { margin: 0; }
+</style>

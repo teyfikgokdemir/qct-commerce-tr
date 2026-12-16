@@ -1,12 +1,11 @@
 ---
-import { featuredProjects, type PortfolioLocale } from '../data/portfolio-projects';
-import PortfolioArt from './PortfolioArt.astro';
+import { featuredProjects, portfolioPhonePreview, type PortfolioLocale } from '../data/portfolio-projects';
 interface Props { lang: PortfolioLocale }
 const { lang } = Astro.props;
 const copy = {
-  tr: { eyebrow: 'ÖRNEK PROJELER', title: 'Seçili çalışmalar.', intro: 'Farklı sektörler, farklı ihtiyaçlar. QCT ekosisteminden seçili projeler.', all: 'Tüm çalışmaları inceleyin', href: '/calismalar/', project: 'Proje' },
-  en: { eyebrow: 'PROJECT PORTFOLIO', title: 'Selected work.', intro: 'Different sectors, different needs. Selected projects from across the QCT ecosystem.', all: 'Explore all work', href: '/en/work/', project: 'Project' },
-  az: { eyebrow: 'LAYİHƏ NÜMUNƏLƏRİ', title: 'Seçilmiş işlər.', intro: 'Fərqli sahələr, fərqli ehtiyaclar. QCT ekosistemindən seçilmiş layihələr.', all: 'Bütün işlərə baxın', href: '/az/isler/', project: 'Layihə' },
+  tr: { eyebrow: 'ÖRNEK PROJELER', title: 'Seçili çalışmalar.', intro: 'Farklı sektörler, farklı ihtiyaçlar. QCT ekosisteminden seçili projeler.', all: 'Tüm çalışmaları inceleyin', href: '/calismalar/', noPreview: 'Site ön izlemesi mevcut değil' },
+  en: { eyebrow: 'PROJECT PORTFOLIO', title: 'Selected work.', intro: 'Different sectors, different needs. Selected projects from across the QCT ecosystem.', all: 'Explore all work', href: '/en/work/', noPreview: 'Website preview unavailable' },
+  az: { eyebrow: 'LAYİHƏ NÜMUNƏLƏRİ', title: 'Seçilmiş işlər.', intro: 'Fərqli sahələr, fərqli ehtiyaclar. QCT ekosistemindən seçilmiş layihələr.', all: 'Bütün işlərə baxın', href: '/az/isler/', noPreview: 'Saytın önizləməsi mövcud deyil' },
 }[lang];
 const projects = featuredProjects.map(project => project.id === "adakci" && lang === "en"
   ? { ...project, name: "Adakçı / Öz-Ha" } : project);
@@ -24,13 +23,18 @@ const projects = featuredProjects.map(project => project.id === "adakci" && lang
     <div class="qct-project-band__track" data-project-track>
       {[false, true].map(isCopy => (
         <ul class="qct-project-band__set" role="list" aria-hidden={isCopy ? 'true' : undefined} data-project-copy={isCopy ? '' : undefined}>
-          {projects.map(project => (
-            <li class="qct-project-band__card" data-portfolio-project={project.id}>
-              <span>{copy.project} / {project.name}</span>
-              <PortfolioArt id={project.id} />
-              <strong>{project.name}</strong>
-            </li>
-          ))}
+          {projects.map(project => {
+            const preview = portfolioPhonePreview[project.id];
+            return (
+              <li class="qct-project-band__card" data-portfolio-project={project.id}>
+                {preview ? <div class="qct-project-band__phone">
+                  <img class="qct-project-band__preview" src={preview.src} width={preview.width} height={preview.height} loading="lazy" decoding="async" alt="" />
+                </div> :
+                  <div class="qct-project-band__placeholder"><span>{copy.noPreview}</span></div>}
+                <strong>{project.name}</strong>
+              </li>
+            );
+          })}
         </ul>
       ))}
     </div>
