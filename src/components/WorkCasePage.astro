@@ -153,7 +153,7 @@ const creativeWorkSchema = {
         <p class="qct-work-eyebrow">{labels.tasks}</p>
         <h2 id="qct-work-done-title">{labels.taskTitle}</h2>
         <div class="qct-work-steps">
-          {work.work.map((item, index) => <article><span>0{index + 1}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}
+          {work.work.map((item, index) => <article>{!commerceCase && <span>0{index + 1}</span>}<h3>{item.title}</h3><p>{item.text}</p></article>)}
         </div>
       </div>
     </section>
@@ -199,6 +199,36 @@ const creativeWorkSchema = {
 
 
 <style is:global>
+  .qct-work-case--portfolio .qct-work-steps h3 {
+    margin-top: 0;
+  }
+  .qct-work-case--portfolio :is(#qct-work-done-title, #qct-work-related-title) {
+    max-width: none;
+  }
+  @media (min-width: 921px) {
+    .qct-work-case--portfolio .qct-work-steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .qct-work-case--portfolio :is(.qct-work-case__work, .qct-work-related) > .container {
+      container-type: inline-size;
+    }
+    .qct-work-case--portfolio :is(#qct-work-done-title, #qct-work-related-title) {
+      font-size: clamp(1.55rem, 3.45cqi, 3.25rem);
+      white-space: nowrap;
+    }
+  }
+  @media (max-width: 700px) {
+    .qct-work-case--portfolio .qct-work-case__work > .container {
+      width: calc(100% - 36px);
+      padding-inline: 0;
+      container-type: inline-size;
+    }
+    .qct-work-case--portfolio #qct-work-done-title {
+      font-size: clamp(1rem, 5.57cqi, 2.05rem);
+      white-space: nowrap;
+    }
+  }
+
   .site-main .qct-work-case--portfolio .qct-work-case__hero h1 {
     max-width: none;
     overflow-wrap: anywhere;

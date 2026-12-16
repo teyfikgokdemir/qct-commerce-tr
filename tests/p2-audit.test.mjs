@@ -727,6 +727,7 @@ test('new case studies are reachable from their work cards and preserve the exis
       }
       for (const width of [320, 390, 901, 1024, 1440]) {
         await page.setViewportSize({ width, height: 844 });
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
         const layout = await heading.evaluate(async h => {
           await document.fonts.ready;
           const range = document.createRange();
@@ -743,7 +744,26 @@ test('new case studies are reachable from their work cards and preserve the exis
         if (width >= 901) assert.equal(layout.lines, 1, expected + ' desktop heading at ' + width + 'px');
       }
       await page.setViewportSize({ width: 390, height: 844 });
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       assert.equal(await article.locator('.qct-work-steps article').count(), 3);
+      assert.equal(await article.locator('.qct-work-steps article > span').count(), 0);
+      for (const width of [320, 390, 921, 1440]) {
+        await page.setViewportSize({ width, height: 844 });
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        for (const selector of width >= 921 ? ['#qct-work-done-title', '#qct-work-related-title'] : ['#qct-work-done-title']) {
+          const boxes = await page.locator(selector).evaluate(el => {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            const rects = Array.from(range.getClientRects());
+            const bounds = el.getBoundingClientRect();
+            return { lines: new Set(rects.map(r => Math.round(r.top))).size, fits: rects.every(r => r.left >= bounds.left - 1 && r.right <= bounds.right + 1) };
+          });
+          assert.deepEqual(boxes, { lines: 1, fits: true }, expected + ' ' + selector + ' at ' + width + 'px');
+        }
+      }
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+
       assert.equal(await article.locator('.qct-work-case__actions a').first().getAttribute('href'), id === 'ctseg' ? 'https://ctseg.com.tr/' : 'https://bubivela.com/');
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://qctcommerce.com' + expected);
       await assertNoHorizontalOverflow(page, expected);
