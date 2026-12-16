@@ -573,13 +573,13 @@ test('three localized commerce models work with keyboard and without JavaScript,
     await model.locator('label').nth(0).click();
     assert.equal(await panels.nth(0).isVisible(), true);
     const comparison = page.locator('.qct-comparison');
-    await comparison.locator('label[for="qct-design-headwear"]').click();
-    assert.equal(await comparison.locator('.qct-compare-headwear').isVisible(), true);
-    assert.equal(await comparison.locator('.qct-compare-misima').isVisible(), false);
-    await comparison.locator('#qct-design-headwear').focus();
+    await comparison.locator('label[for="qct-design-artman"]').click();
+    assert.equal(await comparison.locator('.qct-compare-artman').isVisible(), true);
+    assert.equal(await comparison.locator('.qct-compare-adakci').isVisible(), false);
+    await comparison.locator('#qct-design-artman').focus();
     await page.keyboard.press('ArrowLeft');
-    assert.equal(await comparison.locator('.qct-compare-misima').isVisible(), true);
-    assert.equal(await comparison.locator('.qct-compare-misima').evaluate(el => getComputedStyle(el).animationName), 'none');
+    assert.equal(await comparison.locator('.qct-compare-adakci').isVisible(), true);
+    assert.equal(await comparison.locator('.qct-compare-adakci').evaluate(el => getComputedStyle(el).animationName), 'none');
     await assertNoHorizontalOverflow(page, path);
     await page.close();
   }
@@ -631,7 +631,7 @@ test('compact quote builder fits desktop fold and is reachable within one mobile
   }
 });
 
-test('real project showcase animates on viewport entry, replays and respects motion preferences', async t => {
+test('real project showcase animates on viewport entry, loops continuously and respects motion preferences', async t => {
   for (const path of ['/', '/en/', '/az/']) {
     const page = await pageFor(t,path,{viewport:{width:1440,height:900},reducedMotion:'no-preference'});
     const showcase = page.locator('[data-project-showcase]');
@@ -642,31 +642,43 @@ test('real project showcase animates on viewport entry, replays and respects mot
     assert.equal(await flow.locator('.qct-system-panel--0 .qct-system-rail i').first().evaluate(el=>getComputedStyle(el).animationName),'qct-signal-pass');
     await showcase.locator('.qct-compare-frame').scrollIntoViewIfNeeded();
     await page.waitForFunction(()=>document.querySelector('[data-project-showcase]').hasAttribute('data-showcase-running'));
-    const browserFrame = showcase.locator('.qct-compare-misima .qct-showcase-browser');
+    const browserFrame = showcase.locator('.qct-compare-adakci .qct-showcase-browser');
     assert.equal(await browserFrame.evaluate(el=>getComputedStyle(el).animationName),'qct-browser-enter');
     const initial=await browserFrame.evaluate(el=>getComputedStyle(el).transform);
-    await page.waitForTimeout(250);
-    assert.notEqual(await browserFrame.evaluate(el=>getComputedStyle(el).transform),initial);
-    const image=showcase.locator('.qct-compare-misima img').first();
+    await page.waitForFunction(previous => getComputedStyle(document.querySelector('.qct-compare-adakci .qct-showcase-browser')).transform !== previous, initial, {timeout:5000});
+    const image=showcase.locator('.qct-compare-adakci img').first();
     await image.evaluate(el=>el.decode());
     assert.ok(await image.evaluate(el=>el.naturalWidth>0));
-    await showcase.locator('label[for="qct-design-headwear"]').click();
+    await showcase.locator('label[for="qct-design-artman"]').click();
     await page.waitForFunction(()=>document.querySelector('[data-project-showcase]').hasAttribute('data-showcase-running'));
-    assert.equal(await showcase.locator('.qct-compare-headwear').isVisible(),true);
-    assert.equal(await showcase.locator('.qct-compare-misima').isVisible(),false);
-    await showcase.locator('[data-showcase-replay]').click();
+    assert.equal(await showcase.locator('.qct-compare-artman').isVisible(),true);
+    assert.equal(await showcase.locator('.qct-compare-adakci').isVisible(),false);
+    assert.equal(await showcase.locator('[data-showcase-replay]').count(),0);
+    const artmanFrame=showcase.locator('.qct-compare-artman .qct-showcase-browser');
+    assert.equal(await artmanFrame.evaluate(el=>getComputedStyle(el).animationIterationCount),'infinite');
+    await showcase.locator('[data-motion-toggle]').click();
+    await page.waitForFunction(()=>!document.querySelector('[data-project-showcase]').hasAttribute('data-showcase-running'));
+    await showcase.locator('[data-motion-toggle]').click();
+    await page.waitForFunction(()=>document.querySelector('[data-project-showcase]').hasAttribute('data-showcase-running'));
+    await flow.locator('.qct-system-stage').scrollIntoViewIfNeeded();
+    await page.waitForFunction(()=>!document.querySelector('[data-project-showcase]').hasAttribute('data-showcase-running'));
+    assert.equal(await flow.locator('.qct-system-panel--0 .qct-node-drawing').first().evaluate(el=>getComputedStyle(el).animationIterationCount),'infinite');
+    await showcase.locator('.qct-compare-frame').scrollIntoViewIfNeeded();
     await page.waitForFunction(()=>document.querySelector('[data-project-showcase]').hasAttribute('data-showcase-running'));
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(()=>!document.querySelector('[data-project-showcase]').hasAttribute('data-showcase-running'));
-    assert.equal(await showcase.locator('[data-showcase-replay]').isVisible(),false);
-    assert.equal(await showcase.locator('.qct-compare-headwear .qct-showcase-browser').evaluate(el=>getComputedStyle(el).animationName),'none');
+    assert.equal(await showcase.locator('[data-motion-toggle]').isVisible(),false);
+    assert.equal(await showcase.locator('.qct-compare-artman .qct-showcase-browser').evaluate(el=>getComputedStyle(el).animationName),'none');
     await assertNoHorizontalOverflow(page,path);
     await page.close();
   }
   const mobile=await pageFor(t,'/',{viewport:{width:360,height:800},reducedMotion:'no-preference'});
   await mobile.locator('.qct-compare-frame').scrollIntoViewIfNeeded();
   await mobile.waitForFunction(()=>document.querySelector('[data-project-showcase]').hasAttribute('data-showcase-running'));
-  assert.equal(await mobile.locator('.qct-compare-misima .qct-showcase-phone').evaluate(el=>getComputedStyle(el).animationName),'qct-phone-enter');
+  assert.equal(await mobile.locator('.qct-compare-adakci .qct-showcase-phone').evaluate(el=>getComputedStyle(el).animationName),'qct-phone-enter');
+  await mobile.waitForTimeout(5200);
+  assert.equal(await mobile.locator('.qct-compare-adakci .qct-showcase-phone').evaluate(el=>getComputedStyle(el).animationIterationCount),'infinite');
+  assert.equal(await mobile.locator('[data-project-showcase]').getAttribute('data-showcase-running'),'');
   await assertNoHorizontalOverflow(mobile,'mobile showcase');
   await mobile.close();
 });
