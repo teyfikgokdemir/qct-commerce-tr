@@ -69,3 +69,35 @@ test('work indexes retain existing cases and render eight additional portfolio c
     for (const id of ['adakci', 'artman', 'misima', 'headwear']) assert.ok(html.includes('/' + id + '/'), path + ': existing ' + id);
   }
 });
+
+test('portfolio schema, sitemap and discovery files reflect the localized published collection', () => {
+  const origin = 'https://qctcommerce.com';
+  const sitemap = read('dist/sitemap-0.xml');
+  const short = read('dist/llms.txt');
+  const full = read('dist/llms-full.txt');
+  for (const path of ['/', '/en/', '/az/', '/calismalar/', '/en/work/', '/az/isler/']) {
+    const node = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].find(match => match[1].includes(`<loc>${origin}${path}</loc>`));
+    assert.ok(node, path + ': sitemap entry');
+    assert.match(node[1], /<lastmod>\d{4}-\d{2}-\d{2}/, path + ': substantive update timestamp');
+  }
+  for (const path of ['/calismalar/', '/en/work/', '/az/isler/']) {
+    const html = read('dist' + path + 'index.html');
+    const data = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+      .map(([, json]) => JSON.parse(json)).find(entry => entry['@type'] === 'ItemList');
+    assert.ok(data, path + ': portfolio ItemList');
+    assert.equal(data.numberOfItems, 12);
+    assert.equal(data.itemListElement.length, 12);
+    for (const item of data.itemListElement) {
+      const itemUrl = new URL(item.url);
+      assert.equal(itemUrl.origin, origin);
+      if (itemUrl.hash) assert.ok(html.includes(`id="${itemUrl.hash.slice(1)}"`), item.url);
+      else assert.ok(read('dist' + itemUrl.pathname + 'index.html').includes('<h1'), item.url);
+    }
+    assert.ok(short.includes(origin + path) && full.includes(origin + path), path + ': discovery source links');
+  }
+  for (const doc of [short, full]) {
+    assert.match(doc, /Bubivela/);
+    assert.match(doc, /Teyfik Gökdemir/);
+    assert.match(doc, /\+90 532 622 63 36/);
+  }
+});

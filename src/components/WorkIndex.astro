@@ -3,31 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import PortfolioGrid from './PortfolioGrid.astro';
-import { addedProjects } from '../data/portfolio-projects';
+import { getPortfolioItemList } from '../data/portfolio-discovery';
 import { workCases } from '../data/work';
 import { getPageSeo } from '../i18n/seo';
 
 const seo = getPageSeo('work');
-const siteUrl = 'https://qctcommerce.com';
-const pageUrl = `${siteUrl}/calismalar/`;
-const itemListSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  '@id': `${pageUrl}#item-list`,
-  name: 'QCT Commerce seçili çalışmalar',
-  numberOfItems: workCases.length + addedProjects.length,
-  itemListElement: [...workCases.map((item, index) => ({
-    '@type': 'ListItem',
-    position: index + 1,
-    name: item.name,
-    url: `${siteUrl}/calismalar/${item.slug}/`,
-  })), ...addedProjects.map((item, index) => ({
-    '@type': 'ListItem',
-    position: workCases.length + index + 1,
-    name: item.name,
-    url: `${pageUrl}#portfolio-${item.id}`,
-  }))],
-};
+const itemListSchema = getPortfolioItemList('tr');
 ---
 <BaseLayout title={seo.title} description={seo.description} lang="tr" pageType="CollectionPage" breadcrumbLabel="Çalışmalar" includeWorkStyles={true}>
   <Header slot="header" lang="tr" />

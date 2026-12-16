@@ -2,6 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
+import { getPortfolioItemList } from '../../../data/portfolio-discovery';
 import PortfolioGrid from '../../../components/PortfolioGrid.astro';
 
 const ids = ['adakci', 'headwear', 'misima', 'artman'];
@@ -81,7 +82,7 @@ const cases = [
 ---
 <BaseLayout
   title="Selected Digital Commerce and B2B Work | QCT Commerce"
-  description="Explore selected QCT Commerce and QCT Studio projects across multilingual e-commerce, corporate B2B websites and commercial digital systems."
+  description="Explore QCT Commerce’s portfolio of multilingual websites, e-commerce and B2B projects with site previews and selected case studies."
   lang="en"
   pageType="CollectionPage"
   breadcrumbLabel="Selected work"
@@ -89,6 +90,7 @@ const cases = [
   areaServed={['Türkiye']}
 >
   <Header slot="header" lang="en" />
+  <script slot="schema" type="application/ld+json" set:html={JSON.stringify(getPortfolioItemList('en'))} />
 
   <section class="page-hero section qct-work-hero">
     <div class="container">

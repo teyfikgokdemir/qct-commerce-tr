@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
+import { getPortfolioItemList } from '../data/portfolio-discovery';
 import Footer from './Footer.astro';
 interface Card { title: string; text: string; href?: string; }
 interface Faq { q: string; a: string; }
@@ -10,15 +11,17 @@ interface Props {
   breadcrumbLabel?: string; ctaTitle?: string; ctaText?: string;
   serviceName?: string; creativeWorkName?: string; pageType?: string;
   includeWorkStyles?: boolean;
+  includePortfolioSchema?: boolean;
   cover?: { src: string; alt: string; width: number; height: number; };
 }
-const { title, description, h1, lead, eyebrow='QCT COMMERCE AZƏRBAYCAN', cards=[], secondTitle, secondText, faq=[], breadcrumbLabel, ctaTitle='Layihənizi birlikdə dəqiqləşdirək.', ctaText='Ehtiyacınızı paylaşın; uyğun texniki və kommersiya çərçivəsini müəyyənləşdirək.', serviceName, creativeWorkName, cover, includeWorkStyles, pageType='WebPage' } = Astro.props;
+const { title, description, h1, lead, eyebrow='QCT COMMERCE AZƏRBAYCAN', cards=[], secondTitle, secondText, faq=[], breadcrumbLabel, ctaTitle='Layihənizi birlikdə dəqiqləşdirək.', ctaText='Ehtiyacınızı paylaşın; uyğun texniki və kommersiya çərçivəsini müəyyənləşdirək.', serviceName, creativeWorkName, cover, includeWorkStyles, includePortfolioSchema, pageType='WebPage' } = Astro.props;
 const faqSchema = faq.length ? { '@context':'https://schema.org','@type':'FAQPage',mainEntity:faq.map(item=>({ '@type':'Question',name:item.q,acceptedAnswer:{'@type':'Answer',text:item.a} })) } : null;
 const creativeWorkSchema = creativeWorkName ? { '@context':'https://schema.org','@type':'CreativeWork',name:creativeWorkName,description,url:new URL(Astro.url.pathname,'https://qctcommerce.com').toString(),inLanguage:'az-AZ',creator:{'@id':'https://qctcommerce.com/#organization'} } : null;
 ---
 <BaseLayout title={title} description={description} lang="az" includeWorkStyles={includeWorkStyles} breadcrumbLabel={breadcrumbLabel} pageType={pageType} image={cover?.src} imageWidth={cover?.width} imageHeight={cover?.height} service={serviceName ? { name: serviceName, description } : undefined}>
   {faqSchema && <script slot="schema" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
   {creativeWorkSchema && <script slot="schema" type="application/ld+json" set:html={JSON.stringify(creativeWorkSchema)} />}
+  {includePortfolioSchema && <script slot="schema" type="application/ld+json" set:html={JSON.stringify(getPortfolioItemList('az'))} />}
   <Header slot="header" lang="az" />
 
   <div class="az-standard-page">

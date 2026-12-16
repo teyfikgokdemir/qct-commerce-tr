@@ -2,9 +2,9 @@
 import AzerbaijaniPage from '../../../components/AzerbaijaniPage.astro';
 import PortfolioGrid from '../../../components/PortfolioGrid.astro';
 import { workCases } from '../../../data/work';
-const cards = [{"title":"Adakçı / Öz-Ha","text":"Kampaniya səhifələrini, mobil ianə səbətini və media qalereyasını birləşdirən çoxdilli veb sayt.","href":"/az/isler/adakci/"},{"title":"Headwear","text":"E-ticarət və marka təcrübəsi üçün strukturlaşdırılmış rəqəmsal layihə.","href":"/az/isler/headwear/"},{"title":"Misima","text":"Məhsul təqdimatı və dönüşüm yönümlü veb təcrübə.","href":"/az/isler/misima/"},{"title":"Artman","text":"Korporativ təqdimat və xidmət arxitekturası.","href":"/az/isler/artman/"}];
+const cards = [{"title":"Adakçı / Öz-Ha","text":"Kampaniya səhifələrini, mobil ianə səbətini və media qalereyasını birləşdirən çoxdilli veb sayt.","href":"/az/isler/adakci/"},{"title":"HEADWEAR","text":"E-ticarət və marka təcrübəsi üçün strukturlaşdırılmış rəqəmsal layihə.","href":"/az/isler/headwear/"},{"title":"Misima Group","text":"Məhsul təqdimatı və dönüşüm yönümlü veb təcrübə.","href":"/az/isler/misima/"},{"title":"Artman Group","text":"Korporativ təqdimat və xidmət arxitekturası.","href":"/az/isler/artman/"}];
 ---
-<AzerbaijaniPage title="QCT Commerce İşlərimiz | Azərbaycan" description="QCT Commerce veb, e-ticarət və rəqəmsal sistem layihələrindən seçilmiş işlər." h1="Seçilmiş layihələr və iş nümunələri." lead="Dizaynı tək vizual nəticə ilə deyil, texniki keyfiyyət, mobil istifadə və kommersiya axını ilə birlikdə qiymətləndiririk." includeWorkStyles={true} breadcrumbLabel="Seçilmiş layihələr və iş nümunələri">
+<AzerbaijaniPage title="QCT Commerce İşlərimiz | Azərbaycan" description="QCT Commerce portfelində seçilmiş veb-saytlara, e-ticarət layihələrinə və iş nümunələrinin önizləmələrinə baxın." h1="Seçilmiş layihələr və iş nümunələri." lead="Dizaynı tək vizual nəticə ilə deyil, texniki keyfiyyət, mobil istifadə və kommersiya axını ilə birlikdə qiymətləndiririk." includeWorkStyles={true} includePortfolioSchema={true} pageType="CollectionPage" breadcrumbLabel="Seçilmiş layihələr və iş nümunələri">
   <section class="qct-work-list qct-az-work-list">
     <div class="container">
       <PortfolioGrid lang="az" existing={cards.map((item,index) => {
