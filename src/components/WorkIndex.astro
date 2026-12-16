@@ -2,6 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
+import PortfolioExtras from './PortfolioExtras.astro';
+import { addedProjects } from '../data/portfolio-projects';
 import { workCases } from '../data/work';
 import { getPageSeo } from '../i18n/seo';
 
@@ -13,13 +15,18 @@ const itemListSchema = {
   '@type': 'ItemList',
   '@id': `${pageUrl}#item-list`,
   name: 'QCT Commerce seçili çalışmalar',
-  numberOfItems: workCases.length,
-  itemListElement: workCases.map((item, index) => ({
+  numberOfItems: workCases.length + addedProjects.length,
+  itemListElement: [...workCases.map((item, index) => ({
     '@type': 'ListItem',
     position: index + 1,
     name: item.name,
     url: `${siteUrl}/calismalar/${item.slug}/`,
-  })),
+  })), ...addedProjects.map((item, index) => ({
+    '@type': 'ListItem',
+    position: workCases.length + index + 1,
+    name: item.name,
+    url: `${pageUrl}#portfolio-${item.id}`,
+  }))],
 };
 ---
 <BaseLayout title={seo.title} description={seo.description} lang="tr" pageType="CollectionPage" breadcrumbLabel="Çalışmalar" includeWorkStyles={true}>
@@ -68,6 +75,8 @@ const itemListSchema = {
       ))}
     </div>
   </section>
+
+  <PortfolioExtras lang="tr" />
 
   <Footer slot="footer" lang="tr" />
 </BaseLayout>

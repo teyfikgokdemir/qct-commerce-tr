@@ -53,6 +53,8 @@ const creativeWorkSchema = creativeWorkName ? { '@context':'https://schema.org',
       </section>
     )}
 
+    <slot />
+
     {faq.length > 0 && (
       <section class="az-page-section az-page-faq" id="faq">
         <div class="container">
