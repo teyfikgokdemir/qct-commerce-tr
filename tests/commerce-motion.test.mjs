@@ -8,11 +8,13 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8'
 test('homepage commerce model is static, localized and within its transfer budget', () => {
   const css = read('src/styles/qct-commerce-motion.css');
   const component = read('src/components/CommerceExperience.astro') + read('src/components/CommerceComparison.astro');
-  assert.ok(gzipSync(css).length <= 7000, 'motion CSS must remain below 7 KB gzip');
-  assert.doesNotMatch(css, /\b(?:infinite|@import)\b|url\(/);
+  assert.ok(gzipSync(css).length <= 7500, 'motion CSS must remain below 7.5 KB gzip');
+  assert.doesNotMatch(css, /\b@import\b|url\(/);
   assert.doesNotMatch(component, /client:|<iframe\b|<canvas\b/);
   assert.doesNotMatch(read('src/components/CommerceExperience.astro'), /<script\b/);
   assert.match(component, /IntersectionObserver/);
+  assert.match(component, /document.hidden/);
+  assert.match(css, /data-showcase-running[^\n]*infinite/);
   assert.match(css, /prefers-reduced-motion:reduce/);
   for (const [locale, path, links] of [
     ['tr', 'dist/index.html', ['/yeni-nesil-web-altyapisi/', '/seo-geo/', '/e-ticaret/']],
@@ -33,7 +35,11 @@ test('homepage commerce model is static, localized and within its transfer budge
     assert.ok(comparison, locale + ': comparison HTML');
     assert.equal((comparison.match(/type="radio"/g) || []).length, 2);
     assert.equal((comparison.match(/loading="lazy"/g) || []).length, 4);
-    assert.match(comparison, /data-showcase-replay/);
+    assert.doesNotMatch(comparison, /data-showcase-replay/);
+    assert.match(comparison, /data-motion-toggle/);
+    assert.match(comparison, /qct-design-adakci/);
+    assert.match(comparison, /qct-design-artman/);
+    assert.equal((model.match(/<svg\b/g) || []).length,9);
     assert.ok(gzipSync(comparison).length <= 2800, locale + ': showcase HTML budget');
   }
 });

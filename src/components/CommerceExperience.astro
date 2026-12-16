@@ -5,7 +5,7 @@ const copy = {
   tr: {
     title: 'Bir web sitesi değil, çalışan bir sistem.',
     intro: 'Üç katmanı keşfedin: teknik temel, görünürlük ve satış. Her biri diğerini besler.',
-    legend: 'Dijital sistem katmanı', demo: 'Etkileşimli sistem modeli · gerçek zamanlı müşteri verisi değildir.',
+    legend: 'Dijital sistem katmanı', pause:'Hareketi duraklat', resume:'Hareketi sürdür', demo: 'Etkileşimli sistem modeli · gerçek zamanlı müşteri verisi değildir.',
     explore: 'Sistemi keşfedin', service: 'Hizmeti inceleyin',
     layers: [
       {name:'Altyapı', short:'Hız ve deneyim', heading:'Hızlı bir temel, akıcı bir deneyim.', detail:'Statik ve taranabilir sayfalar, mobil öncelikli tasarım ve sade teknik mimari.', nodes:['İçerik','Web altyapısı','Cihazlar'], tags:['Astro','Edge','Mobil UX'], href:'/yeni-nesil-web-altyapisi/'},
@@ -16,7 +16,7 @@ const copy = {
   en: {
     title:'Not just a website. A connected system.',
     intro:'Explore three connected layers: technical foundation, discoverability and commerce.',
-    legend:'Digital system layer', demo:'Interactive system model · not real-time customer data.',
+    legend:'Digital system layer', pause:'Pause motion', resume:'Resume motion', demo:'Interactive system model · not real-time customer data.',
     explore:'Explore the system', service:'Explore the service',
     layers:[
       {name:'Foundation', short:'Speed & experience', heading:'A fast foundation. A seamless experience.', detail:'Static, crawlable pages, mobile-first design and focused technical architecture.', nodes:['Content','Web foundation','Devices'], tags:['Astro','Edge','Mobile UX'], href:'/en/next-generation-web-foundation/'},
@@ -27,7 +27,7 @@ const copy = {
   az: {
     title:'Sadəcə veb sayt deyil, vahid sistem.',
     intro:'Üç əlaqəli təbəqəni kəşf edin: texniki təməl, görünürlük və satış.',
-    legend:'Rəqəmsal sistem təbəqəsi', demo:'İnteraktiv sistem modeli · real vaxt müştəri məlumatı deyil.',
+    legend:'Rəqəmsal sistem təbəqəsi', pause:'Hərəkəti dayandır', resume:'Hərəkəti davam etdir', demo:'İnteraktiv sistem modeli · real vaxt müştəri məlumatı deyil.',
     explore:'Sistemi kəşf edin', service:'Xidmətə baxın',
     layers:[
       {name:'İnfrastruktur', short:'Sürət və təcrübə', heading:'Sürətli təməl, rahat təcrübə.', detail:'Statik, tarana bilən səhifələr, mobil-öncül dizayn və sadə texniki arxitektura.', nodes:['Məzmun','Veb infrastrukturu','Cihazlar'], tags:['Astro','Edge','Mobil UX'], href:'/az/yeni-nesil-veb-infrastrukturu/'},
@@ -75,15 +75,24 @@ const copy = {
                 <div class="qct-system-flow">
                   {layer.nodes.map((node, i) => <Fragment>
                     {i > 0 && <span class="qct-system-rail"><i></i></span>}
-                    <div class={`qct-system-node qct-system-node--${i}`}><span class="qct-node-drawing"><i></i><i></i><i></i></span><b>{node}</b></div>
+                    <div class={`qct-system-node qct-system-node--${i}`}><svg class="qct-node-drawing" viewBox="0 0 120 92" fill="none" aria-hidden="true">
+                      {i===0 && index!==2 && <g><rect x="13" y="14" width="94" height="64" rx="7" class="qct-illustration-surface"/><path d="M13 27h94" class="qct-illustration-line"/><circle cx="22" cy="21" r="2" fill="currentColor"/><circle cx="30" cy="21" r="2" fill="currentColor"/><rect x="22" y="35" width="31" height="33" rx="4" class="qct-illustration-accent"/><path d="M61 39h35M61 48h26M61 58h31M61 67h16" class="qct-illustration-line"/></g>}
+                      {index===0 && i===1 && <g class="qct-illustration-core"><ellipse cx="60" cy="77" rx="45" ry="8" class="qct-illustration-halo"/>{[0,1,2].map(n=><g transform={`translate(0 ${n*22})`}><path d="M24 15 60 5l36 10-36 12z" class="qct-illustration-accent"/><path d="M24 15v14l36 12 36-12V15L60 27z" class="qct-illustration-surface"/><path d="M60 27v14M29 23l16 5" class="qct-illustration-line"/><circle cx="87" cy="24" r="3" class="qct-illustration-beacon"/></g>)}</g>}
+                      {index===0 && i===2 && <g><rect x="7" y="18" width="78" height="50" rx="5" class="qct-illustration-surface"/><rect x="13" y="24" width="66" height="35" rx="2" class="qct-illustration-accent"/><path d="M46 68v10m-15 0h30" class="qct-illustration-line"/><rect x="76" y="34" width="36" height="49" rx="6" class="qct-illustration-surface"/><rect x="81" y="40" width="26" height="30" rx="3" class="qct-illustration-accent"/><path d="M91 76h6M25 40l13 10 25-21" class="qct-illustration-line"/></g>}
+                      {index===1 && i===1 && <g class="qct-illustration-core"><circle cx="60" cy="44" r="37" class="qct-illustration-halo"/><circle cx="60" cy="44" r="27" class="qct-illustration-accent"/><circle cx="60" cy="44" r="16" class="qct-illustration-surface"/><path d="M60 7v14m0 46v14M23 44h14m46 0h14" class="qct-illustration-line"/><path d="M52 48l6 6 12-19" class="qct-illustration-line"/><circle cx="60" cy="7" r="3" class="qct-illustration-beacon"/></g>}
+                      {index===1 && i===2 && <g><rect x="15" y="15" width="90" height="65" rx="8" class="qct-illustration-surface"/><circle cx="44" cy="40" r="11" class="qct-illustration-accent"/><path d="M27 67c1-21 33-21 34 0M67 36h25M67 48h18M67 60h22" class="qct-illustration-line"/><circle cx="99" cy="77" r="8" class="qct-illustration-beacon"/></g>}
+                      {index===2 && i===0 && <g><circle cx="49" cy="38" r="17" class="qct-illustration-accent"/><path d="M17 78c2-34 62-34 64 0z" class="qct-illustration-surface"/><path d="M76 23l24 30-15 1-5 16z" class="qct-illustration-accent"/><circle cx="101" cy="24" r="4" class="qct-illustration-beacon"/></g>}
+                      {index===2 && i===1 && <g class="qct-illustration-core"><path d="M22 31h76l-7 42H29z" class="qct-illustration-surface"/><path d="M42 32c0-28 36-28 36 0" class="qct-illustration-line"/><rect x="43" y="41" width="34" height="23" rx="4" class="qct-illustration-accent"/><path d="M50 52l7 6 12-13" class="qct-illustration-line"/></g>}
+                      {index===2 && i===2 && <g><path d="M26 9h68v73l-9-6-9 6-8-6-8 6-8-6-9 6-8-6-9 6z" class="qct-illustration-surface"/><path d="M38 24h43M38 37h34M38 50h18" class="qct-illustration-line"/><circle cx="78" cy="59" r="17" class="qct-illustration-accent"/><path d="M70 58l6 6 10-12" class="qct-illustration-line"/></g>}
+                    </svg><b>{node}</b></div>
                   </Fragment>)}
                 </div>
-                <div class="qct-system-baseline"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="qct-system-baseline"><i></i></div>
               </div>
             </article>
           ))}
         </div>
-        <p class="qct-system-caption">{copy.demo}</p>
+        <div class="qct-system-caption qct-system-footer"><p>{copy.demo}</p><button class="qct-motion-toggle" data-motion-toggle data-pause={copy.pause} data-resume={copy.resume} aria-label={copy.pause} title={copy.pause} type="button" hidden><span aria-hidden="true">Ⅱ</span></button></div>
       </fieldset>
     </div>
   </section>
