@@ -619,7 +619,7 @@ test('compact quote builder fits desktop fold and is reachable within one mobile
         assert.ok(box.y + box.height <= viewport.height + 2, path + ': ' + viewport.width + '×' + viewport.height + ' full calculator within initial viewport; bottom=' + (box.y + box.height));
       } else {
         assert.ok(box.y < viewport.height, path + ': calculator starts in first viewport');
-        assert.ok(box.y + box.height <= 2 * viewport.height, path + ': result reachable within one viewport of scroll');
+        assert.ok(box.y + box.height <= 2 * viewport.height, path + ': ' + viewport.width + '×' + viewport.height + ' result reachable within one viewport of scroll; bottom=' + (box.y + box.height));
       }
       for (const select of await calc.locator('select').all()) assert.ok((await select.boundingBox()).height >= 44, path + ': select touch target');
       assert.ok(result.height >= 44, path + ': quote touch target');
