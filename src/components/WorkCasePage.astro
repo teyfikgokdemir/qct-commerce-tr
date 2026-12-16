@@ -14,9 +14,10 @@ interface Props {
   seoEntry?: { title: string; description: string };
   lang?: PortfolioLocale;
   commerceCase?: boolean;
+  heading?: string;
 }
 
-const { work, seoKey, seoEntry, lang = 'tr', commerceCase = false } = Astro.props;
+const { work, seoKey, seoEntry, lang = 'tr', commerceCase = false, heading = work.title } = Astro.props;
 const seo = seoEntry ?? (seoKey && getPageSeo(seoKey));
 if (!seo) throw new Error('Case page SEO metadata is required.');
 const { home, work: workPath } = portfolioRoutes[lang];
@@ -110,7 +111,7 @@ const creativeWorkSchema = {
       <div class="container">
         <nav class="qct-work-breadcrumb" aria-label={labels.crumb}><a href={home}>{labels.home}</a><span aria-hidden="true">/</span><a href={workPath}>{labels.work}</a><span aria-hidden="true">/</span><span>{work.name}</span></nav>
         <p class="qct-work-eyebrow">{work.eyebrow}</p>
-        <h1>{work.title}</h1>
+        <h1>{heading}</h1>
         <p class="qct-work-case__lead">{work.summary}</p>
         <div class="qct-work-case__actions">
           <a class="qct-button qct-button--primary" href={work.liveUrl} target="_blank" rel="noopener noreferrer">{work.liveLabel} <span aria-hidden="true">↗</span></a>

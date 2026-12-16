@@ -117,5 +117,5 @@ export function getPortfolioCase(id: PortfolioCaseId, lang: PortfolioLocale) {
     ],
     services: id === 'bubivela' ? [label.store, label.web] : [label.web],
   };
-  return { work, seoEntry: { title: `${details.title} | QCT Commerce`, description: details.summary }, lang };
+  return { work, heading: project.name, seoEntry: { title: `${details.title} | QCT Commerce`, description: details.summary }, lang };
 }

@@ -720,7 +720,19 @@ test('new case studies are reachable from their work cards and preserve the exis
       const article = page.locator('.qct-work-case');
       assert.equal(await article.count(), 1);
       assert.equal(await page.locator('html').getAttribute('lang'), codes);
-      assert.equal(await article.locator('h1').count(), 1);
+      const heading = article.locator('h1');
+      assert.equal(await heading.textContent(), id === 'ctseg' ? 'CTSEG' : 'Bubivela');
+      for (const width of [320, 390, 1440]) {
+        await page.setViewportSize({ width, height: 844 });
+        const lines = await heading.evaluate(async h => {
+          await document.fonts.ready;
+          const range = document.createRange();
+          range.selectNodeContents(h);
+          return new Set(Array.from(range.getClientRects(), rect => Math.round(rect.top))).size;
+        });
+        assert.equal(lines, 1, expected + ' heading at ' + width + 'px');
+      }
+      await page.setViewportSize({ width: 390, height: 844 });
       assert.equal(await article.locator('.qct-work-steps article').count(), 3);
       assert.equal(await article.locator('.qct-work-case__actions a').first().getAttribute('href'), id === 'ctseg' ? 'https://ctseg.com.tr/' : 'https://bubivela.com/');
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://qctcommerce.com' + expected);
