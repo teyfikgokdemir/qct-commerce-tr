@@ -1,0 +1,44 @@
+---
+import { addedProjects, type PortfolioLocale } from '../data/portfolio-projects';
+import PortfolioArt from './PortfolioArt.astro';
+interface Props { lang: PortfolioLocale }
+const { lang } = Astro.props;
+const copy = {
+  tr: { eyebrow: 'PROJE ARŞİVİ', title: 'QCT ekosisteminden diğer çalışmalar', live: 'Siteyi ziyaret edin' },
+  en: { eyebrow: 'PROJECT ARCHIVE', title: 'More work from the QCT ecosystem', live: 'Visit website' },
+  az: { eyebrow: 'LAYİHƏ ARXİVİ', title: 'QCT ekosistemindən digər işlər', live: 'Sayta keçin' },
+}[lang];
+---
+<section class="qct-portfolio-extras" aria-labelledby="qct-portfolio-extras-title">
+  <div class="container">
+    <p class="eyebrow">{copy.eyebrow}</p>
+    <h2 id="qct-portfolio-extras-title">{copy.title}</h2>
+    <ul role="list">
+      {addedProjects.map(project => (
+        <li id={`portfolio-${project.id}`} data-portfolio-entry={project.id}>
+          <div class="qct-portfolio-extras__art" aria-hidden="true"><PortfolioArt id={project.id} /></div>
+          <div class="qct-portfolio-extras__body">
+            <h3>{project.name}</h3>
+            <p>{project.label[lang]}</p>
+            {project.url && <a href={project.url} aria-label={`${project.name}: ${copy.live}`}>{copy.live}</a>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+.qct-portfolio-extras{background:#f4f6fa;color:#132039;padding:clamp(3rem,6vw,6rem) 0}
+.qct-portfolio-extras h2{font-size:clamp(1.85rem,4vw,3.4rem);line-height:1.08;margin:0 0 1.6rem;color:#111e36;letter-spacing:-.04em}
+.qct-portfolio-extras ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1.1rem;padding:0;margin:0}
+.qct-portfolio-extras li{border:1px solid #d6deea;border-radius:14px;overflow:hidden;background:#fff;scroll-margin-top:90px}
+.qct-portfolio-extras__art{height:106px;overflow:hidden;background:#202d40;color:#a8bece;display:flex;justify-content:end}
+.qct-portfolio-extras li:nth-child(3n+2) .qct-portfolio-extras__art{background:#2f2941;color:#ccbae5}
+.qct-portfolio-extras li:nth-child(3n) .qct-portfolio-extras__art{background:#22372d;color:#b9cea4}
+.qct-portfolio-extras__art svg{width:55%;height:100%;display:block}
+.qct-portfolio-extras__body{padding:1.1rem}
+.qct-portfolio-extras h3{font-size:1.24rem;color:#132039;margin:0 0 .45rem}
+.qct-portfolio-extras__body p{font-size:1rem;line-height:1.5;color:#40516b;margin:0}
+.qct-portfolio-extras__body a{display:inline-flex;align-items:center;min-height:44px;color:#233f80;text-decoration:underline;text-underline-offset:3px;margin-top:.2rem;font-size:.92rem}
+.qct-portfolio-extras__body a:focus-visible{outline:2px solid #233f80;outline-offset:2px}
+</style>

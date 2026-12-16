@@ -1,0 +1,24 @@
+---
+interface Props { id: string }
+const { id } = Astro.props;
+const paths: Record<string, string[]> = {
+  adakci: Array.from({ length: 5 }, (_, i) => {
+    const d = i * 11;
+    return `M${59+d} 230v-${98-d/2}Q${59+d} ${91+d} 133 ${33+d*1.26}Q${207-d} ${91+d} ${207-d} ${132+d/2}V230`;
+  }),
+  ctseg: ['M4 188 134 21 257 188H4Z','m40 0 90-127 88 127','m31 0 59-85 57 85','m33 0 26-46 25 46','M40 205h180'],
+  qctstudio: ['M58 48h118v118H58z','M76 30h118v118H76z','M94 12h118v118H94z','M112-6h118v118H112z','M130-24h118V94H130z'],
+  olivon: ['M78 224C75 160 136 62 211 7','M95 191C53 169 56 126 67 111c31 8 44 33 28 80Z','M114 151c12-55 55-59 78-53-12 31-36 55-78 53Z','M142 108c-26-25-13-55 6-75 16 28 13 55-6 75Z','M168 78c3-43 38-64 68-62-9 37-37 57-68 62Z'],
+  mythborn: ['M159 3a106 106 0 1 0 0 212 106 106 0 1 0 0-212Z','M159 21a88 88 0 1 0 0 176 88 88 0 1 0 0-176Z','m159 34 17 58 58 17-58 17-17 58-17-58-58-17 58-17Z','M159 0v218M50 109h218'],
+  qctone: ['m154 15 92 51-92 51-92-51 92-51Z','m62 91 92 51 92-51','m62 117 92 51 92-51','m62 143 92 51 92-51','M154 117v77'],
+  'ramazan-bozkurt': ['M44 186h176M44 165h176M44 144h176M44 123h176M44 102h176M44 81h176M44 60h176M44 39h176','M74 207V23m39 184V23m39 184V23m39 184V23','M74 165V81h78l39-42v126z'],
+  babyloviess: ['M49 160q0-67 65-67 68 0 68 67V230','M64 154q0-72 68-72t68 72v76','M82 146q0-76 68-76t68 76v84','M100 138q0-80 69-80t69 80v92','M121 128q0-81 67-81t67 81v102'],
+};
+---
+<svg viewBox="0 0 250 230" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <g stroke="currentColor" stroke-width=".85">
+    {id === 'artman' ? [50, 59, 67, 75, 83].map((rotation, i) => (
+      <ellipse cx="162" cy="111" rx={48 - i * 8} ry={120 - i * 5} transform={`rotate(${rotation} 162 111)`} />
+    )) : paths[id]?.map(path => <path d={path} />)}
+  </g>
+</svg>

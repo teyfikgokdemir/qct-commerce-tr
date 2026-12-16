@@ -14,7 +14,8 @@ test('homepage commerce model is static, localized and within its transfer budge
   assert.doesNotMatch(read('src/components/CommerceExperience.astro'), /<script\b/);
   assert.match(component, /IntersectionObserver/);
   assert.match(component, /document.hidden/);
-  assert.match(css, /data-showcase-running[^\n]*infinite/);
+  assert.match(css, /qct-work-marquee[^\n]*infinite/);
+  assert.match(css, /data-showcase-running[^\n]*animation-play-state:running/);
   assert.match(css, /prefers-reduced-motion:reduce/);
   for (const [locale, path, links] of [
     ['tr', 'dist/index.html', ['/yeni-nesil-web-altyapisi/', '/seo-geo/', '/e-ticaret/']],
@@ -31,17 +32,25 @@ test('homepage commerce model is static, localized and within its transfer budge
     assert.equal((html.match(/<style\b[^>]*data-qct-motion-styles/g) || []).length, 1);
     assert.ok(html.includes('href="#qct-system-model"'));
     assert.ok(gzipSync(model).length <= 2200, locale + ': model HTML budget');
-    const comparison = html.match(/<section class="qct-comparison"[^>]*>[\s\S]*?<\/section>/)?.[0];
-    assert.ok(comparison, locale + ': comparison HTML');
-    assert.equal((comparison.match(/type="radio"/g) || []).length, 2);
-    assert.equal((comparison.match(/loading="lazy"/g) || []).length, 4);
-    assert.doesNotMatch(comparison, /data-showcase-replay/);
-    assert.doesNotMatch(comparison, /data-motion-toggle/);
+    const comparison = html.match(/<section class="qct-project-band"[^>]*>[\s\S]*?<\/section>/)?.[0];
+    assert.ok(comparison, locale + ': portfolio HTML');
+    assert.equal((comparison.match(/data-portfolio-project=/g) || []).length, 18);
+    assert.equal((comparison.match(/data-project-copy\b/g) || []).length, 1);
+    for (const project of ['adakci','artman','ctseg','qctstudio','olivon','mythborn','qctone','ramazan-bozkurt','babyloviess']) {
+      assert.equal((comparison.match(new RegExp('data-portfolio-project="' + project + '"', 'g')) || []).length, 2);
+    }
+    assert.doesNotMatch(comparison, /<button|type="radio"|data-motion-toggle/);
     assert.doesNotMatch(model, /data-motion-toggle/);
-    assert.match(comparison, /qct-showcase-route/);
-    assert.match(comparison, /qct-design-adakci/);
-    assert.match(comparison, /qct-design-artman/);
     assert.equal((model.match(/<svg\b/g) || []).length,9);
     assert.ok(gzipSync(comparison).length <= 2800, locale + ': showcase HTML budget');
+  }
+});
+
+test('work indexes retain existing cases and render seven additional portfolio cards', () => {
+  for (const path of ['dist/calismalar/index.html', 'dist/en/work/index.html', 'dist/az/isler/index.html']) {
+    const html = read(path);
+    assert.equal((html.match(/data-portfolio-entry=/g) || []).length, 7, path);
+    for (const name of ['CTSEG', 'QCT Studio', 'Olivon', 'Mythborn', 'QCTONE', 'Ramazan Bozkurt', 'Babyloviess']) assert.ok(html.includes(name), path + ': ' + name);
+    for (const id of ['adakci', 'artman', 'misima', 'headwear']) assert.ok(html.includes('/' + id + '/'), path + ': existing ' + id);
   }
 });

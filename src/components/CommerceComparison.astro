@@ -1,85 +1,63 @@
 ---
-interface Props { lang: 'tr' | 'en' | 'az' }
-const {lang} = Astro.props;
+import { featuredProjects, type PortfolioLocale } from '../data/portfolio-projects';
+import PortfolioArt from './PortfolioArt.astro';
+interface Props { lang: PortfolioLocale }
+const { lang } = Astro.props;
 const copy = {
- tr: {eyebrow:'SEÇİLİ PROJELER',title:'Tasarımın farkını deneyimleyin.',intro:'Gerçek projelerimizi masaüstünden mobil ekrana keşfedin. Marka kimliği, ürün keşfi ve net bir kullanıcı yolculuğu aynı tasarımda buluşuyor.',legend:'Projeyi seçin',desktop:'Masaüstü',mobile:'Mobil',caption:'QCT Commerce portföyündeki gerçek proje ekran görüntüleri.',all:'Tüm çalışmalarımız',href:'/calismalar/',detail:'Projeyi incele',projects:[{name:'Adakçı / Öz-Ha',type:'Çok dilli bağış platformu',description:'Kampanyaları, bağış seçeneklerini ve mobil bağış akışını bir araya getiren deneyim.',href:'/calismalar/adakci/'},{name:'Artman Group',type:'Kurumsal web · B2B',description:'Geniş hizmet portföyünü açık kategoriler ve iletişim yollarıyla buluşturan tasarım.',href:'/calismalar/artman/'}]},
- en: {eyebrow:'SELECTED WORK',title:'Experience the difference design makes.',intro:'Explore real projects from desktop to mobile. Brand identity, product discovery and a clear user journey come together in one design.',legend:'Choose a project',desktop:'Desktop',mobile:'Mobile',caption:'Actual project screenshots from the QCT Commerce portfolio.',all:'Explore all work',href:'/en/work/',detail:'View project',projects:[{name:'Adakçı / Öz-Ha',type:'Multilingual donation platform',description:'Campaigns, donation options and a mobile donation journey in one experience.',href:'/en/work/adakci/'},{name:'Artman Group',type:'Corporate website · B2B',description:'A broad service portfolio organized into clear categories and contact paths.',href:'/en/work/artman/'}]},
- az: {eyebrow:'SEÇİLMİŞ LAYİHƏLƏR',title:'Dizaynın fərqini kəşf edin.',intro:'Həqiqi layihələrimizi masaüstündən mobil ekrana kəşf edin. Brend kimliyi, məhsul kəşfi və aydın istifadəçi yolu bir dizaynda birləşir.',legend:'Layihəni seçin',desktop:'Masaüstü',mobile:'Mobil',caption:'QCT Commerce portfelindən həqiqi layihə ekran görüntüləri.',all:'Bütün işlərimiz',href:'/az/isler/',detail:'Layihəyə baxın',projects:[{name:'Adakçı / Öz-Ha',type:'Çoxdilli ianə platforması',description:'Kampaniyaları, ianə seçimlərini və mobil ianə axınını birləşdirən təcrübə.',href:'/az/isler/adakci/'},{name:'Artman Group',type:'Korporativ veb · B2B',description:'Geniş xidmət portfelini aydın kateqoriyalar və əlaqə yolları ilə birləşdirən dizayn.',href:'/az/isler/artman/'}]}
+  tr: { eyebrow: 'ÖRNEK PROJELER', title: 'Seçili çalışmalar.', intro: 'Farklı sektörler, farklı ihtiyaçlar. QCT ekosisteminden seçili projeler.', all: 'Tüm çalışmaları inceleyin', href: '/calismalar/', project: 'Proje' },
+  en: { eyebrow: 'PROJECT PORTFOLIO', title: 'Selected work.', intro: 'Different sectors, different needs. Selected projects from across the QCT ecosystem.', all: 'Explore all work', href: '/en/work/', project: 'Project' },
+  az: { eyebrow: 'LAYİHƏ NÜMUNƏLƏRİ', title: 'Seçilmiş işlər.', intro: 'Fərqli sahələr, fərqli ehtiyaclar. QCT ekosistemindən seçilmiş layihələr.', all: 'Bütün işlərə baxın', href: '/az/isler/', project: 'Layihə' },
 }[lang];
-const screens=[
- {slug:'adakci',desktop:'/images/work/adakci/adakci-home-desktop.webp',width:1280,height:800,mobile:'/images/work/mobile/adakci-mobile-home.webp',mobileWidth:624,mobileHeight:1350},
- {slug:'artman',desktop:'/images/work/artman/artman-web-deneyimi.webp',width:1600,height:1000,mobile:'/images/work/mobile/artman-mobile-home.webp',mobileWidth:946,mobileHeight:2048}
-];
+const projects = featuredProjects.map(project => project.id === "adakci" && lang === "en"
+  ? { ...project, name: "Adakçı / Öz-Ha" } : project);
 ---
-<section class="qct-comparison" id="qct-project-showcase" aria-labelledby="qct-comparison-title" data-project-showcase>
- <div class="qct-shell qct-comparison-grid">
-  <div class="qct-comparison-copy">
-   <p class="qct-showcase-eyebrow">{copy.eyebrow}</p>
-   <h2 id="qct-comparison-title">{copy.title}</h2>
-   <p>{copy.intro}</p>
-   <a class="qct-showcase-all" href={copy.href}>{copy.all} <span aria-hidden="true">↗</span></a>
+<section class="qct-project-band" id="qct-project-showcase" aria-labelledby="qct-comparison-title" data-project-showcase>
+  <div class="qct-project-band__heading">
+    <div>
+      <p class="qct-project-band__eyebrow">{copy.eyebrow}</p>
+      <h2 id="qct-comparison-title">{copy.title}</h2>
+      <p class="qct-project-band__lead">{copy.intro}</p>
+    </div>
+    <a class="qct-project-band__link" href={copy.href}>{copy.all}</a>
   </div>
-  <fieldset class="qct-comparison-control">
-   <legend>{copy.legend}</legend>
-   {copy.projects.map((project,i) => <Fragment>
-     <input class="qct-system-radio" type="radio" name="qct-design-mode" id={`qct-design-${screens[i].slug}`} checked={i===0} />
-     <label for={`qct-design-${screens[i].slug}`}>{project.name}</label>
-   </Fragment>)}
-   <div class="qct-compare-frame">
-    {copy.projects.map((project,i)=><article class={`qct-compare-page qct-compare-${screens[i].slug}`} data-showcase-panel>
-      <div class="qct-showcase-stage">
-       <div class="qct-showcase-grid" aria-hidden="true"></div>
-       <div class="qct-showcase-light" aria-hidden="true"></div>
-       <div class="qct-showcase-route" aria-hidden="true"><i></i></div>
-       <div class="qct-showcase-browser">
-        <div class="qct-showcase-chrome" aria-hidden="true"><span></span><span></span><span></span><i>{project.name}</i></div>
-        <div class="qct-showcase-screen">
-         <img src={screens[i].desktop} width={screens[i].width} height={screens[i].height} loading="lazy" decoding="async" alt={`${project.name} — ${copy.desktop}`} />
-         <div class="qct-showcase-scan" aria-hidden="true"></div>
-        </div>
-       </div>
-       <div class="qct-showcase-phone">
-        <img src={screens[i].mobile} width={screens[i].mobileWidth} height={screens[i].mobileHeight} loading="lazy" decoding="async" alt={`${project.name} — ${copy.mobile}`} />
-       </div>
-       <span class="qct-showcase-device qct-showcase-device--desktop" aria-hidden="true">{copy.desktop}</span>
-       <span class="qct-showcase-device qct-showcase-device--mobile" aria-hidden="true">{copy.mobile}</span>
-      </div>
-      <div class="qct-showcase-project">
-       <div><p>{project.type}</p><h3>{project.name}</h3><p>{project.description}</p></div>
-       <a href={project.href}>{copy.detail} <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>)}
-   </div>
-   <div class="qct-showcase-footer">
-    <p class="qct-compare-caption">{copy.caption}</p>
-   </div>
-  </fieldset>
- </div>
- <script is:inline>
-  (() => {
-   const section = document.currentScript?.closest('[data-project-showcase]');
-   if (!section || !('IntersectionObserver' in window)) return;
-   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-   const targets = [
-    [section, '.qct-compare-frame', 'data-showcase-running'],
-    [document.querySelector('#qct-system-model'), '.qct-system-stage', 'data-qct-flow-active'],
-    [document.querySelector('.qct-signal'), '.qct-signal-track', 'data-qct-flow-active']
-   ];
-   for (const [target, selector, attr] of targets) {
-    if (!target) continue;
-    const anchor = target.querySelector(selector);
-    let visible = false;
-    const sync = () => {
-     target.toggleAttribute(attr, visible && !motion.matches && !document.hidden);
-    };
-    new IntersectionObserver(([entry]) => {
-     visible = entry.isIntersecting && entry.intersectionRatio >= .18;
-     sync();
-    }, {threshold:.18}).observe(anchor);
-    motion.addEventListener('change', sync);
-    document.addEventListener('visibilitychange', sync);
-    sync();
-   }
-  })();
- </script>
+  <div class="qct-project-band__viewport" aria-labelledby="qct-comparison-title" role="region" tabindex="0" data-project-viewport>
+    <div class="qct-project-band__track" data-project-track>
+      {[false, true].map(isCopy => (
+        <ul class="qct-project-band__set" role="list" aria-hidden={isCopy ? 'true' : undefined} data-project-copy={isCopy ? '' : undefined}>
+          {projects.map(project => (
+            <li class="qct-project-band__card" data-portfolio-project={project.id}>
+              <span>{copy.project} / {project.name}</span>
+              <PortfolioArt id={project.id} />
+              <strong>{project.name}</strong>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+  <script is:inline>
+    (() => {
+      const section = document.currentScript?.closest('[data-project-showcase]');
+      if (!section || !('IntersectionObserver' in window)) return;
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const targets = [
+        [section, '[data-project-viewport]', 'data-showcase-running'],
+        [document.querySelector('#qct-system-model'), '.qct-system-stage', 'data-qct-flow-active'],
+        [document.querySelector('.qct-signal'), '.qct-signal-track', 'data-qct-flow-active']
+      ];
+      section.setAttribute('data-project-enhanced', '');
+      for (const [target, selector, attr] of targets) {
+        const anchor = target?.querySelector(selector);
+        if (!anchor) continue;
+        let visible = false;
+        const sync = () => target.toggleAttribute(attr, visible && !motion.matches && !document.hidden);
+        new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting && entry.intersectionRatio >= .18;
+          sync();
+        }, { threshold: .18 }).observe(anchor);
+        motion.addEventListener('change', sync);
+        document.addEventListener('visibilitychange', sync);
+      }
+    })();
+  </script>
 </section>
