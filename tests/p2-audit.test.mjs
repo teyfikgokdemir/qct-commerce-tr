@@ -768,6 +768,17 @@ test('new case studies are reachable from their work cards and preserve the exis
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://qctcommerce.com' + expected);
       await assertNoHorizontalOverflow(page, expected);
       await page.setViewportSize({ width: 1440, height: 900 });
+      const gap = await article.evaluate(el => {
+        const work = el.querySelector('.qct-work-case__work');
+        const outputs = el.querySelector('.qct-work-case__outputs');
+        return {
+          marginBetweenSections: Math.round(outputs.getBoundingClientRect().top - work.getBoundingClientRect().bottom),
+          workBelow: parseFloat(getComputedStyle(work).paddingBottom),
+          outputsAbove: parseFloat(getComputedStyle(outputs).paddingTop),
+        };
+      });
+      assert.equal(gap.marginBetweenSections, 0, expected + ' continuous sections');
+      assert.ok(gap.workBelow <= 48 && gap.outputsAbove <= 48, expected + ' compact section transition');
       await assertNoHorizontalOverflow(page, expected + ' desktop');
       await page.close();
     }
