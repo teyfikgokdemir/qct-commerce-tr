@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import vm from 'node:vm';
+import { whatsappBase, whatsappSource } from '../src/lib/whatsapp-source.mjs';
 
 const source = readFileSync(new URL('../src/components/LeadQualificationForm.astro', import.meta.url), 'utf8');
 const script = source.match(/<script is:inline[^>]*>([\s\S]*?)<\/script>/)?.[1];
@@ -18,7 +19,7 @@ function fixture(isEnglish, valid = true) {
     entries() { return [['business', isEnglish ? 'Exporter' : 'İhracatçı'], ['market', 'Germany']]; }
   }
   vm.runInNewContext(script, {
-    document: { querySelector: () => form }, HTMLFormElement, FormData, isEnglish,
+    document: { querySelector: () => form }, HTMLFormElement, FormData, isEnglish, whatsappBase, sourceLabel: whatsappSource(isEnglish ? 'en' : 'tr'),
     window: {
       open: (...args) => windows.push(args),
       qctTrackEvent: (name, props) => events.push([name, props.form_name, Object.keys(props)]),
@@ -44,6 +45,8 @@ for (const isEnglish of [false, true]) {
     const [target, context, features] = f.windows[0];
     const url = new URL(target);
     assert.equal(url.hostname, 'wa.me');
+    assert.equal(url.pathname, '/905326226336');
+    assert.ok(url.searchParams.get('text').endsWith(isEnglish ? 'Source: qctcommerce.com' : 'Kaynak: qctcommerce.com'));
     assert.match(url.searchParams.get('text'), /Germany/);
     assert.match(url.searchParams.get('text'), isEnglish ? /Business type: Exporter/ : /İşletme türü: İhracatçı/);
     assert.deepEqual([context,features],['_blank','noopener,noreferrer']);
