@@ -2,39 +2,113 @@
 interface Props { lang: 'tr' | 'en' | 'az' }
 const {lang} = Astro.props;
 const copy = {
- tr: {title:'Tasarımın dönüşüme etkisini görün.',intro:'Aynı hizmet, iki farklı deneyim. Görsel hiyerarşi ve net bir sonraki adımın farkını inceleyin.',legend:'Tasarım yaklaşımını seçin',before:'Dağınık yaklaşım',after:'Odaklı yaklaşım',old:'Hizmetlerimiz',new:'İhtiyacınıza uygun çözüm.',action:'Teklif alın',oldDesc:'Çok sayıda eşit önemde seçenek, belirsiz odak.',newDesc:'Tek bir değer önerisi, belirgin eylem ve destekleyici içerik.',caption:'Temsili arayüz karşılaştırması; müşteri projesi veya ölçülmüş dönüşüm sonucu değildir.',link:'Web tasarım hizmetini inceleyin',href:'/web-tasarim/'},
- en: {title:'See what focused design changes.',intro:'The same service, two different experiences. Explore the difference made by visual hierarchy and a clear next step.',legend:'Choose a design approach',before:'Unfocused approach',after:'Focused approach',old:'Our services',new:'A solution for your needs.',action:'Get a quote',oldDesc:'Many equally weighted choices with no clear focus.',newDesc:'One value proposition, a clear action and supporting content.',caption:'Illustrative interface comparison; not a client project or measured conversion result.',link:'Explore website design',href:'/en/web-design/'},
- az: {title:'Dizaynın fərqini görün.',intro:'Eyni xidmət, iki fərqli təcrübə. Vizual iyerarxiyanın və aydın növbəti addımın fərqini kəşf edin.',legend:'Dizayn yanaşmasını seçin',before:'Dağınıq yanaşma',after:'Fokuslu yanaşma',old:'Xidmətlərimiz',new:'Ehtiyacınıza uyğun həll.',action:'Təklif alın',oldDesc:'Çoxsaylı bərabər əhəmiyyətli seçimlər, qeyri-müəyyən fokus.',newDesc:'Vahid dəyər təklifi, aydın fəaliyyət və dəstəkləyici məzmun.',caption:'Nümunəvi interfeys müqayisəsi; müştəri layihəsi və ya ölçülmüş nəticə deyil.',link:'Veb dizayn xidmətinə baxın',href:'/az/veb-dizayn/'},
+ tr: {eyebrow:'SEÇİLİ PROJELER',title:'Tasarımın farkını deneyimleyin.',intro:'Gerçek projelerimizi masaüstünden mobil ekrana keşfedin. Marka kimliği, ürün keşfi ve net bir kullanıcı yolculuğu aynı tasarımda buluşuyor.',legend:'Projeyi seçin',replay:'Animasyonu tekrar oynat',desktop:'Masaüstü',mobile:'Mobil',caption:'QCT Commerce portföyündeki gerçek proje ekran görüntüleri.',all:'Tüm çalışmalarımız',href:'/calismalar/',detail:'Projeyi incele',projects:[{name:'Misima Group',type:'Kurumsal web · Kozmetik',description:'Marka ve ürün keşfini tek bir kurumsal deneyimde birleştiren tasarım.',href:'/calismalar/misima/'},{name:'HEADWEAR',type:'E-ticaret · Outdoor',description:'Ürün odaklı, çok dilli mağaza ve mobil alışveriş deneyimi.',href:'/calismalar/headwear/'}]},
+ en: {eyebrow:'SELECTED WORK',title:'Experience the difference design makes.',intro:'Explore real projects from desktop to mobile. Brand identity, product discovery and a clear user journey come together in one design.',legend:'Choose a project',replay:'Replay animation',desktop:'Desktop',mobile:'Mobile',caption:'Actual project screenshots from the QCT Commerce portfolio.',all:'Explore all work',href:'/en/work/',detail:'View project',projects:[{name:'Misima Group',type:'Corporate website · Cosmetics',description:'A unified corporate experience for brand and product discovery.',href:'/en/work/misima/'},{name:'HEADWEAR',type:'E-commerce · Outdoor',description:'A product-led, multilingual store and mobile shopping experience.',href:'/en/work/headwear/'}]},
+ az: {eyebrow:'SEÇİLMİŞ LAYİHƏLƏR',title:'Dizaynın fərqini kəşf edin.',intro:'Həqiqi layihələrimizi masaüstündən mobil ekrana kəşf edin. Brend kimliyi, məhsul kəşfi və aydın istifadəçi yolu bir dizaynda birləşir.',legend:'Layihəni seçin',replay:'Animasiyanı yenidən oynat',desktop:'Masaüstü',mobile:'Mobil',caption:'QCT Commerce portfelindən həqiqi layihə ekran görüntüləri.',all:'Bütün işlərimiz',href:'/az/isler/',detail:'Layihəyə baxın',projects:[{name:'Misima Group',type:'Korporativ veb · Kosmetika',description:'Brend və məhsul kəşfini vahid korporativ təcrübədə birləşdirən dizayn.',href:'/az/isler/misima/'},{name:'HEADWEAR',type:'E-ticarət · Outdoor',description:'Məhsul yönümlü, çoxdilli mağaza və mobil alış-veriş təcrübəsi.',href:'/az/isler/headwear/'}]}
 }[lang];
+const screens=[
+ {slug:'misima',desktop:'/images/work/misima/misima-web-deneyimi.webp',mobile:'/images/work/mobile/misima-mobile-home.webp'},
+ {slug:'headwear',desktop:'/images/work/headwear/headwear-web-deneyimi.webp',mobile:'/images/work/mobile/headwear-mobile-home.webp'}
+];
 ---
-<section class="qct-comparison" aria-labelledby="qct-comparison-title">
+<section class="qct-comparison" id="qct-project-showcase" aria-labelledby="qct-comparison-title" data-project-showcase>
  <div class="qct-shell qct-comparison-grid">
   <div class="qct-comparison-copy">
+   <p class="qct-showcase-eyebrow">{copy.eyebrow}</p>
    <h2 id="qct-comparison-title">{copy.title}</h2>
    <p>{copy.intro}</p>
-   <div class="qct-comparison-explanation"><b>{copy.before}</b><p>{copy.oldDesc}</p><b>{copy.after}</b><p>{copy.newDesc}</p></div>
-   <a href={copy.href}>{copy.link} <span aria-hidden="true">↗</span></a>
+   <a class="qct-showcase-all" href={copy.href}>{copy.all} <span aria-hidden="true">↗</span></a>
   </div>
   <fieldset class="qct-comparison-control">
    <legend>{copy.legend}</legend>
-   <input class="qct-system-radio" type="radio" name="qct-design-mode" id="qct-design-old" checked />
-   <label for="qct-design-old">{copy.before}</label>
-   <input class="qct-system-radio" type="radio" name="qct-design-mode" id="qct-design-new" />
-   <label for="qct-design-new">{copy.after}</label>
-   <div class="qct-compare-frame" aria-hidden="true">
-    <div class="qct-compare-chrome"><span></span><span></span><span></span><i></i></div>
-    <div class="qct-compare-page qct-compare-before">
-      <div class="qct-compare-nav"><i></i><i></i><i></i><i></i><i></i></div>
-      <strong>{copy.old}</strong>
-      <div class="qct-compare-clutter">{Array.from({length:6},()=> <div><i></i><i></i><i></i></div>)}</div>
-    </div>
-    <div class="qct-compare-page qct-compare-after">
-      <div class="qct-compare-nav"><i></i><i></i><i></i></div>
-      <div class="qct-compare-modern"><div><strong>{copy.new}</strong><i></i><i></i><span>{copy.action} ↗</span></div><div class="qct-compare-art"><i></i><i></i><i></i></div></div>
-      <div class="qct-compare-support"><i></i><i></i><i></i></div>
-    </div>
+   {copy.projects.map((project,i) => <Fragment>
+     <input class="qct-system-radio" type="radio" name="qct-design-mode" id={`qct-design-${screens[i].slug}`} checked={i===0} />
+     <label for={`qct-design-${screens[i].slug}`}>{project.name}</label>
+   </Fragment>)}
+   <div class="qct-compare-frame">
+    {copy.projects.map((project,i)=><article class={`qct-compare-page qct-compare-${screens[i].slug}`} data-showcase-panel>
+      <div class="qct-showcase-stage">
+       <div class="qct-showcase-grid" aria-hidden="true"></div>
+       <div class="qct-showcase-light" aria-hidden="true"></div>
+       <div class="qct-showcase-browser">
+        <div class="qct-showcase-chrome" aria-hidden="true"><span></span><span></span><span></span><i>{project.name}</i></div>
+        <div class="qct-showcase-screen">
+         <img src={screens[i].desktop} width="1600" height="1000" loading="lazy" decoding="async" alt={`${project.name} — ${copy.desktop}`} />
+         <div class="qct-showcase-scan" aria-hidden="true"></div>
+        </div>
+       </div>
+       <div class="qct-showcase-phone">
+        <img src={screens[i].mobile} width="946" height="2048" loading="lazy" decoding="async" alt={`${project.name} — ${copy.mobile}`} />
+       </div>
+       <span class="qct-showcase-device qct-showcase-device--desktop" aria-hidden="true">{copy.desktop}</span>
+       <span class="qct-showcase-device qct-showcase-device--mobile" aria-hidden="true">{copy.mobile}</span>
+      </div>
+      <div class="qct-showcase-project">
+       <div><p>{project.type}</p><h3>{project.name}</h3><p>{project.description}</p></div>
+       <a href={project.href}>{copy.detail} <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>)}
    </div>
-   <p class="qct-compare-caption">{copy.caption}</p>
+   <div class="qct-showcase-footer">
+    <p class="qct-compare-caption">{copy.caption}</p>
+    <button data-showcase-replay type="button" hidden><span aria-hidden="true">↻</span> {copy.replay}</button>
+   </div>
   </fieldset>
  </div>
+ <script is:inline>
+  (() => {
+   const section = document.currentScript?.closest('[data-project-showcase]');
+   if (!section || !('IntersectionObserver' in window)) return;
+   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+   const replay = section.querySelector('[data-showcase-replay]');
+   let visible = false, timer;
+   const stop = () => { clearTimeout(timer); section.removeAttribute('data-showcase-running'); };
+   const play = () => {
+    stop();
+    if (motion.matches || !visible) return;
+    // Force a style reset only on explicit replay or project change, not on scroll.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+     if (!visible || motion.matches) return;
+     section.setAttribute('data-showcase-running','true');
+     timer = setTimeout(stop, 4100);
+    }));
+   };
+   const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+     const next = entry.isIntersecting && entry.intersectionRatio >= .18;
+     if (next && !visible) { visible = true; play(); }
+     else if (!next && visible) { visible = false; stop(); }
+    }
+   }, { threshold: .18 });
+   observer.observe(section.querySelector('.qct-compare-frame'));
+   replay.hidden = motion.matches;
+   replay.addEventListener('click', play);
+   section.addEventListener('change', event => { if (event.target.matches('[name="qct-design-mode"]')) play(); });
+   motion.addEventListener('change', () => { replay.hidden = motion.matches; if (motion.matches) stop(); else play(); });
+   // Existing commerce flow previously finished before the visitor scrolled to it.
+   for (const [target, anchor] of [[document.querySelector('#qct-system-model'), '.qct-system-stage'], [document.querySelector('.qct-signal'), '.qct-signal-track']]) {
+    if (!target) continue;
+    const observed = target.querySelector(anchor);
+    if (!observed) continue;
+    let inView = false, flowTimer;
+    const endFlow = () => { clearTimeout(flowTimer); target.removeAttribute('data-qct-flow-active'); };
+    const startFlow = () => {
+     endFlow();
+     if (!inView || motion.matches) return;
+     requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!inView || motion.matches) return;
+      target.setAttribute('data-qct-flow-active','true');
+      flowTimer = setTimeout(endFlow, 3900);
+     }));
+    };
+    new IntersectionObserver(entries => {
+     const next = entries[0].isIntersecting && entries[0].intersectionRatio >= .2;
+     if (next && !inView) { inView = true; startFlow(); }
+     else if (!next && inView) { inView = false; endFlow(); }
+    }, { threshold:.2 }).observe(observed);
+    target.addEventListener('change', startFlow);
+    motion.addEventListener('change', () => { if (motion.matches) endFlow(); });
+   }
+  })();
+ </script>
 </section>
