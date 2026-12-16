@@ -183,7 +183,7 @@ const desktopLanguageLabel = isAzerbaijani ? 'Dil seçimi' : isEnglish ? 'Langua
 ---
 <header id="masthead" class="site-header" data-site-header>
   <div class="site-header__inner container">
-    <div class="site-branding"><a class="site-title site-title--logo" href={isAzerbaijani ? '/az/' : isEnglish ? '/en/' : '/'} rel="home" aria-label="QCT Commerce"><img src="/images/qct-commerce-horizontal-light.webp" alt="QCT Commerce" width="1574" height="310" decoding="async" fetchpriority="high" /></a></div>
+    <div class="site-branding"><a class="site-title site-title--logo" href={isAzerbaijani ? '/az/' : isEnglish ? '/en/' : '/'} rel="home" aria-label="QCT Commerce"><img src="/images/qct-commerce-horizontal-dark.webp" alt="QCT Commerce" width="1574" height="310" decoding="async" fetchpriority="high" /></a></div>
     <button class="site-menu-toggle qct-legacy-mobile-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" data-menu-toggle>
       <span class="screen-reader-text">{isAzerbaijani ? 'Menyunu aç' : isEnglish ? 'Open menu' : 'Menüyü aç'}</span><span class="site-menu-toggle__bar"></span><span class="site-menu-toggle__bar"></span>
     </button>
@@ -1886,7 +1886,7 @@ const desktopLanguageLabel = isAzerbaijani ? 'Dil seçimi' : isEnglish ? 'Langua
 }
 </style>
 
-<!-- Elite Swiss Precision Header -->
+<!-- QCT signature navigation -->
 <style is:global>
   #masthead.site-header,
   #masthead.site-header.is-scrolled,
@@ -1898,19 +1898,19 @@ const desktopLanguageLabel = isAzerbaijani ? 'Dil seçimi' : isEnglish ? 'Langua
     width: 100%;
     z-index: 1000;
     padding: 0 !important;
-    background: #ffffff !important;
+    background: #101e38 !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
-    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03) !important;
+    border-bottom: 1px solid #31496e !important;
+    box-shadow: 0 8px 24px rgba(5, 12, 28, .16) !important;
     pointer-events: auto !important;
     transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
   #masthead .site-header__inner.container {
     width: 100%;
-    max-width: 1280px;
-    min-height: 72px;
+    max-width: 1400px;
+    min-height: 66px;
     padding: 0 clamp(16px, 2.5vw, 32px);
     gap: clamp(16px, 2vw, 28px);
     background: transparent !important;
@@ -1948,7 +1948,7 @@ const desktopLanguageLabel = isAzerbaijani ? 'Dil seçimi' : isEnglish ? 'Langua
   #masthead .main-navigation a:focus-visible,
   #masthead .submenu-toggle:focus-visible,
   #masthead .qctm-toggle:focus-visible {
-    outline: 2px solid #002fa7 !important;
+    outline: 2px solid #8dd0ff !important;
     outline-offset: 3px;
   }
 
@@ -1974,7 +1974,7 @@ const desktopLanguageLabel = isAzerbaijani ? 'Dil seçimi' : isEnglish ? 'Langua
     #masthead .primary-menu > li > a,
     #masthead .primary-menu > li > .submenu-toggle,
     #masthead .primary-menu > li > .submenu-toggle span {
-      color: #1e293b !important;
+      color: #e0eaff !important;
       font-size: 0.88rem !important;
       font-weight: 600 !important;
       letter-spacing: -0.01em !important;
@@ -1993,18 +1993,19 @@ const desktopLanguageLabel = isAzerbaijani ? 'Dil seçimi' : isEnglish ? 'Langua
     #masthead .primary-menu > li > .submenu-toggle:hover,
     #masthead .primary-menu > li > .submenu-toggle:focus-visible,
     #masthead .primary-menu > li > .submenu-toggle[aria-expanded="true"] {
-      background: rgba(0, 47, 167, 0.06) !important;
-      color: #002fa7 !important;
+      background: #253c62 !important;
+      color: #f8fbff !important;
     }
 
     #masthead .primary-menu > li > .submenu-toggle:hover span,
     #masthead .primary-menu > li > .submenu-toggle:focus-visible span,
     #masthead .primary-menu > li > .submenu-toggle[aria-expanded="true"] span {
-      color: #002fa7 !important;
+      color: #f8fbff !important;
     }
 
     #masthead .primary-menu > li > a[aria-current="page"] {
-      color: #002fa7 !important;
+      color: #c4e4ff !important;
+      background: #233e69 !important;
       font-weight: 700 !important;
     }
 
@@ -2201,10 +2202,10 @@ const desktopLanguageLabel = isAzerbaijani ? 'Dil seçimi' : isEnglish ? 'Langua
       display: flex !important;
       align-items: center;
       gap: 3px;
-      background: rgba(15, 23, 42, 0.04);
+      background: #162b4b;
       padding: 3px 5px;
       border-radius: 999px;
-      border: 1px solid rgba(15, 23, 42, 0.06);
+      border: 1px solid #344f76;
     }
 
     #masthead .qct-desktop-languages a {
@@ -2215,7 +2216,7 @@ const desktopLanguageLabel = isAzerbaijani ? 'Dil seçimi' : isEnglish ? 'Langua
       min-height: 28px;
       padding: 0 8px;
       border-radius: 999px;
-      color: #64748b;
+      color: #c2d7f7;
       font-size: 0.78rem;
       font-weight: 700;
       text-decoration: none;
@@ -2224,8 +2225,8 @@ const desktopLanguageLabel = isAzerbaijani ? 'Dil seçimi' : isEnglish ? 'Langua
 
     #masthead .qct-desktop-languages a:hover,
     #masthead .qct-desktop-languages a:focus-visible {
-      color: #002fa7;
-      background: #ffffff;
+      color: #ffffff;
+      background: #2a4770;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
     }
 
@@ -2233,12 +2234,13 @@ const desktopLanguageLabel = isAzerbaijani ? 'Dil seçimi' : isEnglish ? 'Langua
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: #002fa7 !important;
+      background: #2460d6 !important;
+      border: 1px solid #75a8ff;
       color: #ffffff !important;
       font-weight: 700;
       font-size: 0.84rem;
       padding: 9px 20px;
-      border-radius: 999px;
+      border-radius: 10px;
       text-decoration: none;
       box-shadow: 0 4px 14px rgba(0, 47, 167, 0.28);
       transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
@@ -2257,14 +2259,14 @@ const desktopLanguageLabel = isAzerbaijani ? 'Dil seçimi' : isEnglish ? 'Langua
       position: sticky !important;
       top: 0 !important;
       padding: 0 !important;
-      background: #ffffff !important;
-      backdrop-filter: blur(16px) !important;
-      -webkit-backdrop-filter: blur(16px) !important;
-      border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+      background: #101e38 !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border-bottom: 1px solid #31496e !important;
     }
 
     #masthead .site-header__inner.container {
-      min-height: 64px;
+      min-height: 58px;
       padding-inline: 18px;
       background: transparent !important;
       border: 0 !important;
@@ -2280,11 +2282,11 @@ const desktopLanguageLabel = isAzerbaijani ? 'Dil seçimi' : isEnglish ? 'Langua
     }
 
     #masthead .qctm-toggle {
-      background: #ffffff !important;
-      border: 1px solid rgba(15, 23, 42, 0.1) !important;
+      background: #1b3052 !important;
+      border: 1px solid #49658c !important;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04) !important;
-      width: 38px !important;
-      height: 38px !important;
+      width: 44px !important;
+      height: 44px !important;
       border-radius: 10px !important;
       display: flex !important;
       flex-direction: column !important;
@@ -2299,14 +2301,14 @@ const desktopLanguageLabel = isAzerbaijani ? 'Dil seçimi' : isEnglish ? 'Langua
     #masthead .qctm-toggle:hover,
     #masthead .qctm-toggle:focus-visible {
       border-color: rgba(0, 47, 167, 0.35) !important;
-      background: #f8fafc !important;
+      background: #2a4770 !important;
       box-shadow: 0 2px 6px rgba(0, 47, 167, 0.12), 0 0 0 3px rgba(0, 47, 167, 0.12) !important;
     }
 
     #masthead .qctm-toggle span {
       display: block !important;
       height: 1.5px !important;
-      background: #0f172a !important;
+      background: #eaf3ff !important;
       border-radius: 2px !important;
       transition: width 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease !important;
     }
@@ -2325,7 +2327,7 @@ const desktopLanguageLabel = isAzerbaijani ? 'Dil seçimi' : isEnglish ? 'Langua
   }
 
   @media (prefers-reduced-transparency: reduce) {
-    #masthead.site-header { background: #ffffff !important; }
+    #masthead.site-header { background: #101e38 !important; }
   }
 
   /* English navigation: retain every destination without viewport overflow. */
@@ -2362,5 +2364,15 @@ const desktopLanguageLabel = isAzerbaijani ? 'Dil seçimi' : isEnglish ? 'Langua
     html[lang="en"] #masthead .qct-header-cta {
       padding-inline: 13px;
     }
+  }
+  #masthead .qct-desktop-languages a { color:#c2d7f7 !important; }
+  #masthead .qct-desktop-languages a:is(:hover,:focus-visible) { color:#fff !important; background:#2a4770 !important; }
+  @media (min-width:1000px) {
+    #masthead .primary-menu > li > a[aria-current="page"]::after { display:none !important; }
+    #masthead .primary-menu > li > .submenu-toggle::after { border-color:#b4c9e8 !important; }
+    #masthead .menu-item-edge > a { border:1px solid #36517c; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    #masthead.site-header, #masthead .qct-header-cta, #masthead .primary-menu > li > a { transition:none !important; }
   }
 </style>
