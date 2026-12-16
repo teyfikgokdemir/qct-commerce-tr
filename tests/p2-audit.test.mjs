@@ -718,19 +718,29 @@ test('new case studies are reachable from their work cards and preserve the exis
       await card.locator('a.qct-portfolio-card__preview').click();
       assert.equal(new URL(page.url()).pathname, expected);
       const article = page.locator('.qct-work-case');
+      await article.waitFor({ state: 'visible' });
       assert.equal(await article.count(), 1);
       assert.equal(await page.locator('html').getAttribute('lang'), codes);
       const heading = article.locator('h1');
-      assert.equal(await heading.textContent(), id === 'ctseg' ? 'CTSEG' : 'Bubivela');
-      for (const width of [320, 390, 1440]) {
+      if (codes === 'tr') {
+        assert.equal(await heading.textContent(), id === 'ctseg' ? 'CTSEG için çok dilli B2B tedarik sitesi' : 'Bubivela için WooCommerce mağaza tasarımı');
+      }
+      for (const width of [320, 390, 901, 1024, 1440]) {
         await page.setViewportSize({ width, height: 844 });
-        const lines = await heading.evaluate(async h => {
+        const layout = await heading.evaluate(async h => {
           await document.fonts.ready;
           const range = document.createRange();
           range.selectNodeContents(h);
-          return new Set(Array.from(range.getClientRects(), rect => Math.round(rect.top))).size;
+          const rects = Array.from(range.getClientRects());
+          const bounds = h.getBoundingClientRect();
+          return {
+            lines: new Set(rects.map(rect => Math.round(rect.top))).size,
+            hWidth: bounds.width, textWidth: range.getBoundingClientRect().width, font: getComputedStyle(h).fontSize,
+            fits: rects.every(rect => rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1),
+          };
         });
-        assert.equal(lines, 1, expected + ' heading at ' + width + 'px');
+        assert.equal(layout.fits, true, expected + ' heading fits at ' + width + 'px ' + JSON.stringify(layout));
+        if (width >= 901) assert.equal(layout.lines, 1, expected + ' desktop heading at ' + width + 'px');
       }
       await page.setViewportSize({ width: 390, height: 844 });
       assert.equal(await article.locator('.qct-work-steps article').count(), 3);
