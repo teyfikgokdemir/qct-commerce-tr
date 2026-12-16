@@ -307,3 +307,15 @@ html[lang="en"] .site-main .qct-motion-home .qct-hero h1 em,
   .qct-v2.qct-motion-home .qct-calculator form { gap:6px!important; }
   .qct-v2.qct-motion-home .qct-field > span small { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 }
+/* Mobile keeps all native controls and result details, with the short selectors paired. */
+@media(min-width:360px) and (max-width:640px) {
+  .qct-v2.qct-motion-home .qct-calculator form { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .qct-v2.qct-motion-home .qct-calculator form > :is(fieldset,.qct-price-result) { grid-column:1/-1; }
+  .qct-v2.qct-motion-home form[data-price-form] > .qct-field:first-child { grid-column:1/-1; }
+  .qct-v2.qct-motion-home .qct-field > span small { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .qct-v2.qct-motion-home .qct-signal { min-height:44px; padding:8px 12px; align-content:center; gap:0; }
+  .qct-v2.qct-motion-home .qct-signal-labels { display:none; }
+  .qct-v2.qct-motion-home .qct-signal-link { border-top:0; padding-top:0; }
+  .qct-v2.qct-motion-home .qct-check { min-height:48px!important; padding:6px 7px!important; }
+  .qct-v2.qct-motion-home .qct-price-result { gap:6px!important; }
+}
