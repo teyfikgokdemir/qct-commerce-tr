@@ -583,7 +583,7 @@ test('three localized commerce models work with keyboard and without JavaScript,
     assert.equal(await panels.nth(0).isVisible(), true);
     const comparison = page.locator('[data-project-showcase]');
     const viewport = comparison.locator('[data-project-viewport]');
-    assert.equal(await comparison.locator('[data-portfolio-project]').count(), 18);
+    assert.equal(await comparison.locator('[data-portfolio-project]').count(), 20);
     await viewport.focus();
     assert.equal(await viewport.evaluate(el => document.activeElement === el), true);
     assert.equal(await viewport.locator('ul:not([aria-hidden])').evaluate(el => getComputedStyle(el).display), 'grid');
@@ -688,7 +688,7 @@ test('all work indexes use two columns at desktop widths and one on phones', asy
     const page = await pageFor(t, path, { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     const grid = page.locator('[data-work-grid]');
     const cards = grid.locator('article');
-    assert.equal(await cards.count(), 11, path);
+    assert.equal(await cards.count(), 12, path);
     const layout = () => cards.evaluateAll(elements => elements.slice(0,3).map(el => ({
       x: el.offsetLeft, y: el.offsetTop, width: el.offsetWidth,
     })));
