@@ -707,3 +707,80 @@ test('all work indexes use two columns at desktop widths and one on phones', asy
     await page.close();
   }
 });
+
+test('new case studies are reachable from their work cards and preserve the existing responsive case layout', async t => {
+  for (const [index, codes] of [['/calismalar/', 'tr'], ['/en/work/', 'en'], ['/az/isler/', 'az']]) {
+    for (const id of ['ctseg', 'bubivela']) {
+      const expected = index + id + '/';
+      const page = await pageFor(t, index, { viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+      const card = page.locator(`[data-portfolio-entry="${id}"]`);
+      assert.equal(await card.locator('a.qct-portfolio-card__preview').getAttribute('href'), expected);
+      await card.locator('a.qct-portfolio-card__preview').click();
+      assert.equal(new URL(page.url()).pathname, expected);
+      const article = page.locator('.qct-work-case');
+      await article.waitFor({ state: 'visible' });
+      assert.equal(await article.count(), 1);
+      assert.equal(await page.locator('html').getAttribute('lang'), codes);
+      const heading = article.locator('h1');
+      if (codes === 'tr') {
+        assert.equal(await heading.textContent(), id === 'ctseg' ? 'CTSEG için çok dilli B2B tedarik sitesi' : 'Bubivela için WooCommerce mağaza tasarımı');
+      }
+      for (const width of [320, 390, 901, 1024, 1440]) {
+        await page.setViewportSize({ width, height: 844 });
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        const layout = await heading.evaluate(async h => {
+          await document.fonts.ready;
+          const range = document.createRange();
+          range.selectNodeContents(h);
+          const rects = Array.from(range.getClientRects());
+          const bounds = h.getBoundingClientRect();
+          return {
+            lines: new Set(rects.map(rect => Math.round(rect.top))).size,
+            hWidth: bounds.width, textWidth: range.getBoundingClientRect().width, font: getComputedStyle(h).fontSize,
+            fits: rects.every(rect => rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1),
+          };
+        });
+        assert.equal(layout.fits, true, expected + ' heading fits at ' + width + 'px ' + JSON.stringify(layout));
+        if (width >= 901) assert.equal(layout.lines, 1, expected + ' desktop heading at ' + width + 'px');
+      }
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      assert.equal(await article.locator('.qct-work-steps article').count(), 3);
+      assert.equal(await article.locator('.qct-work-steps article > span').count(), 0);
+      for (const width of [320, 390, 921, 1440]) {
+        await page.setViewportSize({ width, height: 844 });
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        for (const selector of width >= 921 ? ['#qct-work-done-title', '#qct-work-related-title'] : ['#qct-work-done-title']) {
+          const boxes = await page.locator(selector).evaluate(el => {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            const rects = Array.from(range.getClientRects());
+            const bounds = el.getBoundingClientRect();
+            return { lines: new Set(rects.map(r => Math.round(r.top))).size, fits: rects.every(r => r.left >= bounds.left - 1 && r.right <= bounds.right + 1) };
+          });
+          assert.deepEqual(boxes, { lines: 1, fits: true }, expected + ' ' + selector + ' at ' + width + 'px');
+        }
+      }
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+
+      assert.equal(await article.locator('.qct-work-case__actions a').first().getAttribute('href'), id === 'ctseg' ? 'https://ctseg.com.tr/' : 'https://bubivela.com/');
+      assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://qctcommerce.com' + expected);
+      await assertNoHorizontalOverflow(page, expected);
+      await page.setViewportSize({ width: 1440, height: 900 });
+      const gap = await article.evaluate(el => {
+        const work = el.querySelector('.qct-work-case__work');
+        const outputs = el.querySelector('.qct-work-case__outputs');
+        return {
+          marginBetweenSections: Math.round(outputs.getBoundingClientRect().top - work.getBoundingClientRect().bottom),
+          workBelow: parseFloat(getComputedStyle(work).paddingBottom),
+          outputsAbove: parseFloat(getComputedStyle(outputs).paddingTop),
+        };
+      });
+      assert.equal(gap.marginBetweenSections, 0, expected + ' continuous sections');
+      assert.ok(gap.workBelow <= 48 && gap.outputsAbove <= 48, expected + ' compact section transition');
+      await assertNoHorizontalOverflow(page, expected + ' desktop');
+      await page.close();
+    }
+  }
+});

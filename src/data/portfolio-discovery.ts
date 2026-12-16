@@ -7,12 +7,16 @@ export const portfolioRoutes = {
   az: { home: '/az/', work: '/az/isler/', title: 'QCT Commerce seçilmiş layihələr' },
 } as const;
 
+export function getAddedCasePath(id: string, lang: PortfolioLocale) {
+  return id === 'ctseg' || id === 'bubivela' ? `${portfolioRoutes[lang].work}${id}/` : undefined;
+}
+
 export function getPortfolioItemList(lang: PortfolioLocale) {
   const { work, title } = portfolioRoutes[lang];
   const url = new URL(work, 'https://qctcommerce.com').href;
   const items = [
     ...workCases.map(item => ({ name: item.name, url: `${url}${item.slug}/` })),
-    ...addedProjects.map(item => ({ name: item.name, url: `${url}#portfolio-${item.id}` })),
+    ...addedProjects.map(item => ({ name: item.name, url: new URL(getAddedCasePath(item.id, lang) || `#portfolio-${item.id}`, url).href })),
   ];
   return {
     '@context': 'https://schema.org',
