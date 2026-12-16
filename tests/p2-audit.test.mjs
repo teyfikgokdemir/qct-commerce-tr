@@ -685,14 +685,13 @@ test('portfolio ribbon loops, pauses on hover and out of view, and respects redu
 
 test('all work indexes use two columns at desktop widths and one on phones', async t => {
   for (const path of ['/calismalar/', '/en/work/', '/az/isler/']) {
-    const page = await pageFor(t, path, { viewport: { width: 1440, height: 900 } });
+    const page = await pageFor(t, path, { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     const grid = page.locator('[data-work-grid]');
     const cards = grid.locator('article');
     assert.equal(await cards.count(), 11, path);
-    const layout = () => cards.evaluateAll(elements => elements.slice(0,3).map(el => {
-      const { x, y, width } = el.getBoundingClientRect();
-      return { x,y,width };
-    }));
+    const layout = () => cards.evaluateAll(elements => elements.slice(0,3).map(el => ({
+      x: el.offsetLeft, y: el.offsetTop, width: el.offsetWidth,
+    })));
     let [one,two,three] = await layout();
     assert.equal(one.y,two.y,path + ': first row');
     assert.ok(one.x < two.x && three.y > one.y,path + ': desktop grid');
