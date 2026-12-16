@@ -106,7 +106,7 @@ const creativeWorkSchema = {
   <Header slot="header" lang={lang} />
   <script slot="schema" type="application/ld+json" set:html={JSON.stringify(creativeWorkSchema)} />
 
-  <article class="qct-work-case">
+  <article class:list={['qct-work-case', commerceCase && 'qct-work-case--portfolio']}>
     <header class="qct-work-case__hero">
       <div class="container">
         <nav class="qct-work-breadcrumb" aria-label={labels.crumb}><a href={home}>{labels.home}</a><span aria-hidden="true">/</span><a href={workPath}>{labels.work}</a><span aria-hidden="true">/</span><span>{work.name}</span></nav>
@@ -197,3 +197,16 @@ const creativeWorkSchema = {
 
   <Footer slot="footer" lang={lang} />
 </BaseLayout>
+
+
+<style is:global>
+  @media (max-width: 700px) {
+    .qct-work-case--portfolio .qct-work-case__split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .qct-work-case--portfolio .qct-work-case__split > * {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+</style>
