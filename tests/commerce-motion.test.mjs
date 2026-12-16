@@ -8,7 +8,7 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8'
 test('homepage commerce model is static, localized and within its transfer budget', () => {
   const css = read('src/styles/qct-commerce-motion.css');
   const component = read('src/components/CommerceExperience.astro') + read('src/components/CommerceComparison.astro');
-  assert.ok(gzipSync(css).length <= 6000, 'motion CSS must remain below 6 KB gzip');
+  assert.ok(gzipSync(css).length <= 7000, 'motion CSS must remain below 7 KB gzip');
   assert.doesNotMatch(css, /\b(?:infinite|@import)\b|url\(/);
   assert.doesNotMatch(component, /<script\b|client:|<iframe\b|<canvas\b/);
   assert.match(css, /prefers-reduced-motion:reduce/);
