@@ -248,7 +248,7 @@ html[lang="en"] .site-main .qct-motion-home .qct-hero h1 em,
  [data-showcase-running] .qct-project-band__viewport:not(:focus):not(:active) .qct-project-band__track{animation-play-state:running}
 }
 @media(hover:hover){
- [data-showcase-running] .qct-project-band__viewport:hover .qct-project-band__track{animation-play-state:paused}
+ [data-showcase-running] .qct-project-band__viewport:not(:focus):not(:active):hover .qct-project-band__track{animation-play-state:paused}
 }
 @media(max-width:680px){
  .qct-project-band__heading{width:calc(100% - 36px);align-items:start;flex-direction:column;gap:9px}
