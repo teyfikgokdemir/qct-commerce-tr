@@ -1,4 +1,5 @@
 ---
+import { edgeAzOffer } from '../lib/edge-az-offer';
 import { whatsappHref } from '../lib/whatsapp-source.mjs';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
@@ -92,7 +93,7 @@ const copy = {
       ['Bu xidmət veb dizayndan necə fərqlənir?', 'Veb dizayn yeni və ya yenilənən saytın təcrübə və məzmun təməlinə fokuslanır. Bu premium xidmət müasir veb infrastrukturu qərarlarını yayım sonrası davamlı görünürlük inkişafı ilə birləşdirir.'],
       ['Burada Astro 7 və Cloudflare Edge nə deməkdir?', 'Astro 7 static-first səhifələr yarada bilər və onlar Cloudflare CDN ilə qlobal yayımlana bilər. Static CDN yayımı Edge SSR deyil; server tərəfli işləmə yalnız layihənin konkret ehtiyacı olduqda qiymətləndirilir.'],
       ['Sıralama və ya nəticə zəmanəti verirsiniz?', 'Xeyr. Texniki keyfiyyət və tapılma üçün şəraiti gücləndiririk; sıralama və kommersiya nəticələri rəqabət, indeksləmə, təklif, komanda və bazar şərtlərindən də asılıdır.'],
-      ['Paketlərin başlanğıc qiymətləri nə qədərdir?', 'Türkiyə bazarında QCT EDGE Start 24.900 TL, Pro 39.900 TL, Business isə 59.900 TL-dən başlayır. Türkiyə üzrə başlanğıc qiymətlərə 20% KDV daxildir. Azərbaycan bazarı üçün AZN qiyməti və əlavə ehtiyaclar ayrıca təklif olunur.'],
+      ['Azərbaycan üçün paket qiyməti necə müəyyən olunur?', edgeAzOffer.terms],
     ],
     scope: 'Əhatəni araşdırın', final: 'Rəqəmsal infrastrukturunuzu və görünürlüğünüzü eyni kommersiya hədəfi ətrafında planlaşdıraq.', finalText: 'Mövcud saytınızı, hədəf bazarlarınızı və böyümə prioritetinizi paylaşın; uyğun ilkin həcmi birlikdə müəyyənləşdirək.', email: 'E-poçt göndərin', area: ['Azerbaijan', 'Türkiye'],
   },
@@ -177,18 +178,18 @@ const launch = {
     ],
   },
   az: {
-    eyebrow: '2027 İNFRASTRUKTURU · TÜRKİYƏ TƏQDİMATI',
-    title: 'Premium infrastruktur. Əlçatan başlanğıc.',
-    subtitle: 'Ehtiyaca uyğun üç aydın başlanğıc paketi. Lazımsız xüsusiyyətlərə əlavə xərc ödəməyin.',
-    starts: 'Başlanğıc qiyməti · Türkiyə',
+    eyebrow: '2027 İNFRASTRUKTURU · AZƏRBAYCAN',
+    title: 'Premium infrastruktur. Layihəyə uyğun təklif.',
+    subtitle: 'QCT EDGE paketlərinin əhatəsini müqayisə edin və layihəniz üçün yazılı AZN təklifi alın.',
+    starts: 'Layihəyə uyğun',
     cta: 'Bu paket üçün təklif alın',
-    gift: '3 AY DİNAMİK SEO HƏDİYYƏ',
-    termsTitle: 'Kampaniya və xidmət şərtləri',
-    terms: 'Təklif yalnız Türkiyədə 2027 yeni nəsil infrastruktur təqdimatı çərçivəsində yazılı təsdiqlənən QCT EDGE layihələrinə şamil olunur. Üç aylıq Dinamik SEO sayt yayımlandıqdan sonra başlayır: texniki SEO nəzarəti, Search Console sorğu təhlili, prioritet səhifə təkmilləşdirmələri, GEO/AEO işləri və ayda bir orijinal SEO məzmunu daxildir. Ödənişli xidmət avtomatik yenilənmir; davam üçün ayrıca yazılı razılıq lazımdır. Mətn və vizualları müştəri təqdim edir. Əlavə səhifələr, dillər, xüsusi inteqrasiyalar, domen, lisenziya, reklam və üçüncü tərəf xərcləri daxil deyil. Türkiyə üzrə göstərilən başlanğıc qiymətlərə 20% KDV daxildir. Ödəniş şərtləri yazılı təklifdə göstərilir. Azərbaycan üçün AZN təklifi ayrıca hazırlanır.',
+    gift: edgeAzOffer.badge,
+    termsTitle: 'Təklif və xidmət şərtləri',
+    terms: edgeAzOffer.terms,
     plans: [
-      { name: 'QCT EDGE Start', price: '24.900 TL', features: ['Bir dil · 3 əsas səhifəyədək', 'Premium dizayn sistemi və mobil uyğunluq', 'Astro 7 + uyğun Cloudflare yayımı', 'Texniki SEO bazası və əlaqə axını'] },
-      { name: 'QCT EDGE Pro', price: '39.900 TL', features: ['Bir dil · 5–7 əsas səhifə', 'Genişləndirilmiş premium dizayn', 'Dönüşüm ölçümü və inkişaf etmiş texniki SEO', 'Məzmun və istifadəçi yolunun planlanması'] },
-      { name: 'QCT EDGE Business', price: '59.900 TL', features: ['İki dil və ilkin B2B kataloqu', 'Sorğu axını və ölçüm planı', 'Beynəlxalq SEO və dil ekvivalentləri', 'Xüsusi inteqrasiyalar ayrıca qiymətləndirilir'] },
+      { name: 'QCT EDGE Start', price: edgeAzOffer.title, features: ['Bir dil · 3 əsas səhifəyədək', 'Premium dizayn sistemi və mobil uyğunluq', 'Astro 7 + uyğun Cloudflare yayımı', 'Texniki SEO bazası və əlaqə axını'] },
+      { name: 'QCT EDGE Pro', price: edgeAzOffer.title, features: ['Bir dil · 5–7 əsas səhifə', 'Genişləndirilmiş premium dizayn', 'Dönüşüm ölçümü və inkişaf etmiş texniki SEO', 'Məzmun və istifadəçi yolunun planlanması'] },
+      { name: 'QCT EDGE Business', price: edgeAzOffer.title, features: ['İki dil və ilkin B2B kataloqu', 'Sorğu axını və ölçüm planı', 'Beynəlxalq SEO və dil ekvivalentləri', 'Xüsusi inteqrasiyalar ayrıca qiymətləndirilir'] },
     ],
   },
 }[lang];

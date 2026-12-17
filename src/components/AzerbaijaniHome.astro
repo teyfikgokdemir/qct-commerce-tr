@@ -1,4 +1,5 @@
 ---
+import { edgeAzOffer } from '../lib/edge-az-offer';
 import CommerceExperience from "./CommerceExperience.astro";
 import CommerceComparison from "./CommerceComparison.astro";
 import { whatsappBase, whatsappHref, whatsappSource } from '../lib/whatsapp-source.mjs';
@@ -66,7 +67,7 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:fa
 <label class="qct-field"><span><b>Platforma</b><small>İstifadə etdiyiniz və ya seçdiyiniz sistem</small></span><select data-az-platform><option value="" selected disabled>Platformanı seçin</option><option>Shopify</option><option>WooCommerce</option><option>WordPress</option><option>ikas</option><option value="custom">Xüsusi / mövcud sistem</option><option value="unknown">Hələ qərar verməmişəm</option></select></label>
 <label class="qct-field"><span><b>Məhsul əhatəsi</b><small>E-ticarət seçmisinizsə neçə məhsul?</small></span><select data-az-products><option value="" selected disabled>Məhsul əhatəsini seçin</option><option value="0" data-price="0">Məhsul girişi lazım deyil</option><option value="10" data-price="150" data-ecommerce-price="0">1–10 məhsul — e-ticarət paketinə daxildir</option><option value="more" data-price="0" data-quote="true">10-dan çox — ayrıca təklif</option></select></label>
 <label class="qct-field"><span><b>Əlavə dil</b><small>Çoxdilli struktur lazımdır?</small></span><select data-az-language><option value="" selected disabled>Dil ehtiyacını seçin</option><option value="0" data-price="0">Yalnız Azərbaycan dili</option><option value="190" data-price="190">+ 1 əlavə dil</option><option value="350" data-price="350">+ 2 əlavə dil</option></select></label>
-<fieldset><legend>Layihəni gücləndirin <small>Ehtiyac olanları əlavə edin</small></legend><div class="qct-addon-grid"><label class="qct-check"><input type="checkbox" value="390" data-az-addon /><span>SEO Care aylıq başlanğıc <small>+290 AZN</small></span></label><label class="qct-check"><input type="checkbox" value="100" data-az-addon /><span>GA4 + Search Console <small>+100 AZN</small></span></label><label class="qct-check"><input type="checkbox" value="190" data-az-addon /><span>WhatsApp satış axını <small>+190 AZN</small></span></label><label class="qct-check"><input type="checkbox" value="190" data-az-addon /><span>Sürət optimallaşdırması <small>+190 AZN</small></span></label></div></fieldset>
+<fieldset><legend>Layihəni gücləndirin <small>Ehtiyac olanları əlavə edin</small></legend><div class="qct-addon-grid"><label class="qct-check"><input type="checkbox" value="290" data-az-addon /><span>SEO Care aylıq başlanğıc <small>+290 AZN</small></span></label><label class="qct-check"><input type="checkbox" value="100" data-az-addon /><span>GA4 + Search Console <small>+100 AZN</small></span></label><label class="qct-check"><input type="checkbox" value="190" data-az-addon /><span>WhatsApp satış axını <small>+190 AZN</small></span></label><label class="qct-check"><input type="checkbox" value="190" data-az-addon /><span>Sürət optimallaşdırması <small>+190 AZN</small></span></label></div></fieldset>
 <div class="qct-price-result" aria-live="polite"><div><span class="qct-price-label">LAYİHƏNİN BAŞLANĞIC QİYMƏTİ</span><strong data-az-total>Seçiminizi edin</strong><small data-az-note>Standart əhatə üçün başlanğıc qiymətidir.</small><small class="qct-external-cost-note">Platforma/lisenziya, ödəniş komissiyası, reklam büdcəsi və üçüncü tərəf xərcləri daxil deyil.</small></div><a class="qct-btn qct-btn-primary qct-result-btn is-disabled" data-az-whatsapp aria-disabled="true" href={defaultWhatsAppLink} target="_blank" rel="noopener">Ətraflı danışaq <span>→</span></a></div></form></aside>
 </div>
 <div class="qct-shell qct-brand-film" aria-label="QCT Commerce brend videosu">
@@ -100,24 +101,22 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:fa
           <span class="qct-edge-story__note">2027 İNFRASTRUKTURU · GÖRÜNÜRLÜK · İNKİŞAF</span>
         </div>
       </div>
-      <div class="qct-edge-launch" aria-label="QCT EDGE 2027 İnfrastruktur Lansman Paketi">
+      <div class="qct-edge-launch" aria-label="Azərbaycan üçün QCT EDGE təklifi">
         <div class="qct-edge-launch__header">
-          <span class="qct-edge-launch__label">2027 İNFRASTRUKTUR LANSMANI · AZƏRBAYCAN</span>
-          <span class="qct-edge-launch__gift">★ 3 AY DİNAMİK SEO HƏDİYYƏ</span>
+          <span class="qct-edge-launch__label">2027 İNFRASTRUKTURU · AZƏRBAYCAN</span>
         </div>
         <div class="qct-edge-launch__pricing">
-          <span class="qct-edge-launch__badge-tag">2027 XÜSUSİ LANSMAN PAKETİ</span>
-          <strong class="qct-edge-launch__price">24.900 TL <small>başlanğıc</small></strong>
+          <span class="qct-edge-launch__badge-tag">{edgeAzOffer.badge}</span>
+          <strong class="qct-edge-launch__price">{edgeAzOffer.title}</strong>
           <p class="qct-edge-launch__lead">Biznesinizi Google-da və süni intellektdə önə çıxaran, sıfır texniki qayğı ilə açar təslim 2027 yeni nəsil veb infrastrukturu.</p>
         </div>
         <ul class="qct-edge-launch__list">
           <li><span>⚡</span> <div><strong>Dərhal Açılan Səhifələr:</strong> Mobildə gözləmə müddətini sıfırlayan ultra sürətli açılış</div></li>
           <li><span>🔍</span> <div><strong>Google və AI Uyğunluğu:</strong> ChatGPT, Perplexity və Google axtarışlarında önə çıxış</div></li>
-          <li><span>🎁</span> <div><strong>3 Ay Pulsuz Mütəxəssis Dəstəyi:</strong> Sayt yayımlandıqdan sonra fasiləsiz SEO dəstəyi</div></li>
           <li><span>🛡️</span> <div><strong>Sıfır Texniki Stress:</strong> Plagin çökməsi və təhlükəsizlik qayğısı olmayan arxitektura</div></li>
         </ul>
         <div class="qct-edge-launch__footer">
-          <small class="qct-edge-launch__terms">Yalnız QCT EDGE 2027 infrastruktur paketlərində keçərlidir. Lansman dövründə təsdiqlənən layihələrdə 3 aylıq Dinamik SEO sayt yayımlanması ilə başlayır.</small>
+          <small class="qct-edge-launch__terms">{edgeAzOffer.terms}</small>
         </div>
       </div>
     </div>

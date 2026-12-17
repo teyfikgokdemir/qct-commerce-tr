@@ -1,4 +1,5 @@
 ---
+import { edgeAzOffer } from '../lib/edge-az-offer';
 interface Props {
   lang?: string;
   currentPath?: string;
@@ -37,7 +38,7 @@ const copyMap: Record<string, { badge: string; title: string; subtitle: string; 
   az: {
     badge: '2027 İNFRASTRUKTURU',
     title: 'QCT EDGE 2027 İnfrastruktur',
-    subtitle: '3 Ay Pulsuz Dinamik SEO hədiyyəsi ilə yayında.',
+    subtitle: edgeAzOffer.note,
     cta: 'Bax',
     close: 'Bildirişi bağla',
     href: '/az/yeni-nesil-veb-infrastrukturu/',
