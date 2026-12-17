@@ -1,0 +1,38 @@
+---
+import { whatsappHref } from '../lib/whatsapp-source.mjs';
+import { serviceEntry, type EntryLocale, type EntryService } from '../data/service-entry';
+
+interface Props { lang: EntryLocale; kind: EntryService; }
+const { lang, kind } = Astro.props;
+const copy = serviceEntry[lang][kind];
+const pricingLabel = { tr: 'Yayınlanan fiyatlar', en: 'Published prices', az: 'Dərc olunan qiymətlər' }[lang];
+---
+<section class="service-entry section" aria-labelledby="service-entry-title" data-service-entry={kind}>
+  <div class="container service-entry__inner">
+    <div>
+      <p class="eyebrow">{copy.label}</p>
+      <h2 id="service-entry-title">{copy.title}</h2>
+      <p>{copy.answer}</p>
+    </div>
+    <div class="service-entry__next">
+      <p>{copy.request}</p>
+      <a class="button button--primary" href={whatsappHref(lang, copy.message)} target="_blank" rel="noopener noreferrer">{copy.cta}</a>
+      <div class="service-entry__links">
+        <a href={copy.audit}>{copy.guide}</a>
+        <a href={copy.pricing}>{pricingLabel}</a>
+      </div>
+      <p class="service-entry__proof"><a href={copy.caseStudy}>{copy.proof}</a><br />{copy.proofText}</p>
+    </div>
+  </div>
+</section>
+<style>
+.service-entry { padding-block: clamp(2rem, 5vw, 4rem); }
+.service-entry__inner { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; gap: clamp(1rem, 4vw, 3rem); }
+.service-entry__inner h2 { font-size: clamp(1.5rem, 3.2vw, 2.5rem); line-height: 1.16; margin-block: .45rem .8rem; }
+.service-entry__inner p { margin-block: 0 .8rem; line-height: 1.65; }
+.service-entry__next { padding-inline-start: clamp(.75rem, 2vw, 1.4rem); border-inline-start: 2px solid #36517c; }
+.service-entry__next .button { max-width: 100%; white-space: normal; text-align: center; }
+.service-entry__links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-block: .8rem; }
+.service-entry__links a, .service-entry__proof a { text-decoration: underline; text-underline-offset: .18em; }
+@media (max-width: 720px) { .service-entry__inner { grid-template-columns: minmax(0, 1fr); } }
+</style>

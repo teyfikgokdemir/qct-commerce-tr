@@ -13,9 +13,18 @@ const discoveryOnlyUrls = new Set(
   )),
 );
 
-// Only pages with a substantive portfolio update get this release date.
-const portfolioLastModified = '2026-12-16';
-const portfolioUpdatedPaths = new Set(Object.values(portfolioRoutes).flatMap(({ home, work }) => [home, work]));
+// Record significant content changes by route; do not use the deploy time for unchanged URLs.
+const lastModified = new Map([
+  ...Object.values(portfolioRoutes).map(({ work }) => [work, '2026-12-16']),
+  ...Object.values(portfolioRoutes).flatMap(({ work }) =>
+    ['ctseg', 'bubivela'].map((id) => [`${work}${id}/`, '2026-12-17'])),
+  ...[
+    '/', '/en/', '/az/', '/fiyatlar/', '/en/pricing/', '/az/qiymetler/',
+    '/iletisim/', '/en/contact/', '/az/elaqe/',
+    '/seo-geo/', '/en/search-visibility/', '/az/seo-geo/',
+    '/e-ticaret/', '/en/ecommerce/', '/az/e-ticaret/',
+  ].map((path) => [path, '2026-12-17']),
+]);
 
 // deployment sync 2026-09-28
 // https://astro.build/config
@@ -23,8 +32,9 @@ export default defineConfig({
   site: 'https://qctcommerce.com',
   integrations: [sitemap({
     filter: (page) => !discoveryOnlyUrls.has(new URL(page).pathname),
-    serialize: (item) => portfolioUpdatedPaths.has(new URL(item.url).pathname)
-      ? { ...item, lastmod: portfolioLastModified }
-      : item,
+    serialize: (item) => {
+      const lastmod = lastModified.get(new URL(item.url).pathname);
+      return lastmod ? { ...item, lastmod } : item;
+    },
   })],
 });

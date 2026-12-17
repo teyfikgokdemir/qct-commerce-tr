@@ -11,7 +11,7 @@
       "displayName": "QCT Commerce LLM Information",
       "type": "text/plain",
       "url": "https://qctcommerce.com/llms.txt",
-      "description": "Public multilingual services, pricing, project portfolio and location reference with source links and scope boundaries.",
+      "description": "Public multilingual services, pricing, QCT EDGE terms and project references with canonical links and scope boundaries.",
       "tags": [
         "ecommerce",
         "web-design",
@@ -33,15 +33,15 @@
         "How can QCT Commerce help with website development and e-commerce setup?",
         "QCT Commerce Azərbaycanda hansı rəqəmsal xidmətləri təqdim edir?"
       ],
-      "version": "1.1.0",
-      "updatedAt": "2026-12-16T21:50:00Z"
+      "version": "1.2.0",
+      "updatedAt": "2026-12-17T19:34:00Z"
     },
     {
       "identifier": "urn:air:qctcommerce.com:resource:llms-full",
       "displayName": "QCT Commerce Detailed Public Reference",
       "type": "text/plain",
       "url": "https://qctcommerce.com/llms-full.txt",
-      "description": "Published service and portfolio routes in TR/EN/AZ, case-study distinctions, commerce scope and non-guarantee notices.",
+      "description": "Published service, price and case-study routes in TR/EN/AZ, including QCT EDGE market terms and search and store enquiry paths.",
       "tags": [
         "site-discovery",
         "services",
@@ -60,8 +60,8 @@
         "QCT Commerce pazar yeri ve Amazon mağaza kurulumu hangi kapsamda?",
         "Are English and Azerbaijani translations available for every service?"
       ],
-      "version": "1.1.0",
-      "updatedAt": "2026-12-16T21:50:00Z"
+      "version": "1.2.0",
+      "updatedAt": "2026-12-17T19:34:00Z"
     }
   ]
 }

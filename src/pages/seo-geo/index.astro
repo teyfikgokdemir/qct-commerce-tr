@@ -1,4 +1,7 @@
 ---
+import ServiceEntry from "../../components/ServiceEntry.astro";
 import SeoPerformance from '../../components/SeoPerformance.astro';
 ---
-<SeoPerformance lang="tr" />
+<SeoPerformance lang="tr">
+  <ServiceEntry slot="afterHero" lang="tr" kind="visibility" />
+</SeoPerformance>

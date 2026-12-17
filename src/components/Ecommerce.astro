@@ -27,7 +27,8 @@ const serviceDescription = 'Shopify, ikas, WooCommerce, Ticimax ve IdeaSoft üze
     lead={serviceDescription}
     ctaPrimary="E-ticaret fiyatını hesapla"
     ctaPrimaryHref="/#fiyat-hesapla"
-    ctaSecondary="Tüm hizmetler"
+    ctaSecondary="WooCommerce proje örneği"
+    ctaSecondaryHref="/calismalar/bubivela/"
     problem={{
       eyebrow: 'KİMLER İÇİN UYGUN?',
       title: 'Kimler için uygun?',
@@ -322,7 +323,9 @@ const serviceDescription = 'Shopify, ikas, WooCommerce, Ticimax ve IdeaSoft üze
       ctaHref: '/#fiyat-hesapla',
       ctaSecondary: 'E-posta gönderin',
     }}
-  />
+  >
+    <slot name="afterHero" slot="afterHero" />
+  </ServicePage>
   {lang === 'tr' && (
     <section class="qct-ecommerce-pathways" aria-labelledby="ecommerce-platform-path-title">
       <div class="container">
