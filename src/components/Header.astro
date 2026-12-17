@@ -2365,6 +2365,41 @@ const desktopLanguageLabel = isAzerbaijani ? 'Dil seçimi' : isEnglish ? 'Langua
       padding-inline: 13px;
     }
   }
+  /* Keep the full localized header visible on compact desktop viewports. */
+  @media (min-width: 1000px) and (max-width: 1199px) {
+    html:is([lang="tr"],[lang="az"]) #masthead .site-header__inner.container {
+      max-width: 100%;
+      gap: clamp(8px, 1vw, 16px);
+      padding-inline: clamp(14px, 1.6vw, 24px);
+    }
+    html:is([lang="tr"],[lang="az"]) #masthead .site-title--logo {
+      width: clamp(125px, 9.8vw, 156px);
+    }
+    html:is([lang="tr"],[lang="az"]) #masthead .main-navigation {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    html:is([lang="tr"],[lang="az"]) #masthead .primary-menu {
+      gap: 2px !important;
+      flex-wrap: wrap !important;
+      justify-content: center;
+    }
+    html:is([lang="tr"],[lang="az"]) #masthead .primary-menu > li > a,
+    html:is([lang="tr"],[lang="az"]) #masthead .primary-menu > li > .submenu-toggle,
+    html:is([lang="tr"],[lang="az"]) #masthead .primary-menu > li > .submenu-toggle span {
+      font-size: 0.83rem !important;
+    }
+    html:is([lang="tr"],[lang="az"]) #masthead .primary-menu > li > a,
+    html:is([lang="tr"],[lang="az"]) #masthead .primary-menu > li > .submenu-toggle {
+      padding-inline: 6px !important;
+    }
+    html:is([lang="tr"],[lang="az"]) #masthead .qct-desktop-right {
+      gap: 6px;
+    }
+    html:is([lang="tr"],[lang="az"]) #masthead .qct-header-cta {
+      padding-inline: 13px;
+    }
+  }
   #masthead .qct-desktop-languages a { color:#c2d7f7 !important; }
   #masthead .qct-desktop-languages a:is(:hover,:focus-visible) { color:#fff !important; background:#2a4770 !important; }
   @media (min-width:1000px) {

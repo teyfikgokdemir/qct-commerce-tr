@@ -236,6 +236,96 @@ test('Azerbaijani calculator adds the advertised 290 AZN for SEO Care', async t 
   assert.match(await page.locator('[data-az-total]').textContent(), /690 AZN/);
 });
 
+test('TR and AZ desktop header keeps its CTA within the viewport', async t => {
+  for (const path of ['/', '/fiyatlar/', '/calismalar/', '/az/', '/az/qiymetler/', '/az/isler/']) {
+    const page = await pageFor(t, path, { viewport: { width: 1024, height: 820 } });
+    await page.evaluate(() => document.fonts.ready);
+    const box = await page.locator('#masthead .qct-header-cta').boundingBox();
+    assert.ok(box && box.x >= 0 && box.x + box.width <= 1024, path+' header CTA is fully visible');
+    await assertNoHorizontalOverflow(page, path);
+    await page.close();
+  }
+});
+
+test('EN and AZ quote drafts carry the selected scope without sending', async t => {
+  const en = await pageFor(t, '/en/');
+  await en.locator('[data-service]').selectOption('ecommerce');
+  await en.locator('[data-platform]').selectOption('shopify');
+  await en.locator('[data-products]').selectOption('10');
+  await en.getByLabel(/Merchant Center/).check();
+  const enDraft=await message(en);
+  assert.match(enDraft,/Platform: Shopify/);
+  assert.match(enDraft,/Add-ons: Merchant Center/);
+  assert.match(enDraft,/11\.390 TL/);
+
+  const az = await pageFor(t, '/az/');
+  await az.locator('[data-az-service]').selectOption('ecommerce');
+  await az.locator('[data-az-platform]').selectOption({label:'Shopify'});
+  await az.locator('[data-az-products]').selectOption('10');
+  await az.locator('[data-az-language]').selectOption('190');
+  await az.getByLabel(/SEO Care.*290 AZN/).check();
+  const azDraft = () => az.locator('[data-az-whatsapp]').getAttribute('href')
+    .then(href => new URL(href).searchParams.get('text'));
+  assert.match(await azDraft(),/Platforma: Shopify/);
+  assert.match(await azDraft(),/Dil: \+ 1 əlavə dil/);
+  assert.match(await azDraft(),/Əlavə xidmətlər: SEO Care/);
+  assert.match(await azDraft(),/1[,.]670 AZN/);
+  await az.locator('[data-az-service]').selectOption('premium-infrastructure');
+  assert.doesNotMatch(await azDraft(), /290 AZN|1[,.]670 AZN/);
+});
+
+test('EN quote calculator never stacks the two overlapping visibility add-ons', async t => {
+  const page = await pageFor(t, '/en/');
+  await page.locator('[data-service]').selectOption('corporate');
+  const technical = page.getByLabel(/Technical SEO — standalone/);
+  const broader = page.getByLabel(/includes basic technical SEO/);
+  await technical.check();
+  assert.match(await page.locator('[data-total]').textContent(), /11\.390 TL/);
+  await broader.check();
+  assert.equal(await technical.isChecked(), false);
+  assert.match(await page.locator('[data-total]').textContent(), /12\.800 TL/);
+  assert.doesNotMatch(await message(page), /Technical SEO — standalone|15\.290/);
+  await technical.check();
+  assert.equal(await broader.isChecked(), false);
+  assert.match(await message(page), /11\.390 TL/);
+});
+
+test('AZ quote calculator clears and disables only the add-on matching the base service', async t => {
+  const page = await pageFor(t, '/az/');
+  const service = page.locator('[data-az-service]');
+  const total = page.locator('[data-az-total]');
+  const draft = () => page.locator('[data-az-whatsapp]').getAttribute('href')
+    .then(href => new URL(href).searchParams.get('text'));
+  for (const [base, matching, amount, display] of [
+    ['visibility', /SEO Care.*290 AZN/, '290', /SEO Care aylıq başlanğıc/],
+    ['whatsapp', /WhatsApp satış axını.*190 AZN/, '190', /Əlavə xidmətlər: WhatsApp satış axını/],
+  ]) {
+    await service.selectOption('corporate');
+    const addon = page.getByLabel(matching);
+    assert.equal(await addon.isEnabled(), true);
+    await addon.check();
+    await service.selectOption(base);
+    assert.equal(await addon.isChecked(), false);
+    assert.equal(await addon.isDisabled(), true);
+    assert.equal(await total.textContent(), amount+' AZN-dən');
+    assert.doesNotMatch(await draft(), display);
+  }
+  await service.selectOption('corporate');
+  await page.getByLabel(/SEO Care.*290 AZN/).check();
+  assert.match(await total.textContent(), /980 AZN/);
+  assert.match(await draft(), /980 AZN/);
+});
+
+test('Azerbaijani contact actions reach WhatsApp and email instead of reloading the same page', async t => {
+  const page = await pageFor(t, '/az/elaqe/');
+  const main = page.locator('main');
+  assert.equal(await main.locator('a[href="/az/elaqe/"]').count(), 0);
+  assert.equal(await main.locator('a[href="mailto:info@qctcommerce.com"]').count(), 1);
+  for (const cta of ['.az-page-actions .button--primary', '.az-page-cta .button--primary']) {
+    assert.match(await main.locator(cta).getAttribute('href'), /^https:\/\/wa\.me\/905326226336\?/);
+  }
+});
+
 test('QCT EDGE editorial design keeps offer, value strip and service journey usable on mobile and desktop', async t => {
   const routes = [
     { home: '/', detail: '/yeni-nesil-web-altyapisi/' },
@@ -339,6 +429,18 @@ test('platform-prefilled quote records exactly one completed interaction without
   assert.ok((await message(page)).includes('Shopify'));
 });
 
+test('TR and EN project briefs default to inert controls with direct contact available', async t => {
+  for (const path of ['/iletisim/', '/en/contact/']) {
+    const page = await pageFor(t, path, { javaScriptEnabled: false });
+    const form = page.locator('[data-lead-brief]');
+    assert.ok(await form.locator('[data-brief-submit]').isDisabled());
+    assert.equal(await form.locator('input[name], select[name]').count(), 0);
+    assert.equal(await form.locator('[data-brief-field]').count(), 6);
+    assert.equal(await page.locator('.qct-brief a[href^="https://wa.me/"]').count(), 1);
+    await page.close();
+  }
+});
+
 test('valid project brief opens one WhatsApp chat and never reports an unconfirmed lead', async t => {
   const page = await pageFor(t, '/iletisim/');
   await page.waitForFunction(() => typeof window.qctTrackEvent === 'function');
@@ -361,11 +463,11 @@ test('valid project brief opens one WhatsApp chat and never reports an unconfirm
   assert.deepEqual(await completionEvents(), [], 'invalid brief must emit no completion event');
   assert.equal(await page.evaluate(() => window.__briefTestOpens.length), 0, 'invalid brief must not open WhatsApp');
 
-  await form.locator('[name="business"]').selectOption({ index: 1 });
-  await form.locator('[name="platform"]').selectOption({ index: 1 });
-  await form.locator('[name="market"]').fill('Türkiye');
-  await form.locator('[name="priority"]').selectOption({ index: 1 });
-  await form.locator('[name="timeline"]').selectOption({ index: 1 });
+  await form.locator('[data-brief-field="business"]').selectOption({ index: 1 });
+  await form.locator('[data-brief-field="platform"]').selectOption({ index: 1 });
+  await form.locator('[data-brief-field="market"]').fill('Türkiye');
+  await form.locator('[data-brief-field="priority"]').selectOption({ index: 1 });
+  await form.locator('[data-brief-field="timeline"]').selectOption({ index: 1 });
   await form.evaluate((element) => element.requestSubmit());
 
   const events = await completionEvents();

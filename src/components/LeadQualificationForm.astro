@@ -1,5 +1,5 @@
 ---
-import { whatsappBase, whatsappSource } from '../lib/whatsapp-source.mjs';
+import { whatsappBase, whatsappHref, whatsappSource } from '../lib/whatsapp-source.mjs';
 interface Props { lang: 'tr' | 'en'; }
 const { lang } = Astro.props;
 const isEnglish = lang === 'en';
@@ -11,6 +11,7 @@ const copy = isEnglish ? {
   labels:{business:'Business type',platform:'Current platform',market:'Target market',priority:'Main priority',timeline:'Target timing',website:'Current website (optional)'},
   placeholders:{market:'e.g. Türkiye, Germany, GCC',website:'https://'},
   submit:'Create WhatsApp brief',
+  fallback:'Open WhatsApp directly',
   options:{
     business:['Manufacturer','Exporter','Distributor / B2B','E-commerce brand','Service business','Other'],
     platform:['No current platform','Shopify','ikas','WooCommerce','Ticimax','IdeaSoft','Custom / other'],
@@ -24,6 +25,7 @@ const copy = isEnglish ? {
   labels:{business:'İşletme türü',platform:'Mevcut platform',market:'Hedef pazar',priority:'Öncelikli ihtiyaç',timeline:'Hedef zamanlama',website:'Mevcut web sitesi (opsiyonel)'},
   placeholders:{market:'Örn. Türkiye, Almanya, Körfez ülkeleri',website:'https://'},
   submit:'WhatsApp briefi oluştur',
+  fallback:'Doğrudan WhatsApp’tan yazın',
   options:{
     business:['Üretici','İhracatçı','Distribütör / B2B','E-ticaret markası','Hizmet işletmesi','Diğer'],
     platform:['Mevcut platform yok','Shopify','ikas','WooCommerce','Ticimax','IdeaSoft','Özel / diğer'],
@@ -37,16 +39,16 @@ const copy = isEnglish ? {
     <div>
       <p class="eyebrow">{copy.eyebrow}</p>
       <h2 id="qct-brief-title">{copy.title}</h2>
-      <p>{copy.intro}</p>
+      <p>{copy.intro} <a href={whatsappHref(lang)} target="_blank" rel="noopener noreferrer">{copy.fallback}</a></p>
     </div>
     <form class="qct-brief__form" data-lead-brief>
-      <label><span>{copy.labels.business}</span><select name="business" required><option value=""></option>{copy.options.business.map(v=><option value={v}>{v}</option>)}</select></label>
-      <label><span>{copy.labels.platform}</span><select name="platform" required><option value=""></option>{copy.options.platform.map(v=><option value={v}>{v}</option>)}</select></label>
-      <label><span>{copy.labels.market}</span><input name="market" type="text" placeholder={copy.placeholders.market} required /></label>
-      <label><span>{copy.labels.priority}</span><select name="priority" required><option value=""></option>{copy.options.priority.map(v=><option value={v}>{v}</option>)}</select></label>
-      <label><span>{copy.labels.timeline}</span><select name="timeline" required><option value=""></option>{copy.options.timeline.map(v=><option value={v}>{v}</option>)}</select></label>
-      <label><span>{copy.labels.website}</span><input name="website" type="url" placeholder={copy.placeholders.website} /></label>
-      <button class="button button--primary" type="submit">{copy.submit}</button>
+      <label><span>{copy.labels.business}</span><select data-brief-field="business" required><option value=""></option>{copy.options.business.map(v=><option value={v}>{v}</option>)}</select></label>
+      <label><span>{copy.labels.platform}</span><select data-brief-field="platform" required><option value=""></option>{copy.options.platform.map(v=><option value={v}>{v}</option>)}</select></label>
+      <label><span>{copy.labels.market}</span><input data-brief-field="market" type="text" placeholder={copy.placeholders.market} required /></label>
+      <label><span>{copy.labels.priority}</span><select data-brief-field="priority" required><option value=""></option>{copy.options.priority.map(v=><option value={v}>{v}</option>)}</select></label>
+      <label><span>{copy.labels.timeline}</span><select data-brief-field="timeline" required><option value=""></option>{copy.options.timeline.map(v=><option value={v}>{v}</option>)}</select></label>
+      <label><span>{copy.labels.website}</span><input data-brief-field="website" type="url" placeholder={copy.placeholders.website} /></label>
+      <button class="button button--primary" type="submit" disabled data-brief-submit>{copy.submit}</button>
     </form>
   </div>
 </section>
@@ -55,6 +57,8 @@ const copy = isEnglish ? {
 (() => {
   const form = document.querySelector('[data-lead-brief]');
   if (!(form instanceof HTMLFormElement)) return;
+  const submitButton = form.querySelector('[data-brief-submit]');
+  if (!submitButton) return;
   let started = false;
   const track = (name) => {
     if (typeof window.qctTrackEvent === 'function') window.qctTrackEvent(name, { form_name: 'project_brief' });
@@ -68,8 +72,6 @@ const copy = isEnglish ? {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
-    const data = new FormData(form);
-    const values = Object.fromEntries(data.entries());
     const labels = isEnglish
       ? ['Business type','Current platform','Target market','Main priority','Target timing','Current website']
       : ['İşletme türü','Mevcut platform','Hedef pazar','Öncelikli ihtiyaç','Hedef zamanlama','Mevcut web sitesi'];
@@ -77,12 +79,16 @@ const copy = isEnglish ? {
     const intro = isEnglish
       ? 'Hello QCT Commerce, I completed the short project brief:'
       : 'Merhaba QCT Commerce, kısa proje briefini doldurdum:';
-    const lines = keys.map((key, i) => values[key] ? labels[i] + ': ' + values[key] : '').filter(Boolean);
+    const lines = keys.map((key, i) => {
+      const value = form.querySelector(`[data-brief-field="${key}"]`)?.value?.trim();
+      return value ? labels[i] + ': ' + value : '';
+    }).filter(Boolean);
     const message = [intro, ...lines].join('\n');
     // Opening a chat does not confirm that a message was sent or a lead was received.
     track('whatsapp_click');
     window.open(whatsappBase + '?text=' + encodeURIComponent(message + '\n\n' + sourceLabel), '_blank', 'noopener,noreferrer');
   });
+  submitButton.disabled = false;
 })();
 </script>
 
