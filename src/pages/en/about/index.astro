@@ -57,7 +57,7 @@ import Footer from '../../../components/Footer.astro';
         </div>
         <div class="qct-about-founder__actions">
           <a class="button button--primary" href="/en/audit/">Request a commercial audit</a>
-          <a class="button button--secondary" href="https://qctstudio.com/about/">View QCT Studio founder profile ↗</a>
+          <a class="button button--secondary qct-about-founder__profile-link" href="https://qctstudio.com/about/">View QCT Studio founder profile ↗</a>
         </div>
       </div>
     </div>
@@ -126,6 +126,9 @@ import Footer from '../../../components/Footer.astro';
   .qct-about-founder__facts span { color: rgba(255,250,245,.48); display: block; font-size: .72rem; font-weight: 900; letter-spacing: .1em; margin-bottom: 8px; text-transform: uppercase; }
   .qct-about-founder__facts strong { color: #fffaf5; line-height: 1.45; }
   .qct-about-founder__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .qct-about-founder__actions .qct-about-founder__profile-link { border-color: #e9b4ae; color: #fffaf5; }
+  .qct-about-founder__actions .qct-about-founder__profile-link:is(:hover, :focus-visible) { background: rgba(233,180,174,.12); border-color: #fffaf5; }
+  .qct-about-founder__actions .qct-about-founder__profile-link:focus-visible { outline: 2px solid #fffaf5; outline-offset: 3px; }
   .qct-about-principles { background: #ebe4dc; }
   .qct-about-principles__grid { display: grid; gap: 18px; grid-template-columns: repeat(2,minmax(0,1fr)); }
   .qct-about-principles__grid article { align-content: center; background: #fffaf5; border: 1px solid rgba(23,21,20,.1); border-radius: 20px; display: grid; min-height: 190px; padding: clamp(24px,3vw,34px); text-align: center; }
