@@ -223,6 +223,19 @@ test('Azerbaijani QCT EDGE uses written AZN offers without a fixed price or gift
   }
 });
 
+test('Azerbaijani calculator adds the advertised 290 AZN for SEO Care', async t => {
+  const page = await pageFor(t, '/az/');
+  await page.locator('[data-az-service]').selectOption('corporate');
+  assert.match(await page.locator('[data-az-total]').textContent(), /690 AZN/);
+  const addon = page.getByLabel(/SEO Care.*290 AZN/);
+  await addon.check();
+  assert.match(await page.locator('[data-az-total]').textContent(), /980 AZN/);
+  const draft = new URL(await page.locator('[data-az-whatsapp]').getAttribute('href')).searchParams.get('text');
+  assert.match(draft, /980 AZN/);
+  await addon.uncheck();
+  assert.match(await page.locator('[data-az-total]').textContent(), /690 AZN/);
+});
+
 test('QCT EDGE editorial design keeps offer, value strip and service journey usable on mobile and desktop', async t => {
   const routes = [
     { home: '/', detail: '/yeni-nesil-web-altyapisi/' },
