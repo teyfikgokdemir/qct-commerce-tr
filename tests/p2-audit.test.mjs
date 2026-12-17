@@ -274,6 +274,48 @@ test('EN and AZ quote drafts carry the selected scope without sending', async t 
   assert.doesNotMatch(await azDraft(), /290 AZN|1[,.]670 AZN/);
 });
 
+test('EN quote calculator never stacks the two overlapping visibility add-ons', async t => {
+  const page = await pageFor(t, '/en/');
+  await page.locator('[data-service]').selectOption('corporate');
+  const technical = page.getByLabel(/Technical SEO — standalone/);
+  const broader = page.getByLabel(/includes basic technical SEO/);
+  await technical.check();
+  assert.match(await page.locator('[data-total]').textContent(), /11\.390 TL/);
+  await broader.check();
+  assert.equal(await technical.isChecked(), false);
+  assert.match(await page.locator('[data-total]').textContent(), /12\.800 TL/);
+  assert.doesNotMatch(await message(page), /Technical SEO — standalone|15\.290/);
+  await technical.check();
+  assert.equal(await broader.isChecked(), false);
+  assert.match(await message(page), /11\.390 TL/);
+});
+
+test('AZ quote calculator clears and disables only the add-on matching the base service', async t => {
+  const page = await pageFor(t, '/az/');
+  const service = page.locator('[data-az-service]');
+  const total = page.locator('[data-az-total]');
+  const draft = () => page.locator('[data-az-whatsapp]').getAttribute('href')
+    .then(href => new URL(href).searchParams.get('text'));
+  for (const [base, matching, amount, display] of [
+    ['visibility', /SEO Care.*290 AZN/, '290', /SEO Care aylıq başlanğıc/],
+    ['whatsapp', /WhatsApp satış axını.*190 AZN/, '190', /Əlavə xidmətlər: WhatsApp satış axını/],
+  ]) {
+    await service.selectOption('corporate');
+    const addon = page.getByLabel(matching);
+    assert.equal(await addon.isEnabled(), true);
+    await addon.check();
+    await service.selectOption(base);
+    assert.equal(await addon.isChecked(), false);
+    assert.equal(await addon.isDisabled(), true);
+    assert.equal(await total.textContent(), amount+' AZN-dən');
+    assert.doesNotMatch(await draft(), display);
+  }
+  await service.selectOption('corporate');
+  await page.getByLabel(/SEO Care.*290 AZN/).check();
+  assert.match(await total.textContent(), /980 AZN/);
+  assert.match(await draft(), /980 AZN/);
+});
+
 test('Azerbaijani contact actions reach WhatsApp and email instead of reloading the same page', async t => {
   const page = await pageFor(t, '/az/elaqe/');
   const main = page.locator('main');

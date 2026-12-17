@@ -106,8 +106,8 @@ const platforms = [
           <fieldset>
             <legend>Strengthen the project <small>Add what you need</small></legend>
             <div class="qct-addon-grid">
-              <label class="qct-check"><input type="checkbox" value="2490" data-addon /><span>Technical SEO <small>+2.490 TL</small></span></label>
-              <label class="qct-check"><input type="checkbox" value="3900" data-addon /><span>SEO + GEO + AEO + AIO <small>+3.900 TL</small></span></label>
+              <label class="qct-check"><input type="checkbox" value="2490" data-addon data-addon-group="visibility" /><span>Technical SEO — standalone <small>+2.490 TL</small></span></label>
+              <label class="qct-check"><input type="checkbox" value="3900" data-addon data-addon-group="visibility" /><span>SEO + GEO + AEO + AIO — includes basic technical SEO <small>+3.900 TL</small></span></label>
               <label class="qct-check"><input type="checkbox" value="1490" data-addon /><span>Merchant Center <small>+1.490 TL</small></span></label>
               <label class="qct-check"><input type="checkbox" value="990" data-addon /><span>GA4 + Search Console <small>+990 TL</small></span></label>
               <label class="qct-check"><input type="checkbox" value="2490" data-addon /><span>Additional language <small>+2.490 TL</small></span></label>
@@ -438,7 +438,13 @@ const platforms = [
     }
   }
 
-  form?.addEventListener('change', () => {
+  form?.addEventListener('change', (event) => {
+    const changed = event.target;
+    if (changed instanceof HTMLInputElement && changed.matches('[data-addon-group="visibility"]') && changed.checked) {
+      addons
+        .filter(input => input !== changed && input.dataset.addonGroup === 'visibility')
+        .forEach(input => { input.checked = false; });
+    }
     if (!pricingStarted) {
       pricingStarted = true;
       track('pricing_start');
