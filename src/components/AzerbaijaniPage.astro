@@ -38,6 +38,8 @@ const creativeWorkSchema = creativeWorkName ? { '@context':'https://schema.org',
       </div>
     </section>
 
+    <slot name="afterHero" />
+
     {cover && <div class="container az-page-cover"><img src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} loading="eager" decoding="async" /></div>}
 
     {cards.length > 0 && (

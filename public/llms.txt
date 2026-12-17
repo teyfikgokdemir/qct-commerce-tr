@@ -24,6 +24,10 @@ How we work: /nasil-calisiyoruz/ · /en/how-we-work/ · /az/nece-isleyirik/
 Digital audit: /audit/ · /en/audit/ · /az/reqemsal-audit/
 Contact: /iletisim/ · /en/contact/ · /az/elaqe/
 
+## QCT EDGE — localized service terms
+- [Türkçe](https://qctcommerce.com/yeni-nesil-web-altyapisi/) · [English](https://qctcommerce.com/en/next-generation-web-foundation/) · [Azərbaycanca](https://qctcommerce.com/az/yeni-nesil-veb-infrastrukturu/)
+- Launch pricing and three months of Dynamic SEO apply only to eligible Türkiye projects approved in writing. Azerbaijan projects are quoted separately in writing in AZN, without the Türkiye launch bonus. Consult the locale-specific service page for current terms.
+
 ## Selected project portfolio
 The three work indexes list 12 projects, including Bubivela, Teyfik Gökdemir’s personal site, CTSEG and QCT Studio. The homepages show ten mobile website previews; the work indexes distinguish full case studies from project entries.
 
@@ -66,6 +70,8 @@ Both hubs list 19 market/location parent pages per language. Each parent has 3 s
 The Azerbaijani locale intentionally does not duplicate the same Azerbaijan intent under /az/azerbaycan/. https://qctcommerce.com/az/ and its local service pages are the canonical Azerbaijan-market targets, preventing keyword cannibalization.
 
 ## Search and AI discovery
+This reference is a navigation aid, not a ranking, indexing or citation mechanism. Current scope and evidence are on the linked public HTML pages.
+
 Pages use self-canonical URLs, reciprocal hreflang where translations exist, XML sitemap discovery, structured data and internal links. Core service pages use Service schema, blog articles use Article schema, and work examples use CreativeWork schema.
 
 [Sitemap](https://qctcommerce.com/sitemap-index.xml)

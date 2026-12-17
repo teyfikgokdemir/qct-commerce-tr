@@ -396,6 +396,22 @@ test('commercial SEO routes expose a connected, intent-specific internal link cl
   }
 });
 
+test('localized discovery entry points remain readable on mobile without sending a lead', async t => {
+  for (const path of ['/seo-geo/', '/en/search-visibility/', '/az/seo-geo/', '/e-ticaret/', '/en/ecommerce/', '/az/e-ticaret/']) {
+    const page = await pageFor(t, path, { viewport: { width: 360, height: 800 } });
+    const block = page.locator('main [data-service-entry]');
+    assert.equal(await block.count(), 1, path);
+    const btn = block.locator('a[href^="https://wa.me/"]');
+    const box = await btn.boundingBox();
+    assert.ok(box && box.x >= 0 && box.x + box.width <= 361 && box.height >= 44, path + ' enquiry control placement');
+    const draft = new URL(await btn.getAttribute('href')).searchParams.get('text');
+    assert.match(draft, /(?:Kaynak|Source|Mənbə): qctcommerce\.com/);
+    const bounds = await block.evaluate(el => ({ scroll: el.scrollWidth, width: el.clientWidth }));
+    assert.ok(bounds.scroll <= bounds.width, path+' internal overflow');
+    await page.close();
+  }
+});
+
 test('ikas and Shopify service pages link to platform-prefilled calculator', async t => {
   for (const name of ['ikas', 'shopify']) {
     const page = await pageFor(t, name === 'ikas' ? '/ikas-magaza-kurulumu/' : '/shopify-magaza-kurulumu/');

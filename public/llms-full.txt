@@ -39,6 +39,10 @@ Shorter reference: https://qctcommerce.com/llms.txt
 - Digital audit: https://qctcommerce.com/audit/ | https://qctcommerce.com/en/audit/ | https://qctcommerce.com/az/reqemsal-audit/
 - Contact: https://qctcommerce.com/iletisim/ | https://qctcommerce.com/en/contact/ | https://qctcommerce.com/az/elaqe/
 
+## QCT EDGE — localized service terms
+- [Türkçe](https://qctcommerce.com/yeni-nesil-web-altyapisi/) · [English](https://qctcommerce.com/en/next-generation-web-foundation/) · [Azərbaycanca](https://qctcommerce.com/az/yeni-nesil-veb-infrastrukturu/)
+- Launch pricing and three months of Dynamic SEO apply only to eligible Türkiye projects approved in writing. Azerbaijan projects are quoted separately in writing in AZN, without the Türkiye launch bonus. Consult the locale-specific service page for current terms.
+
 ## Project evidence and site previews
 - The three work indexes present 12 projects. Each homepage shows ten selected projects with captured mobile website previews.
 - Full case studies: Adakçı / Öz-Ha, HEADWEAR, Misima Group, Artman Group, CTSEG and Bubivela. Translated versions are available through the work indexes.

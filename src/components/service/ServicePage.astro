@@ -27,6 +27,7 @@ interface Props {
   ctaPrimary: string;
   ctaPrimaryHref?: string;
   ctaSecondary?: string;
+  ctaSecondaryHref?: string;
   brandRelationship?: BrandRelationship;
   problem?: {
     eyebrow: string;
@@ -80,6 +81,7 @@ const {
   ctaPrimary,
   ctaPrimaryHref,
   ctaSecondary,
+  ctaSecondaryHref,
   brandRelationship,
   problem,
   benefits,
@@ -107,10 +109,12 @@ const faqId = `${canonicalUrl}#faq`;
     <p class="qct-svc-hero__lead">{lead}</p>
     <div class="qct-svc-hero__actions">
       <a class="qct-btn qct-btn--primary" href={ctaPrimaryHref ?? contactUrl}>{ctaPrimary}</a>
-      {ctaSecondary && <a class="qct-btn qct-btn--secondary" href="/hizmetler/">{ctaSecondary}</a>}
+      {ctaSecondary && <a class="qct-btn qct-btn--secondary" href={ctaSecondaryHref ?? "/hizmetler/"}>{ctaSecondary}</a>}
     </div>
   </div>
 </section>
+
+<slot name="afterHero" />
 
 {brandRelationship && (
   <section class="qct-svc-brand" aria-labelledby="qct-brand-relationship-title">

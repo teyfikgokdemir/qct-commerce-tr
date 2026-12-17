@@ -1,0 +1,77 @@
+export type EntryLocale = 'tr' | 'en' | 'az';
+export type EntryService = 'visibility' | 'commerce';
+
+export const serviceEntry = {
+  tr: {
+    visibility: {
+      route: '/seo-geo/', audit: '/audit/', pricing: '/fiyatlar/', caseStudy: '/calismalar/ctseg/',
+      label: 'Mevcut siteniz için ilk adım',
+      title: 'Siteniz neden görünmüyor? Önce nedeni ayıralım.',
+      answer: 'Önemli sayfa taranamıyorsa teknik engeli inceleriz. Sayfa indeksleniyor ama yanlış sorgularda görünüyorsa içeriği ve iç bağlantıları değerlendiririz. Trafik var ama teklif gelmiyorsa iletişim yolunu kontrol ederiz.',
+      request: 'Başlamak için site adresinizi, hedef pazarınızı ve öncelikli ürün veya hizmetinizi paylaşın.',
+      cta: 'WhatsApp’ta inceleme talep edin', guide: 'Tek seferlik denetim kapsamı',
+      proof: 'CTSEG: Çok dilli B2B site örneği',
+      proofText: 'Dil ve sektör sayfalarının alıcı talebine nasıl bağlandığını inceleyin.',
+      message: 'Merhaba, arama görünürlüğü için bir inceleme görüşmek istiyorum.\nSite adresi: \nHedef pazar: \nÖncelikli ürün veya hizmet:',
+    },
+    commerce: {
+      route: '/e-ticaret/', audit: '/#fiyat-hesapla', pricing: '/fiyatlar/', caseStudy: '/calismalar/bubivela/',
+      label: 'Mağaza kurmak veya taşımak isteyenler için',
+      title: 'Tekliften önce mağaza kapsamını netleştirin.',
+      answer: 'Yeni mağazada önce ürün yapısı, satış modeli ve ödeme-kargo ihtiyacını belirliyoruz. Taşımada ise korunacak katalog verilerini, mevcut URL’leri ve yönlendirmeleri planlıyoruz.',
+      request: 'Başlamak için mevcut siteyi veya tercih ettiğiniz platformu, yaklaşık ürün sayısını ve satış yapacağınız pazarı paylaşın.',
+      cta: 'WhatsApp’ta mağaza teklifi isteyin', guide: 'Başlangıç fiyatını hesaplayın',
+      proof: 'Bubivela: WooCommerce tasarım örneği',
+      proofText: 'Koleksiyon sunumunu ve alışveriş rehberlerinin mağaza yapısındaki yerini inceleyin.',
+      message: 'Merhaba, e-ticaret mağazası için teklif almak istiyorum.\nMevcut site veya tercih edilen platform: \nYaklaşık ürün sayısı: \nHedef pazar:',
+    },
+  },
+  en: {
+    visibility: {
+      route: '/en/search-visibility/', audit: '/en/audit/', pricing: '/en/pricing/', caseStudy: '/en/work/ctseg/',
+      label: 'First step for an existing website',
+      title: 'Why is your site hard to find? Start with the cause.',
+      answer: 'If an important page cannot be crawled, we check the technical barrier. If it is indexed but appears for the wrong searches, we review the content and internal links. If traffic is not turning into enquiries, we check the contact path.',
+      request: 'To start, share your website, target market and priority product or service.',
+      cta: 'Request a review on WhatsApp', guide: 'See the one-off audit scope',
+      proof: 'CTSEG: Multilingual B2B website case',
+      proofText: 'See how localised industry pages connect to the buyer enquiry path.',
+      message: 'Hello, I would like to discuss a search visibility review.\nWebsite: \nTarget market: \nPriority product or service:',
+    },
+    commerce: {
+      route: '/en/ecommerce/', audit: '/en/#fiyat-hesapla', pricing: '/en/pricing/', caseStudy: '/en/work/bubivela/',
+      label: 'For new stores and migrations',
+      title: 'Define the store scope before asking for a quote.',
+      answer: 'For a new store, start with the catalogue, sales model, payments and shipping needs. For a migration, identify the catalogue data and URLs to preserve and plan the redirects.',
+      request: 'To start, share your current site or preferred platform, approximate product count and target market.',
+      cta: 'Request a store quote on WhatsApp', guide: 'Calculate a starting price',
+      proof: 'Bubivela: WooCommerce design case',
+      proofText: 'See how collections and shopping guides are organised in the store design.',
+      message: 'Hello, I would like an e-commerce store quote.\nCurrent website or preferred platform: \nApproximate product count: \nTarget market:',
+    },
+  },
+  az: {
+    visibility: {
+      route: '/az/seo-geo/', audit: '/az/reqemsal-audit/', pricing: '/az/qiymetler/', caseStudy: '/az/isler/ctseg/',
+      label: 'Mövcud sayt üçün ilk addım',
+      title: 'Saytınız niyə görünmür? Əvvəlcə səbəbi müəyyən edək.',
+      answer: 'Vacib səhifə tarana bilmirsə, texniki maneəni yoxlayırıq. Səhifə indeksdədir, amma uyğun sorğularda görünmürsə, məzmunu və daxili keçidləri qiymətləndiririk. Ziyarət var, müraciət yoxdursa, əlaqə yolunu yoxlayırıq.',
+      request: 'Başlamaq üçün saytınızın ünvanını, hədəf bazarınızı və prioritet məhsul və ya xidmətinizi paylaşın.',
+      cta: 'WhatsApp-da baxış istəyin', guide: 'Birdəfəlik auditin əhatəsi',
+      proof: 'CTSEG: Çoxdilli B2B sayt nümunəsi',
+      proofText: 'Dil və sektor səhifələrinin alıcı müraciəti ilə necə əlaqələndirildiyinə baxın.',
+      message: 'Salam, axtarış görünürlüyü üzrə sayt baxışını müzakirə etmək istəyirəm.\nSayt ünvanı: \nHədəf bazar: \nPrioritet məhsul və ya xidmət:',
+    },
+    commerce: {
+      route: '/az/e-ticaret/', audit: '/az/#qiymet-hesabla', pricing: '/az/qiymetler/', caseStudy: '/az/isler/bubivela/',
+      label: 'Yeni mağaza və köçürmə üçün',
+      title: 'Təklifdən əvvəl mağazanın əhatəsini dəqiqləşdirin.',
+      answer: 'Yeni mağazada əvvəlcə məhsul strukturunu, satış modelini, ödəniş və çatdırılma ehtiyaclarını müəyyənləşdiririk. Köçürmədə saxlanacaq kataloq məlumatlarını, URL-ləri və yönləndirmələri planlaşdırırıq.',
+      request: 'Başlamaq üçün mövcud saytınızı və ya seçdiyiniz platformanı, təxmini məhsul sayını və hədəf bazarınızı paylaşın.',
+      cta: 'WhatsApp-da mağaza təklifi istəyin', guide: 'Başlanğıc qiyməti hesablayın',
+      proof: 'Bubivela: WooCommerce dizayn nümunəsi',
+      proofText: 'Kolleksiyaların və alış-veriş bələdçilərinin mağaza dizaynında necə təşkil olunduğuna baxın.',
+      message: 'Salam, e-ticarət mağazası üçün təklif almaq istəyirəm.\nMövcud sayt və ya seçilən platforma: \nTəxmini məhsul sayı: \nHədəf bazar:',
+    },
+  },
+} as const;

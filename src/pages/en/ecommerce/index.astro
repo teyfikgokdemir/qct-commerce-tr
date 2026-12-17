@@ -1,4 +1,5 @@
 ---
+import ServiceEntry from "../../../components/ServiceEntry.astro";
 import InternationalServicePage from '../../../components/InternationalServicePage.astro';
 const capabilities=[
   {
@@ -103,4 +104,6 @@ const faqItems=[
   }
 ];
 ---
-<InternationalServicePage title="E-commerce Website Setup in Türkiye | QCT Commerce" description="Shopify, ikas, WooCommerce, Ticimax and IdeaSoft e-commerce setup, redesign, migration, product structure and mobile conversion work in Türkiye." eyebrow="E-commerce solutions" heading="Build your e-commerce system around the way you actually sell." lead="We set up new stores and improve or migrate existing stores on Shopify, ikas, WooCommerce, Ticimax and IdeaSoft, including product structure, mobile UX, payment, shipping, measurement and search foundations." serviceName="E-commerce solutions" problem="A store can be technically live and still lose sales because products are hard to find, product pages do not answer buying questions, mobile checkout creates friction, B2B rules remain manual or measurement is incomplete." capabilities={capabilities} process={process} faqItems={faqItems}/>
+<InternationalServicePage title="E-commerce Website Setup in Türkiye | QCT Commerce" description="Shopify, ikas, WooCommerce, Ticimax and IdeaSoft e-commerce setup, redesign, migration, product structure and mobile conversion work in Türkiye." eyebrow="E-commerce solutions" heading="Build your e-commerce system around the way you actually sell." lead="We set up new stores and improve or migrate existing stores on Shopify, ikas, WooCommerce, Ticimax and IdeaSoft, including product structure, mobile UX, payment, shipping, measurement and search foundations." serviceName="E-commerce solutions" problem="A store can be technically live and still lose sales because products are hard to find, product pages do not answer buying questions, mobile checkout creates friction, B2B rules remain manual or measurement is incomplete." capabilities={capabilities} process={process} faqItems={faqItems}>
+  <ServiceEntry slot="afterHero" lang="en" kind="commerce" />
+</InternationalServicePage>
