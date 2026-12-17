@@ -166,33 +166,60 @@ test('QCT EDGE is accessible from primary top-level navigation and mobile menu a
   }
 });
 
-test('QCT EDGE launch packages and gift terms are consistent across all published locales', async t => {
+test('QCT EDGE home, pricing and service agree on the Türkiye campaign in TR and EN', async t => {
   const cases = [
-    {home:'/',detail:'/yeni-nesil-web-altyapisi/',gift:'3 AY DİNAMİK SEO HEDİYE',start:'24.900 TL',startLabel:'başlangıç'},
-    {home:'/en/',detail:'/en/next-generation-web-foundation/',gift:'3 MONTHS OF DYNAMIC SEO INCLUDED',start:'24,900 TL',startLabel:'starter'},
-    {home:'/az/',detail:'/az/yeni-nesil-veb-infrastrukturu/',gift:'3 AY DİNAMİK SEO HƏDİYYƏ',start:'24.900 TL',startLabel:'başlanğıc'},
+    {home:'/',pricing:'/fiyatlar/',detail:'/yeni-nesil-web-altyapisi/',gift:'3 AY DİNAMİK SEO HEDİYE',prices:['24.900 TL','39.900 TL','59.900 TL'],scope:/onaylanan Türkiye QCT EDGE projelerinde/},
+    {home:'/en/',pricing:'/en/pricing/',detail:'/en/next-generation-web-foundation/',gift:'3 MONTHS OF DYNAMIC SEO INCLUDED',prices:['24,900 TL','39,900 TL','59,900 TL'],scope:/projects in Türkiye approved in writing/},
   ];
   for (const item of cases) {
     const home = await pageFor(t, item.home);
     const banner = await home.locator('.qct-edge-launch').textContent();
-    assert.ok(banner.includes(item.start), item.home+' starting price');
-    assert.ok(banner.includes(item.startLabel), item.home+' clean starting price label without legacy KDV');
-    assert.ok(!banner.includes('KDV dahil') && !banner.includes('KDV daxil') && !banner.includes('VAT included'), item.home+' KDV/VAT label removed');
+    assert.ok(banner.includes(item.prices[0]), item.home+' starting price');
     assert.ok(banner.includes(item.gift), item.home+' gift');
+    const pricing = await pageFor(t, item.pricing);
+    assert.match(await pricing.locator('.qct-pricing-edge-card__price').textContent(), /24[.,]900 TL/);
     const page = await pageFor(t, item.detail);
     const cards = page.locator('.premium-launch__plan');
     assert.equal(await cards.count(), 3, item.detail+' package count');
+    assert.deepEqual(await cards.locator('.premium-launch__price').allTextContents(), item.prices);
     const offer = await page.locator('.premium-launch').textContent();
     for (const name of ['QCT EDGE Start','QCT EDGE Pro','QCT EDGE Business']) assert.ok(offer.includes(name), item.detail+' '+name);
-    assert.ok(offer.includes(item.start), item.detail+' starting price');
-    for (const priceLabel of await page.locator('.premium-launch__starting').allTextContents()) {
-      assert.ok(priceLabel.toLowerCase().includes('başlangıç') || priceLabel.toLowerCase().includes('starting') || priceLabel.toLowerCase().includes('başlanğıc'), item.detail+' starting package label');
-    }
     assert.match(offer, /(?:%20|20%)/, item.detail+' Türkiye VAT rate in terms');
     assert.ok(offer.includes(item.gift), item.detail+' gift');
-    assert.match(offer, /2027/);
-    assert.equal(await page.locator('.premium-launch__plan a[href^="https://wa.me/"]').count(), 3);
+    assert.match(offer, item.scope);
+    assert.equal(await cards.locator('a[href^="https://wa.me/"]').count(), 3);
     await assertNoHorizontalOverflow(page, item.detail);
+  }
+});
+
+test('Azerbaijani QCT EDGE uses written AZN offers without a fixed price or gift', async t => {
+  const detail = '/az/yeni-nesil-veb-infrastrukturu/';
+  for (const [path,selector] of [
+    ['/az/', '.qct-edge-launch'],
+    ['/az/qiymetler/', '.qct-pricing-edge-card'],
+    [detail, '.premium-launch'],
+  ]) {
+    const page = await pageFor(t, path);
+    const offer = await page.locator(selector).textContent();
+    assert.match(offer, /AZN ilə təklif/, path);
+    assert.match(offer, /yazılı AZN təklifi/, path);
+    assert.match(offer, /SEO hədiyyəsi (?:bu təklifə )?daxil deyil/, path);
+    assert.doesNotMatch(offer, /\b\d[\d.,]*\s*(?:AZN|TL)\b|3\s*ay|pulsuz/i, path);
+    await assertNoHorizontalOverflow(page, path);
+    if (path === detail) {
+      assert.equal(await page.locator('.premium-launch__plan a[href^="https://wa.me/"]').count(), 3);
+      const answer = await page.locator('.premium-faq').textContent();
+      assert.match(answer, /yazılı AZN təklifində/);
+      assert.doesNotMatch(answer, /24[.,]900|1[.,]490/);
+    } else {
+      assert.equal(await page.locator(selector === '.qct-edge-launch' ? '.qct-edge a[href="'+detail+'"]' : selector+' a[href="'+detail+'"]').count(), 1);
+    }
+    if (path === '/az/qiymetler/') {
+      const toast = await page.locator('#qct-edge-toast').textContent();
+      assert.match(toast, /yazılı AZN təklifi/);
+      assert.doesNotMatch(toast, /pulsuz|hədiyyə/i);
+      assert.match(await page.locator('.qct-price-rows').first().textContent(), /1\.490 AZN/, 'ordinary service stay-price');
+    }
   }
 });
 
