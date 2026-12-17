@@ -10,21 +10,26 @@ assert.ok(script, 'Expected the rendered brief script');
 
 function fixture(isEnglish, valid = true) {
   const events = [], windows = [], handlers = new Map();
+  const button = { disabled: true };
+  const values = { business: isEnglish ? 'Exporter' : 'İhracatçı', market: 'Germany' };
   class HTMLFormElement {
+    querySelector(selector) {
+      if (selector === '[data-brief-submit]') return button;
+      const key = selector.match(/data-brief-field="([^"]+)"/)?.[1];
+      return key && values[key] ? { value: values[key] } : null;
+    }
     addEventListener(name, callback) { handlers.set(name, callback); }
     reportValidity() { return valid; }
   }
   const form = new HTMLFormElement();
-  class FormData {
-    entries() { return [['business', isEnglish ? 'Exporter' : 'İhracatçı'], ['market', 'Germany']]; }
-  }
   vm.runInNewContext(script, {
-    document: { querySelector: () => form }, HTMLFormElement, FormData, isEnglish, whatsappBase, sourceLabel: whatsappSource(isEnglish ? 'en' : 'tr'),
+    document: { querySelector: () => form }, HTMLFormElement, isEnglish, whatsappBase, sourceLabel: whatsappSource(isEnglish ? 'en' : 'tr'),
     window: {
       open: (...args) => windows.push(args),
       qctTrackEvent: (name, props) => events.push([name, props.form_name, Object.keys(props)]),
     },
   });
+  assert.equal(button.disabled, false);
   return {
     start: () => handlers.get('input')(),
     submit: () => handlers.get('submit')({ preventDefault() {} }),

@@ -14,7 +14,7 @@ export function getStaticPaths() {
 const { market } = Astro.props;
 const isCountry = market.type === "country";
 const title = `${market.name} Web Design & E-Commerce Agency | QCT Commerce`;
-const description = `Web design, e-commerce and SEO/GEO for ${market.name}. We ${market.marketAngle} with a measurable digital demand system built by QCT Commerce.`;
+const description = `Web design, e-commerce and SEO/GEO for ${market.name}. QCT Commerce helps ${market.marketAngle}.`;
 const alternates = [
   { lang: "tr-TR", href: `/lokasyon/${market.alternateId}/` },
   { lang: "en", href: `/en/location/${market.id}/` },
@@ -71,7 +71,7 @@ const breadcrumbs = [
             ? `For ${sector.toLowerCase()} businesses, ${service.toLowerCase()} shapes the first trust and information layer a buyer sees.`
             : index === 1
               ? `In ${market.name}, we position ${service.toLowerCase()} within the path from discovery to a qualified commercial enquiry.`
-              : `We use ${service.toLowerCase()} to support the priority of ${market.marketAngle}; content, technical foundations and measurement are aligned to that objective.`;
+              : `We use ${service.toLowerCase()} to help businesses ${market.marketAngle}; content, technical foundations and measurement are aligned to that objective.`;
           return (
             <article class="service-card">
               <h3>{service}</h3>

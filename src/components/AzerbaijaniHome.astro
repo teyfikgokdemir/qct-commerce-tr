@@ -17,7 +17,7 @@ const services=[
  {value:'refresh',label:'Mövcud saytın yenilənməsi',base:390},
  {value:'audit',label:'Sayt analizi və inkişaf planı',base:150},
  {value:'migration',label:'Platforma köçürülməsi',base:690},
- {value:'visibility',label:'Dinamik SEO · SEO + GEO + AEO + AIO',base:290},
+ {value:'visibility',label:'SEO Care (aylıq)',base:290},
  {value:'premium-infrastructure',label:'QCT EDGE — xüsusi təklif',base:0},
  {value:'whatsapp',label:'WhatsApp satış axını',base:190},
  {value:'automation',label:'Sadə AI avtomatlaşdırması',base:490}
@@ -108,12 +108,12 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:fa
         <div class="qct-edge-launch__pricing">
           <span class="qct-edge-launch__badge-tag">{edgeAzOffer.badge}</span>
           <strong class="qct-edge-launch__price">{edgeAzOffer.title}</strong>
-          <p class="qct-edge-launch__lead">Biznesinizi Google-da və süni intellektdə önə çıxaran, sıfır texniki qayğı ilə açar təslim 2027 yeni nəsil veb infrastrukturu.</p>
+          <p class="qct-edge-launch__lead">Mobil performans və axtarış görünürlüğü üçün planlaşdırılan 2027 veb infrastrukturu.</p>
         </div>
         <ul class="qct-edge-launch__list">
-          <li><span>⚡</span> <div><strong>Dərhal Açılan Səhifələr:</strong> Mobildə gözləmə müddətini sıfırlayan ultra sürətli açılış</div></li>
-          <li><span>🔍</span> <div><strong>Google və AI Uyğunluğu:</strong> ChatGPT, Perplexity və Google axtarışlarında önə çıxış</div></li>
-          <li><span>🛡️</span> <div><strong>Sıfır Texniki Stress:</strong> Plagin çökməsi və təhlükəsizlik qayğısı olmayan arxitektura</div></li>
+          <li><span>⚡</span> <div><strong>Mobil Performans:</strong> Astro və Cloudflare ilə sürətli yüklənmə üçün hazırlanmış səhifələr</div></li>
+          <li><span>🔍</span> <div><strong>Axtarışa Hazırlıq:</strong> Məzmunun taranmasını və tapılmasını dəstəkləyən struktur</div></li>
+          <li><span>🛡️</span> <div><strong>Plaginlərdən Daha Az Asılılıq:</strong> Texniki xidmət yükünü azaltmağa yönələn arxitektura</div></li>
         </ul>
         <div class="qct-edge-launch__footer">
           <small class="qct-edge-launch__terms">{edgeAzOffer.terms}</small>
@@ -159,6 +159,17 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:fa
 </div>
 <Footer slot="footer" lang="az" />
 <script is:inline define:vars={{ whatsappBase, sourceLabel, defaultWhatsAppLink }}>
-(()=>{const root=document.querySelector('[data-qct-az]');if(!root)return;const form=root.querySelector('[data-az-price-form]'),service=root.querySelector('[data-az-service]'),platform=root.querySelector('[data-az-platform]'),products=root.querySelector('[data-az-products]'),language=root.querySelector('[data-az-language]'),addons=[...root.querySelectorAll('[data-az-addon]')],total=root.querySelector('[data-az-total]'),note=root.querySelector('[data-az-note]'),wa=root.querySelector('[data-az-whatsapp]'),progress=[...root.querySelectorAll('.qct-builder-progress span')];const money=new Intl.NumberFormat('az-AZ');function calc(){const selected=service?.selectedOptions?.[0];const has=!!service?.value;const requiresQuote=service?.value==='premium-infrastructure';const base=Number(selected?.dataset.base||0);const productOption=products?.selectedOptions?.[0];const needsQuote=requiresQuote||productOption?.dataset.quote==='true';const productPrice=needsQuote?0:service?.value==='ecommerce'&&productOption?.dataset.ecommercePrice!==undefined?Number(productOption.dataset.ecommercePrice||0):Number(productOption?.dataset.price||0);const rawLangPrice=Number(language?.selectedOptions?.[0]?.dataset.price||0);const langPrice=needsQuote?0:service?.value==='multilingual'?(rawLangPrice===190?0:rawLangPrice===350?190:0):rawLangPrice;const addon=needsQuote?0:addons.reduce((s,i)=>s+(i.checked?Number(i.value):0),0);const value=base+productPrice+langPrice+addon;const completed=[!!service?.value,!!platform?.value,!!products?.value,!!language?.value].filter(Boolean).length;progress.forEach((s,i)=>s.classList.toggle('is-active',i<completed));if(total)total.textContent=has?(requiresQuote?'Xüsusi təklif':needsQuote?'Əhatəyə görə təklif':(value?money.format(value)+' AZN-dən':'Əhatəyə görə')):'Seçiminizi edin';if(note)note.textContent=has?(requiresQuote?'İnfrastruktur, məzmun, inteqrasiya, dil və davamlı optimizasiya ehtiyacına uyğun xüsusi təklif hazırlanır.':'Göstərilən məbləğ standart əhatə üçün başlanğıc qiymətidir; layihə detalına görə dəyişə bilər.'):'Standart əhatə üçün başlanğıc qiymətidir.';if(wa){wa.classList.toggle('is-disabled',!has);wa.setAttribute('aria-disabled',String(!has));const productText=products?.value?(products?.selectedOptions?.[0]?.textContent?.trim()||''):'';const msg='Salam QCT Commerce, AZ qiymət hesablayıcısından gəlirəm. '+(selected?.textContent?.trim()||'Layihə')+(productText?', '+productText:'')+'. Başlanğıc qiymət: '+(requiresQuote?'xüsusi təklif istəyirəm':needsQuote?'əhatəyə görə təklif':(value?money.format(value)+' AZN-dən':'əhatəyə görə'))+'. Detalları müzakirə etmək istəyirəm.';wa.href=has?whatsappBase+'?text='+encodeURIComponent(msg+'\n\n'+sourceLabel):defaultWhatsAppLink;}}form?.addEventListener('change',calc);wa?.addEventListener('click',e=>{if(wa.getAttribute('aria-disabled')==='true')e.preventDefault();});calc();})();
+(()=>{const root=document.querySelector('[data-qct-az]');if(!root)return;const form=root.querySelector('[data-az-price-form]'),service=root.querySelector('[data-az-service]'),platform=root.querySelector('[data-az-platform]'),products=root.querySelector('[data-az-products]'),language=root.querySelector('[data-az-language]'),addons=[...root.querySelectorAll('[data-az-addon]')],total=root.querySelector('[data-az-total]'),note=root.querySelector('[data-az-note]'),wa=root.querySelector('[data-az-whatsapp]'),progress=[...root.querySelectorAll('.qct-builder-progress span')];const money=new Intl.NumberFormat('az-AZ');function calc(){const selected=service?.selectedOptions?.[0];const has=!!service?.value;const requiresQuote=service?.value==='premium-infrastructure';const base=Number(selected?.dataset.base||0);const productOption=products?.selectedOptions?.[0];const needsQuote=requiresQuote||productOption?.dataset.quote==='true';const productPrice=needsQuote?0:service?.value==='ecommerce'&&productOption?.dataset.ecommercePrice!==undefined?Number(productOption.dataset.ecommercePrice||0):Number(productOption?.dataset.price||0);const rawLangPrice=Number(language?.selectedOptions?.[0]?.dataset.price||0);const langPrice=needsQuote?0:service?.value==='multilingual'?(rawLangPrice===190?0:rawLangPrice===350?190:0):rawLangPrice;const addon=needsQuote?0:addons.reduce((s,i)=>s+(i.checked?Number(i.value):0),0);const value=base+productPrice+langPrice+addon;const completed=[!!service?.value,!!platform?.value,!!products?.value,!!language?.value].filter(Boolean).length;progress.forEach((s,i)=>s.classList.toggle('is-active',i<completed));if(total)total.textContent=has?(requiresQuote?'Xüsusi təklif':needsQuote?'Əhatəyə görə təklif':(value?money.format(value)+' AZN-dən':'Əhatəyə görə')):'Seçiminizi edin';if(note)note.textContent=has?(requiresQuote?'İnfrastruktur, məzmun, inteqrasiya, dil və davamlı optimizasiya ehtiyacına uyğun xüsusi təklif hazırlanır.':'Göstərilən məbləğ standart əhatə üçün başlanğıc qiymətidir; layihə detalına görə dəyişə bilər.'):'Standart əhatə üçün başlanğıc qiymətidir.';if(wa){wa.classList.toggle('is-disabled',!has);wa.setAttribute('aria-disabled',String(!has));const selectedText=select=>select?.value?(select.selectedOptions[0]?.textContent?.trim()||''):'';
+const addonText=(needsQuote?[]:addons.filter(input=>input.checked))
+  .map(input=>input.closest('label')?.querySelector('span')?.textContent?.trim().replace(/\s+/g,' '))
+  .filter(Boolean).join('; ')||'Yoxdur';
+const msg='Salam, QCT Commerce qiymət hesablayıcısından yazıram. Xidmət: '+(selected?.textContent?.trim()||'Layihə')
+  +'. Platforma: '+(selectedText(platform)||'Seçilməyib')
+  +'. Məhsul əhatəsi: '+(selectedText(products)||'Seçilməyib')
+  +'. Dil: '+(selectedText(language)||'Seçilməyib')
+  +'. Əlavə xidmətlər: '+addonText
+  +'. Başlanğıc qiymət: '+(requiresQuote?'xüsusi təklif istəyirəm':needsQuote?'əhatəyə görə təklif':(value?money.format(value)+' AZN-dən':'əhatəyə görə'))
+  +'. Detalları müzakirə etmək istəyirəm.';
+wa.href=has?whatsappBase+'?text='+encodeURIComponent(msg+'\n\n'+sourceLabel):defaultWhatsAppLink;}}form?.addEventListener('change',calc);wa?.addEventListener('click',e=>{if(wa.getAttribute('aria-disabled')==='true')e.preventDefault();});calc();})();
 </script>
 </BaseLayout>
