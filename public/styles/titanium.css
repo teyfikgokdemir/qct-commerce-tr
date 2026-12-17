@@ -159,7 +159,6 @@ html body #primary :is(.qct-location,.location-page,.section:not(.page-hero)) .e
 
 html body #primary .qct-price-result .qct-result-btn.is-disabled{background:#374153 !important;color:#fff !important}
 
-html body #primary :is(h1,h2,h3,p,a){overflow-wrap:break-word}
 
 html body #primary .qct-work-case .qct-work-eyebrow{color:#1559cb !important}
 
@@ -282,3 +281,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 html body #primary .qct-int-case .qct-international-cta .section-heading :is(h2,p){color:#f5f6f8 !important}
 html body #primary .qct-int-case .qct-international-cta .section-heading p.eyebrow{color:#91bdff !important}
+
+/* Recalculate the portfolio headings immediately on device rotation. */
+#primary .qct-work-case--portfolio :is(.qct-work-case__work,.qct-work-related){content-visibility:visible}
+#primary .qct-work-case--portfolio :is(#qct-work-done-title,#qct-work-related-title){transition:none}
+@media(max-width:700px){
+  #primary .qct-work-case--portfolio #qct-work-done-title{font-size:clamp(13px,4.55cqi,30px);white-space:normal;text-wrap:wrap}
+}
