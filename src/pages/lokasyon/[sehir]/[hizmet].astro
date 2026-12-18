@@ -4,6 +4,7 @@ import Header from "../../../components/Header.astro";
 import Footer from "../../../components/Footer.astro";
 import { trMarkets, programmaticServices, trServicePath, enServicePath } from "../../../data/programmatic-markets";
 import { isProgrammaticLocationServiceIndexable } from "../../../data/location-indexation.mjs";
+import { getLocationServiceIntro } from "../../../data/location-service-intros";
 
 export function getStaticPaths() {
   return trMarkets
@@ -14,6 +15,7 @@ export function getStaticPaths() {
 }
 
 const { market, service } = Astro.props;
+const editorial = getLocationServiceIntro(market.id, service.trSlug, "tr");
 const isIndexable = isProgrammaticLocationServiceIndexable(market.id, service.trSlug);
 const title = `${market.name} ${service.trName} Hizmeti | QCT Commerce`;
 const description = `${market.name} için ${service.trName.toLowerCase()} çözümü: ${service.trOutcome} QCT Commerce ile ölçülebilir ve ölçeklenebilir dijital büyüme altyapısı.`;
@@ -63,7 +65,7 @@ const breadcrumbs = [
       <nav aria-label="Pazar navigasyonu" class="qct-location-parent"><a href="/lokasyon/">← Tüm pazarlar ve lokasyonlar</a></nav>
       <p class="eyebrow">{market.name.toUpperCase()} · {service.trName.toUpperCase()}</p>
       <h1>{market.name} için {service.trName}.</h1>
-      <p class="page-hero__lead">{market.name} pazarında amaç, {service.trIntent}. Kapsamı {market.industries.slice(0, 2).join(" ve ").toLowerCase()} şirketlerinin karar ve talep akışına göre şekillendiriyoruz.</p>
+      <p class="page-hero__lead">{editorial ? editorial.lead : <>{market.name} pazarında amaç, {service.trIntent}. Kapsamı {market.industries.slice(0, 2).join(" ve ").toLowerCase()} şirketlerinin karar ve talep akışına göre şekillendiriyoruz.</>}</p>
       <div class="hero__actions">
         <a class="button button--primary" href="/iletisim/">{market.name} projesi için görüşme</a>
         <a class="button button--secondary" href={service.trCorePath}>Ana hizmeti inceleyin</a>
@@ -76,7 +78,7 @@ const breadcrumbs = [
       <div class="section-heading">
         <p class="eyebrow">TİCARİ BAĞLAM</p>
         <h2>{service.trName}, {market.name} için hangi ticari problemi çözmeli?</h2>
-        <p>{market.commercialContext}</p>
+        <p>{market.commercialContext}{editorial && <>{' '}<a href={editorial.next.href}>{editorial.next.label}</a>.</>}</p>
       </div>
       <div class="service-grid">
         <article class="service-card"><h3>Hedef</h3><p>{service.trOutcome}</p></article>

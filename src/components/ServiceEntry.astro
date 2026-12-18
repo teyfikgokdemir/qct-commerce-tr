@@ -5,6 +5,11 @@ import { serviceEntry, type EntryLocale, type EntryService } from '../data/servi
 interface Props { lang: EntryLocale; kind: EntryService; }
 const { lang, kind } = Astro.props;
 const copy = serviceEntry[lang][kind];
+const visibilityRelated = {
+  tr: { href: '/web-tasarim/', label: 'Siteyi yenilemeniz gerekiyorsa: kurumsal web tasarım' },
+  en: { href: '/en/web-design/', label: 'If you need a rebuild: corporate web design' },
+  az: { href: '/az/veb-dizayn/', label: 'Saytı yeniləmək lazım gəlsə: korporativ veb dizayn' },
+}[lang];
 const pricingLabel = { tr: 'Yayınlanan fiyatlar', en: 'Published prices', az: 'Dərc olunan qiymətlər' }[lang];
 ---
 <section class="service-entry section" aria-labelledby="service-entry-title" data-service-entry={kind}>
@@ -20,6 +25,7 @@ const pricingLabel = { tr: 'Yayınlanan fiyatlar', en: 'Published prices', az: '
       <div class="service-entry__links">
         <a href={copy.audit}>{copy.guide}</a>
         <a href={copy.pricing}>{pricingLabel}</a>
+        {kind === 'visibility' && <a href={visibilityRelated.href}>{visibilityRelated.label}</a>}
       </div>
       <p class="service-entry__proof"><a href={copy.caseStudy}>{copy.proof}</a><br />{copy.proofText}</p>
     </div>
