@@ -34,8 +34,8 @@ const breadcrumbs = [
     <div class="container">
       <nav aria-label="Market navigation" class="qct-location-parent"><a href="/en/location/">← All markets and locations</a></nav>
       <p class="eyebrow">{isCountry ? "INTERNATIONAL MARKET" : "LOCAL GROWTH"} · {market.name.toUpperCase()}</p>
-      <h1>Digital growth infrastructure for {market.name}.</h1>
-      <p class="page-hero__lead">For {market.audience.charAt(0).toLowerCase() + market.audience.slice(1)}, we connect web, e-commerce and search visibility into one commercial journey. The goal is to {market.marketAngle}.</p>
+      <h1>Grow your online sales in {market.name}.</h1>
+      <p class="page-hero__lead">{market.id === 'azerbaijan' ? 'We help businesses in Türkiye and Azerbaijan reach buyers across both markets with multilingual websites and online stores.' : <>We build websites and online stores for {market.audience.charAt(0).toLowerCase() + market.audience.slice(1)} and help buyers find them in search.</>}</p>
       <div class="hero__actions">
         <a class="button button--primary" href="/en/contact/">Discuss a project for {market.name}</a>
         <a class="button button--secondary" href="/en/work/">View selected work</a>
@@ -47,13 +47,13 @@ const breadcrumbs = [
     <div class="container">
       <div class="section-heading">
         <p class="eyebrow">MARKET CONTEXT</p>
-        <h2>Build digital demand around the commercial reality of {market.name}.</h2>
-        <p>{market.commercialContext}</p>
+        <h2>How customers find and contact you in {market.name}</h2>
+        <p>{market.id === 'azerbaijan' ? 'Show buyers what you offer in their language and make it easy to request a quote.' : market.commercialContext}</p>
       </div>
       <div class="service-grid">
-        <article class="service-card"><h3>Search visibility</h3><p>SEO, GEO, AEO and AIO signals are connected to services, sectors and content architecture.</p></article>
-        <article class="service-card"><h3>Conversion flow</h3><p>Forms, WhatsApp, proof and enquiry paths are positioned around buyer intent.</p></article>
-        <article class="service-card"><h3>Technical foundation</h3><p>Mobile performance, analytics, structured data and multilingual expansion share the same system.</p></article>
+        <article class="service-card"><h3>Search visibility</h3><p>We organise your service pages around the questions buyers ask in search engines and AI tools.</p></article>
+        <article class="service-card"><h3>Conversion flow</h3><p>We place relevant examples, enquiry forms and WhatsApp links where buyers are ready to get in touch.</p></article>
+        <article class="service-card"><h3>Technical foundation</h3><p>We build fast mobile pages, track enquiries and make it easy to add new languages.</p></article>
       </div>
     </div>
   </section>
@@ -62,12 +62,16 @@ const breadcrumbs = [
     <div class="container">
       <div class="section-heading">
         <p class="eyebrow">PRIORITY AREAS</p>
-        <h2>We start with the areas most likely to improve commercial performance.</h2>
+        <h2>Where to focus first in {market.name}</h2>
       </div>
       <div class="service-grid">
         {market.priorityServices.map((service, index) => {
           const sector = market.industries[index % market.industries.length];
-          const detail = index === 0
+          const detail = market.id === 'azerbaijan' ? [
+            'Show potential partners what you do, who you work with and how to request a proposal.',
+            'Give buyers the same product details and ordering information in each language they use.',
+            'Track which searches lead to enquiries and route each request to the right sales team.'
+          ][index] : index === 0
             ? `For ${sector.toLowerCase()} businesses, ${service.toLowerCase()} shapes the first trust and information layer a buyer sees.`
             : index === 1
               ? `In ${market.name}, we position ${service.toLowerCase()} within the path from discovery to a qualified commercial enquiry.`
@@ -88,8 +92,8 @@ const breadcrumbs = [
       <div class="container">
         <div class="section-heading">
           <p class="eyebrow">MARKET & SERVICE</p>
-          <h2>Focused service pages for {market.name}.</h2>
-          <p>The general market page is supported by service-specific commercial scopes for higher-intent searches.</p>
+          <h2>Digital services for {market.name}</h2>
+          <p>Explore what each service covers and how it fits your plans.</p>
         </div>
         <div class="service-grid">
           {marketServicePages.map((service) => (
@@ -108,13 +112,13 @@ const breadcrumbs = [
     <div class="container">
       <div class="section-heading">
         <p class="eyebrow">RELATED SOLUTIONS</p>
-        <h2>A project targeting {market.name} should not depend on one landing page.</h2>
+        <h2>More ways to reach buyers in {market.name}</h2>
       </div>
       <div class="service-grid">
         <a class="service-card" href="/en/web-design/"><h3>Web Design</h3><p>High-trust, fast and conversion-focused websites.</p><strong>Explore →</strong></a>
         <a class="service-card" href="/en/ecommerce/"><h3>E-Commerce</h3><p>Store architecture and commerce journeys built around the operating model.</p><strong>Explore →</strong></a>
         <a class="service-card" href="/en/search-visibility/"><h3>SEO / GEO</h3><p>Search visibility for conventional and AI-assisted discovery.</p><strong>Explore →</strong></a>
-        <a class="service-card" href={isCountry ? "/en/exporters/" : "/en/manufacturers/"}><h3>{isCountry ? "Exporters" : "B2B & manufacturers"}</h3><p>{isCountry ? "Multilingual demand architecture for selected target markets." : "Product, service and enquiry paths designed for business buyers."}</p><strong>Explore →</strong></a>
+        <a class="service-card" href={isCountry ? "/en/exporters/" : "/en/manufacturers/"}><h3>{isCountry ? "Exporters" : "B2B & manufacturers"}</h3><p>{isCountry ? "Reach international buyers in their own language." : "Product, service and enquiry paths designed for business buyers."}</p><strong>Explore →</strong></a>
       </div>
     </div>
   </section>
@@ -123,8 +127,8 @@ const breadcrumbs = [
     <div class="container">
       <div class="section-heading">
         <p class="eyebrow">NEXT STEP</p>
-        <h2>Define a measurable growth plan for {market.name}.</h2>
-        <p>We review the current website, target queries and conversion path, then define the first practical implementation scope.</p>
+        <h2>Plan your next step in {market.name}</h2>
+        <p>We review your site, what buyers search for and how they get in touch, then agree on the first changes.</p>
         <a class="button button--primary" href="/en/contact/">Start a project discussion</a>
       </div>
     </div>

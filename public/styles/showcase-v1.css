@@ -1,0 +1,128 @@
+/* Shared editorial layout. Keep forms, split heroes and navigation independent. */
+html body #primary {
+  --rhythm:clamp(2.35rem,3.5vw,4rem);
+  --heading:clamp(1.85rem,2.65vw,3rem);
+  --art:none;
+}
+html body #primary :is(.qct-svc-section,.az-page-section,.section:has(>.container>.section-heading),.qct-platform-checklist,.qct-platform-detail,.qct-platform-process,.marketplace-section) {
+  padding-block:var(--rhythm)!important;
+}
+html body #primary .marketplace .marketplace-hero {padding-bottom:1.5rem!important}
+html body #primary .marketplace .marketplace-channels {margin-bottom:0!important}
+html body #primary :is(.qct-section__header,.section-heading,.az-page-heading,.qct-pricing-list~.qct-benefits .qct-section-head,.qct-benefits .qct-section-head,.qct-platform-detail .qct-section-head,.qct-platform-checklist .qct-section-head) {
+  display:block!important;max-width:none!important;width:100%;text-align:center!important;margin:0 auto 2rem!important
+}
+html body #primary :is(.qct-section__header,.section-heading,.az-page-heading,.qct-benefits .qct-section-head,.qct-platform-detail .qct-section-head,.qct-platform-checklist .qct-section-head) :is(h2,p),
+html body #primary :is(.qct-svc-hero,.az-page-hero,.qct-work-case__hero,.page-hero:not(:has(form)),.qct-svc-final__panel) :is(h1,.qct-svc-final__title,.qct-svc-hero__lead,.az-page-lead,.qct-work-case__lead,.page-hero__lead),
+html body #primary .qct-pricing-hero .qct-lead {
+  max-width:100%!important;margin-inline:auto!important;text-align:center!important;text-wrap:balance;overflow-wrap:anywhere
+}
+html body #primary :is(.qct-section__header,.section-heading,.az-page-heading,.qct-benefits .qct-section-head,.qct-platform-detail .qct-section-head,.qct-platform-checklist .qct-section-head) h2,
+html body #primary .qct-svc-final__panel .qct-svc-final__title {
+  font-size:var(--heading)!important;letter-spacing:-.04em;line-height:1.14!important;margin-block:.85rem 1rem!important
+}
+html body #primary :is(.qct-section__header,.section-heading,.az-page-heading) p:not(.eyebrow,.qct-section__eyebrow),
+html body #primary :is(.qct-svc-hero__lead,.az-page-lead,.page-hero__lead,.qct-work-case__lead,.qct-pricing-hero .qct-lead) {
+  font-size:clamp(1rem,1.13vw,1.22rem)!important;line-height:1.62!important
+}
+html body #primary :is(.qct-svc-hero,.az-page-hero,.page-hero:not(:has(form)),.qct-work-case__hero)>.container {
+  text-align:center!important;width:min(92%,92rem)!important;max-width:100%!important
+}
+html body #primary :is(.qct-svc-hero,.az-page-hero,.page-hero:not(:has(form)),.qct-work-case__hero) h1 {
+  font-size:clamp(2rem,3.35vw,3.9rem)!important;line-height:1.1!important;letter-spacing:-.045em
+}
+html body #primary :is(.qct-work-case__actions,.az-page-actions,.page-hero .hero__actions,.qct-platform-checklist .qct-hero-actions,.qct-close-grid .qct-hero-actions,.qct-work-breadcrumb) {
+  justify-content:center!important;margin-inline:auto!important
+}
+html body #primary .qct-work-case__hero .qct-work-eyebrow {background:transparent!important;width:fit-content;margin-inline:auto}
+html body #primary .qct-work-case__hero {padding-block:var(--rhythm)!important}
+html body #primary .qct-platform-checklist :is(.qct-benefit-grid>*,.qct-platform-checklist__cost),html body #primary .qct-close-grid{text-align:center!important}
+html body #primary .qct-close-grid:has(.qct-hero-actions){display:flex!important;flex-direction:column;align-items:center;gap:1.65rem}
+html body #primary .qct-section__header:last-child{margin-bottom:0!important}
+html body #primary .qct-pricing-edge-card__action :is(.qct-pricing-edge-card__note,small){color:#ff94a6!important;max-width:none!important;text-align:center}
+html body #primary .qct-pricing-edge-card__note{width:100%!important;text-wrap:balance}
+html body #primary .qct-svc-final__panel{background:radial-gradient(ellipse at 50% -50%,#552332,transparent 63%),#101319!important;border:1px solid #ffffff29!important;box-shadow:0 20px 55px #0003,inset 0 1px #f69dad55!important}
+html body #primary .qct-svc-answers dl>div:hover{border-color:#bc586a!important}
+
+/* Hero artwork is decorative, with a paper wash behind live text. */
+html body:is([data-route="/fiyatlar/"],[data-route="/az/qiymetler/"],[data-route="/en/pricing/"]) #primary{--art:url('/images/qct-commerce-2026/qct-commerce-analytics-growth.webp')}
+html body:is([data-route="/iletisim/"],[data-route="/en/contact/"],[data-route="/az/elaqe/"]) #primary{--art:url('/images/qct-commerce-2026/qct-commerce-responsive-development.webp')}
+html body:is([data-route="/hizmetler/"],[data-route="/en/services/"],[data-route="/az/xidmetler/"]) #primary{--art:url('/images/qct-commerce-2026/qct-commerce-cro-conversion.webp')}
+html body[data-route="/en/location/azerbaijan/"] #primary{--art:url('/images/baku-horizon.svg')}
+html body:is([data-route="/fiyatlar/"],[data-route="/az/qiymetler/"],[data-route="/en/pricing/"],[data-route="/iletisim/"],[data-route="/en/contact/"],[data-route="/az/elaqe/"],[data-route="/hizmetler/"],[data-route="/en/services/"],[data-route="/az/xidmetler/"],[data-route="/en/location/azerbaijan/"]) #primary.site-main :is(.qct-pricing-hero,.qct-svc-hero,.az-page-hero,.page-hero) {
+  background-image:linear-gradient(90deg,#f7f3ec73,#f7f3eceb 24%,#f7f3ecf7 50%,#f7f3eceb 76%,#f7f3ec73),var(--art)!important;
+  background-size:cover!important;background-position:center!important
+}
+@media(max-width:760px){
+ html body[data-route] #primary :is(.qct-pricing-hero,.qct-svc-hero,.az-page-hero,.page-hero)>.container{padding-inline:.35rem}
+}
+/* Balance complete sets without changing source or tab order. */
+html body #primary :is(.qct-svc-grid,.qct-svc-related__grid,.service-grid,.process-grid,.az-page-grid,.qct-platform-checklist .qct-benefit-grid){
+  display:grid!important;gap:clamp(1rem,1.3vw,1.6rem)!important;grid-auto-rows:1fr;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr))!important
+}
+html body #primary :is(.service-card,.az-page-card,.process-grid>article,.qct-svc-card,.qct-svc-related__card){
+  min-width:0;overflow-wrap:anywhere;padding:clamp(1.3rem,1.6vw,2rem)!important;border-radius:1.1rem!important;
+  box-shadow:0 10px 28px #40272209,inset 0 1px #fff9!important;text-decoration:none!important
+}
+html body #primary :is(.service-card,.az-page-card,.process-grid>article,.qct-svc-card,.qct-svc-related__card) h3{font-size:clamp(1.14rem,1.28vw,1.4rem)!important;line-height:1.25!important;text-wrap:balance}
+html body #primary .process-grid>article>span:first-child{display:none!important}
+html body #primary :is(.service-card,.az-page-card,.process-grid>article),html body[data-route="/iletisim/"] #primary .qct-svc-card{
+  text-align:center!important;display:flex!important;flex-direction:column;align-items:center;gap:.7rem
+}
+html body #primary :is(.service-card,.az-page-card)>strong{margin-top:auto;color:#b4233c;padding-top:.6rem}
+html body #primary :is(.service-card,.az-page-card)>*{text-decoration:none!important}
+html body[data-route="/iletisim/"] #primary .qct-svc-card{justify-content:center;border-top:2px solid #b4233c55!important}
+html body #primary :is(.qct-svc-grid,.az-page-grid,.qct-svc-related__grid):has(>:nth-child(10):last-child)>*{border-top:2px solid #b4233c66!important}
+html body #primary :is(.qct-svc-grid,.az-page-grid,.qct-svc-related__grid):has(>:nth-child(10):last-child,>:nth-child(5):last-child)>* p{font-size:1rem!important;line-height:1.55!important}
+@media(min-width:680px){
+ html body #primary :is(.qct-svc-grid,.qct-svc-related__grid,.service-grid,.process-grid,.az-page-grid,.qct-platform-checklist .qct-benefit-grid){--cols:2}
+}
+@media(min-width:940px){
+ html body #primary :is(.qct-svc-grid,.qct-svc-related__grid,.service-grid,.az-page-grid,.qct-platform-checklist .qct-benefit-grid):has(>:is(:nth-child(3),:nth-child(6),:nth-child(9)):last-child){--cols:3}
+}
+@media(min-width:1120px){
+ html body #primary :is(.qct-svc-grid,.qct-svc-related__grid,.service-grid,.process-grid,.az-page-grid):has(>:nth-child(8):last-child),html body #primary .process-grid{--cols:4}
+}
+@media(min-width:1240px){
+ html body #primary :is(.qct-svc-grid,.qct-svc-related__grid,.service-grid,.az-page-grid):has(>:is(:nth-child(5),:nth-child(10)):last-child){--cols:5}
+}
+@media(max-width:679px){
+ html body #primary :is(.qct-svc-grid,.qct-svc-related__grid,.service-grid,.process-grid,.az-page-grid,.qct-platform-checklist .qct-benefit-grid){grid-auto-rows:auto}
+}
+@media(prefers-reduced-motion:no-preference){
+ html body #primary :is(a.service-card,a.az-page-card,a.qct-svc-card,a.qct-svc-related__card){transition:translate .28s ease, border-color .25s ease}
+ html body #primary :is(a.service-card,a.az-page-card,a.qct-svc-card,a.qct-svc-related__card):is(:hover,:focus-visible){translate:0 -3px;border-color:#b4233c99!important}
+ html body #primary :is(.page-hero,.az-page-hero,.qct-work-case__hero) h1{animation:qct-arrive .55s ease-out}
+ @keyframes qct-arrive{from{translate:0 .55rem;opacity:.7}}
+}
+
+html body #primary .service-grid .service-card h2{font-size:clamp(1.14rem,1.28vw,1.4rem)!important;line-height:1.25!important}
+html body #primary .qct-svc-grid:has(>:nth-child(10):last-child) .qct-svc-card__top{flex-direction:column;gap:.55rem!important}
+html body #primary .qct-svc-grid:has(>:nth-child(10):last-child) .qct-svc-card__arrow{order:-1;color:#b4233c!important;border-radius:50%!important;background:#b4233c10!important}
+html body[data-route="/iletisim/"] #primary .qct-svc-grid>.qct-svc-card :is(h3,p){text-align:center!important}
+html body[data-route="/iletisim/"] #primary .qct-svc-grid:has(>:nth-child(3):last-child)>.qct-svc-card::after{
+  content:"";order:-1;width:2rem;height:2rem;background:var(--icon) center/contain no-repeat
+}
+html body[data-route="/iletisim/"] #primary .qct-svc-card:nth-child(1){--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23b4233c' stroke-width='1.4' stroke-linejoin='round' d='M3 5h18v14H3z M3 6l9 7 9-7'/%3E%3C/svg%3E")}
+html body[data-route="/iletisim/"] #primary .qct-svc-card:nth-child(2){--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23b4233c' stroke-width='1.4' stroke-linejoin='round' d='M5 17a9 9 0 1 1 4 3l-6 1z M8 10h8 M8 14h5'/%3E%3C/svg%3E")}
+html body[data-route="/iletisim/"] #primary .qct-svc-card:nth-child(3){--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23b4233c' stroke-width='1.4' stroke-linejoin='round' d='M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13z M15 9a3 3 0 1 0-6 0 3 3 0 1 0 6 0'/%3E%3C/svg%3E")}
+html body #primary .qct-pricing-hero .qct-shell{max-width:94rem!important}
+@media(min-width:1200px){
+ html body #primary .qct-work-case__hero .qct-work-case__lead{font-size:clamp(1rem,1.04vw,1.12rem)!important}
+}
+
+html body #primary .az-standard-page :is(.container,.az-page-actions,.az-page-card,.button){box-sizing:border-box;min-width:0;max-inline-size:100%;overflow-wrap:anywhere}
+html body #primary .az-standard-page .az-page-hero .eyebrow{text-align:center}
+html body #primary .az-standard-page .az-page-actions .button{white-space:normal;max-width:100%}
+html body #primary .az-standard-page .az-page-cta h2{font-size:var(--heading)}
+html body #primary .az-standard-page .az-page-cta{padding-block:var(--rhythm)}
+html body #primary .az-standard-page .az-page-grid{max-width:100%}
+html body #primary .qct-platform-checklist .qct-benefit-grid article{margin:0!important;padding:1.5rem!important;border:1px solid #35251420!important;border-radius:1rem}
+
+html body #primary .qct-v2 .qct-close .qct-close-grid:has(.qct-hero-actions)>div {min-width:0;max-width:100%;width:100%}
+html body #primary .qct-v2 .qct-close .qct-close-grid:has(.qct-hero-actions) h2,
+html body #primary .qct-v2 .qct-close .qct-close-grid:has(.qct-hero-actions) h2 em {
+  font-size:clamp(1.9rem,3.7vw,3.6rem)!important;white-space:normal!important;line-height:1.14!important;text-wrap:balance;overflow-wrap:anywhere;max-width:100%!important
+}
+html body #primary .qct-v2 .qct-close .qct-close-grid:has(.qct-hero-actions) h2 em{display:inline!important}
+html body #primary .qct-svc-final .qct-svc-final__panel .qct-svc-final__title{width:100%!important;max-width:none!important}
