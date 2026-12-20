@@ -224,7 +224,7 @@ const platforms = [
       <div class="qct-section-head qct-pathway-head">
         <div>
           <p class="qct-section-label">İKİ FARKLI BAŞLANGIÇ, TEK SİSTEM</p>
-          <h2>Siteniz yoksa kurarız.<br/><em>Varsa geliştiririz.</em></h2>
+          <h2>Siteniz yoksa kurarız. <em>Varsa geliştiririz.</em></h2>
         </div>
         <p>QCT Commerce yalnızca web sitesi üretmez. Mevcut dijital yapıyı analiz eder, eksikleri belirler ve ihtiyaç olan katmanı uygular.</p>
       </div>
@@ -521,3 +521,27 @@ const platforms = [
 
 })();
 </script>
+
+<style is:global>
+  html:lang(tr) .qct-pathway-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    text-align: center;
+  }
+  html:lang(tr) .qct-pathway-head h2 {
+    font-size: clamp(2rem, 4.5vw, 3.75rem);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  html:lang(tr) .qct-pathway-head > p {
+    max-width: none;
+    font-size: clamp(1rem, 1.25vw, 1.0625rem);
+    text-wrap: balance;
+  }
+  html:lang(tr) .qct-project-band__heading {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  html:lang(tr) .qct-project-band__eyebrow { justify-content: center; }
+</style>
