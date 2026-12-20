@@ -1,6 +1,7 @@
 /* QCT cream and cherry palette, loaded after Titanium. Color only. */
 html body {
   --home-cream: #f7f3ec;
+  --home-graphite: #101319;
   --home-ink: #211f1c;
   --home-muted: #5d554b;
   --home-line: #d7cdbf;
@@ -45,7 +46,7 @@ html body #primary .qct-motion-home .qct-hero :is(.qct-proof-line, .qct-signal) 
 }
 
 html body #primary .qct-motion-home .qct-hero .qct-signal {
-  background: var(--home-white) !important;
+  background: var(--home-cream) !important;
   color: var(--home-ink) !important;
 }
 
@@ -66,7 +67,7 @@ html body #primary .qct-motion-home .qct-hero-actions .qct-text-link:hover {
 
 html body #primary .qct-motion-home #fiyat-hesapla.qct-calculator,
 html body #primary .qct-motion-home #qiymet-hesabla.qct-calculator {
-  background: var(--home-white) !important;
+  background: var(--home-cream) !important;
   border-color: var(--home-line) !important;
   color: var(--home-ink) !important;
   box-shadow: 0 14px 36px #29201814 !important;
@@ -81,7 +82,7 @@ html body #primary .qct-motion-home .qct-calculator :is(h2, label > span, legend
 }
 
 html body #primary .qct-motion-home .qct-calculator :is(select, .qct-check) {
-  background: var(--home-white) !important;
+  background: var(--home-cream) !important;
   border-color: var(--home-outline) !important;
 }
 
@@ -247,7 +248,7 @@ html body #primary .qct-work-index .qct-work-eyebrow {
 }
 
 html body #primary :is(.qct-platform-price, .qct-pricing-disclaimer, .qct-pricing-hero-badges span, .marketplace-channel) {
-  background: var(--home-white) !important;
+  background: var(--home-cream) !important;
   color: var(--home-ink) !important;
   border-color: var(--home-line) !important;
 }
@@ -279,7 +280,7 @@ html body #primary :is(.qct-svc-hero, .qct-segment-hero, .page-hero, .qct-platfo
 }
 
 html body #primary :is(.qct-contact-card, .qct-contact-prompts li, .qct-svc-card, .qct-svc-step, .qct-blog-list__link, .hub__tools, .legal-card, .service-card, .qct-segment-grid article) {
-  background: var(--home-white) !important;
+  background: var(--home-cream) !important;
   color: var(--home-ink) !important;
   border-color: var(--home-line) !important;
 }
@@ -301,7 +302,7 @@ html body #primary .qct-search-faq :is(h2, h2 em, summary, p, .qct-section-label
 }
 
 html body #primary .qct-search-faq details {
-  background: var(--home-white) !important;
+  background: var(--home-cream) !important;
   border-color: var(--home-line) !important;
   color: var(--home-ink) !important;
 }
@@ -316,8 +317,8 @@ html body footer.site-footer--editorial {
 }
 
 html body footer.site-footer--editorial .qcte-desk {
-  background: #312b25 !important;
-  border-color: #61564a !important;
+  background: var(--home-graphite) !important;
+  border-color: #464047 !important;
 }
 
 html body #primary :is(a, button, input, select, textarea):focus-visible {
@@ -677,3 +678,71 @@ html body #masthead .sub-menu .qct-mega-item:hover .qct-mega-icon { background-c
 html body #masthead .sub-menu :is(.qct-mega-footer-arrow, .qct-mega-footer-link:hover, .qct-mega-item:hover .qct-mega-info strong) { color: var(--home-cherry) !important; }
 html[lang="en"] body #primary .qct-portfolio-grid .qct-work-card .qct-portfolio-card__actions a.qct-work-link { color: var(--home-cherry) !important; }
 html[lang="en"] body #primary .qct-portfolio-grid .qct-work-card .qct-portfolio-card__actions a.qct-work-link:is(:hover, :focus-visible) { color: var(--home-cherry-hover) !important; }
+
+/* Two brand backdrops: the approved homepage graphite and navigation cream.
+   Accents, disabled/selected states and visual media are not section backdrops. */
+html body #primary :is(
+  .qct-v2 .qct-system, .qct-v2 .qct-edge, .qct-v2 .qct-image-story,
+  .qct-v2 .qct-ecosystem, .qct-v2 .qct-close, .qct-v2 .titanium-end, #qct-project-showcase,
+  .qct-project-band, .qct-project-band__card, .qct-pricing-edge-card,
+  .qct-system-console, .qct-system-stage, .qct-system-panel,
+  .premium-process, .premium-final, .premium-hero__panel, .premium-launch__plan.is-featured,
+  .qct-svc-final, .qct-svc-final__panel, .qct-segment-cta, .qct-international-cta,
+  .qct-int-case__dark, .qct-int-case__mobile, .qct-int-case section.qct-int-case__outcome,
+  .qct-work-case__cta, .qct-work-case__approach, .qct-work-case__outcome, .az-page-cta,
+  .resource__example, .sector__cta, .qct-about-founder, .qct-about-markets__card, .qct-audit-deliverable,
+  .qct-article__related, .az-blog-article .related,
+  .hub__tools, .qct-pricing-disclaimer, .calc .calc__aside, .qct-contact-page .qct-contact-card
+),
+html body #page :is(footer.site-footer--editorial, footer.ti-foot, footer.site-footer--editorial .qcte-desk),
+html body #qctm-panel,
+html body .qct-cookie-consent {
+  background: var(--home-graphite) !important;
+}
+html body #primary .qct-v2 :is(.qct-edge, .qct-close.titanium-end)::before { background-image: none !important; }
+
+html body #primary :is(
+  .premium-problem, .premium-scope, .premium-launch, .premium-faq-section,
+  .premium-grid article, .premium-launch__plan:not(.is-featured), .premium-launch__gift,
+  .premium-faq, .resource__cta, .qct-work-case__outputs, .qct-svc-section--alt,
+  .qct-segment-faq, .qct-pricing-faq, .qct-svc-answers, .qct-international-faq,
+  .qct-programmatic .section:nth-of-type(even), .az-page-section:nth-of-type(odd), .service-entry, .qct-segment-related,
+  .qct-int-case, .qct-int-case__work, .qct-int-case__related, .qct-market-focus, .az-blog-list,
+  .qct-about-intro, .qct-about-principles, .qct-audit-scope, .qct-audit-process, .qct-work-showcase, .qct-svc-brand,
+  .dynamic-seo-az-pricing, .dynamic-seo-pricing, .dynamic-seo-plans, .dynamic-seo-plans article,
+  .dynamic-seo-pricing article, .dynamic-seo-az-pricing article, .qct-price-cards article, .qct-benefits, .legal-card,
+  .qct-pricing-list .qct-price-category,
+  .calc .calc__form, .calc .calc__card, .calc .calc__card--accent, .calc .calc__range-box, .calc .calc__m-card,
+  .qct-contact-prompts li, .qct-brief__form, .resource__comparison,
+  .qct-service-card, .qct-work-card, .qct-work-fact-pill
+) {
+  background: var(--home-cream) !important;
+}
+html body #primary :is(.premium-launch__plan:not(.is-featured), .premium-launch__gift, .qct-work-card, .qct-work-fact-pill) {
+  border-color: var(--home-line) !important;
+}
+/* Maintain contrast when an originally light component is used inside a dark CTA. */
+html body #primary .qct-contact-page .qct-contact-card :is(h2, h3, .qct-contact-card__item) { color: #f7f3ec !important; }
+html body #primary .qct-contact-page .qct-contact-card .eyebrow { color: var(--qct-berry-highlight) !important; }
+html body #primary .qct-contact-page .qct-contact-card .qct-contact-card__item { background-color: var(--home-graphite) !important; border-color: #d7cdbf42; }
+html body #primary .premium-launch__gift { box-shadow: none; }
+html body #primary .premium-final { border-color: #363b45; }
+
+/* The same opaque surfaces on the low-frequency guide, location and case templates. */
+html body #page footer.site-footer--editorial::before { background-image: none !important; }
+html:is([lang="en"], [lang="az"]) body #primary > section.section:nth-of-type(even):not(
+  .qct-international-cta, .qct-about-founder, .qct-audit-deliverable, .qct-segment-cta, .qct-svc-final,
+  .qct-work-case__cta, .qct-work-case__approach, .qct-work-case__outcome,
+  .qct-int-case__dark, .qct-int-case__mobile, .qct-int-case__outcome,
+  .premium-process, .premium-final, .az-page-cta, .resource__example, .sector__cta, .hub__tools
+),
+html body #primary .qct-location > section.section,
+html body #primary .qct-int-case section.qct-int-case__section,
+html body #primary :is(
+  .qct-segment-process, .en-info-grid, .qct-int-case__grid, .qct-price-rows,
+  .qct-audit-scope__grid, .qct-audit-process__steps, .qct-about-principles__grid,
+  .qct-contact-prompts, .qct-method-grid
+) > article,
+html body #primary :is(.faq-list, .qct-international-faq__grid) details {
+  background: var(--home-cream) !important;
+}

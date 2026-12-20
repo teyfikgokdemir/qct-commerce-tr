@@ -799,7 +799,7 @@ test('compact quote builder fits desktop fold and is reachable within one mobile
       assert.equal(await style('.qct-hero h1 em', 'webkitTextFillColor'), 'rgb(33, 31, 28)', path + ': charcoal emphasis');
       assert.equal(await style('.qct-hero-actions .qct-btn-primary', 'backgroundColor'), 'rgb(180, 35, 60)', path + ': cherry primary action');
       assert.equal(await style('.qct-hero-actions .qct-text-link', 'borderTopColor'), 'rgb(128, 116, 103)', path + ': neutral outline');
-      assert.equal(await style('.qct-calculator', 'backgroundColor'), 'rgb(255, 255, 255)', path + ': white calculator');
+      assert.equal(await style('.qct-calculator', 'backgroundColor'), 'rgb(247, 243, 236)', path + ': cream calculator');
       await assertNoHorizontalOverflow(page,path);
       await page.close();
     }
@@ -992,7 +992,7 @@ test('QCT EDGE and pathways use cherry accents while preserving dark and cream s
         pathPill: c('.qct-pathway-label', 'color'),
       };
     });
-    assert.equal(colors.dark, 'rgb(8, 10, 14)', path);
+    assert.equal(colors.dark, 'rgb(16, 19, 25)', path);
     assert.equal(colors.pathways, 'rgb(247, 243, 236)', path);
     assert.equal(colors.title, 'rgb(255, 170, 180)', path);
     assert.equal(colors.pill, 'rgb(255, 170, 180)', path);
@@ -1016,7 +1016,7 @@ test('dark EDGE service titles and pricing callouts are legible in all three loc
     assert.equal(await desktop.locator('.premium-hero .eyebrow').first().evaluate(el => getComputedStyle(el).color), 'rgb(180, 35, 60)', service);
     assert.equal(await desktop.locator('.premium-hero__panel-title').evaluate(el => getComputedStyle(el).color), 'rgb(249, 246, 242)', service);
     assert.equal(await desktop.locator('.premium-hero__panel-header strong span').evaluate(el => getComputedStyle(el).color), 'rgb(255, 170, 180)', service);
-    assert.match(await desktop.locator('.premium-hero__panel').evaluate(el => getComputedStyle(el).backgroundImage), /rgba\(42, 25, 33, 0.92\)/, service);
+    assert.equal(await desktop.locator('.premium-hero__panel').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(16, 19, 25)', service);
     await desktop.close();
     const phone = await pageFor(t, pricing);
     assert.equal(await phone.locator('.qct-pricing-hero .qct-eyebrow').first().evaluate(el => getComputedStyle(el).color), 'rgb(180, 35, 60)', pricing);
@@ -1054,6 +1054,28 @@ test('sitewide v4 aligns the footer, EDGE plans, workflow and additional page fa
       const el = page.locator(selector).first();
       assert.equal(await el.evaluate((node, [property, pe]) => getComputedStyle(node, pe)[property], [prop, pseudo]), expected, path + ' ' + selector + ' at ' + width);
     }
+    await page.close();
+  }
+});
+
+test('approved two-surface palette matches the homepage in all three locales', async t => {
+  const light = 'rgb(247, 243, 236)';
+  const dark = 'rgb(16, 19, 25)';
+  for (const [home, edge] of [
+    ['/', '/yeni-nesil-web-altyapisi/'],
+    ['/en/', '/en/next-generation-web-foundation/'],
+    ['/az/', '/az/yeni-nesil-veb-infrastrukturu/'],
+  ]) for (const width of [390, 1440]) {
+    const page = await pageFor(t, home, { viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+    const surface = s => page.locator(s).first().evaluate(e => [getComputedStyle(e).backgroundColor, getComputedStyle(e).backgroundImage]);
+    for (const selector of ['.qct-system', '.qct-edge', 'footer']) assert.deepEqual(await surface(selector), [dark, 'none'], home + ' ' + selector);
+    for (const selector of ['#masthead', '.qct-hero']) assert.deepEqual(await surface(selector), [light, 'none'], home + ' ' + selector);
+    await page.goto(base + edge);
+    for (const selector of ['.premium-process', '.premium-final', '.premium-hero__panel', '.qcte-desk', 'footer', ...(edge.startsWith('/az/') ? [] : ['.premium-launch__plan.is-featured'])]) {
+      assert.deepEqual(await surface(selector), [dark, 'none'], edge + ' ' + selector);
+    }
+    for (const selector of ['.premium-launch', '.premium-faq-section', '.premium-launch__plan:not(.is-featured)']) assert.deepEqual(await surface(selector), [light, 'none'], edge + ' ' + selector);
+    assert.match(await page.locator('#masthead .site-title--logo img').getAttribute('src'), /horizontal-light-cherry-v1[.]webp$/);
     await page.close();
   }
 });
