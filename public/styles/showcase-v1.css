@@ -118,3 +118,11 @@ html body #primary .az-standard-page .az-page-cta h2{font-size:var(--heading)}
 html body #primary .az-standard-page .az-page-cta{padding-block:var(--rhythm)}
 html body #primary .az-standard-page .az-page-grid{max-width:100%}
 html body #primary .qct-platform-checklist .qct-benefit-grid article{margin:0!important;padding:1.5rem!important;border:1px solid #35251420!important;border-radius:1rem}
+
+html body #primary .qct-v2 .qct-close .qct-close-grid:has(.qct-hero-actions)>div {min-width:0;max-width:100%;width:100%}
+html body #primary .qct-v2 .qct-close .qct-close-grid:has(.qct-hero-actions) h2,
+html body #primary .qct-v2 .qct-close .qct-close-grid:has(.qct-hero-actions) h2 em {
+  font-size:clamp(1.9rem,3.7vw,3.6rem)!important;white-space:normal!important;line-height:1.14!important;text-wrap:balance;overflow-wrap:anywhere;max-width:100%!important
+}
+html body #primary .qct-v2 .qct-close .qct-close-grid:has(.qct-hero-actions) h2 em{display:inline!important}
+html body #primary .qct-svc-final .qct-svc-final__panel .qct-svc-final__title{width:100%!important;max-width:none!important}
