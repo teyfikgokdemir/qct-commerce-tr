@@ -324,3 +324,46 @@ html body #primary :is(a, button, input, select, textarea):focus-visible {
 html body #primary :is(.qct-close, .qct-system, .qct-image-story, .qct-ecosystem, #qct-project-showcase) :focus-visible {
   outline-color: var(--home-cream) !important;
 }
+
+/* Keep the original dark system section, but use warm chrome and cherry accents. */
+html body #primary .qct-motion-home .qct-system :is(.qct-system-console, .qct-system-stage, .qct-system-panel) {
+  border-color: #5b414b !important;
+}
+
+html body #primary .qct-motion-home .qct-system :is(.qct-layer-choice, .qct-system-node) {
+  border-color: #694853 !important;
+}
+
+html body #primary .qct-motion-home .qct-system .qct-system-radio:checked + .qct-layer-choice,
+html body #primary .qct-motion-home .qct-system .qct-layer-choice:hover {
+  background: #442633 !important;
+  border-color: #e68ba0 !important;
+}
+
+html body #primary .qct-motion-home .qct-system .qct-system-radio:checked + .qct-layer-choice {
+  box-shadow: inset 0 -3px #d4758b !important;
+}
+
+html body #masthead .qct-brand-q {
+  color: #f199ad !important;
+}
+
+/* The floating action keeps its white mark, green status and original position. */
+html body .qct-floating-action.qct-whatsapp {
+  background: var(--home-cherry) !important;
+  box-shadow: 0 10px 24px #b4233c66, 0 2px 6px #211f1c33 !important;
+}
+
+html body .qct-floating-action.qct-whatsapp::after {
+  border-color: var(--home-cherry) !important;
+}
+
+html body .qct-floating-action.qct-whatsapp:is(:hover, :focus-visible) {
+  background: var(--home-cherry-hover) !important;
+  border-color: #f199ad !important;
+  box-shadow: 0 14px 34px #911a3080, 0 0 0 3px #b4233c38 !important;
+}
+
+html body .qct-floating-action.qct-whatsapp:is(:hover, :focus-visible)::after {
+  border-color: var(--home-cherry-hover) !important;
+}

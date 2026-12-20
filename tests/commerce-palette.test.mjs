@@ -16,7 +16,7 @@ test('the shared palette loads last on every public page that uses BaseLayout', 
     assert.ok(palette > titanium, path + ': palette order');
     if (html.includes('id="masthead"')) {
       ++regularPages;
-      assert.match(html, /<img src="\/images\/qct-commerce-horizontal-light\.webp" alt="QCT Commerce"/, path);
+      assert.match(html, /<img src="\/images\/qct-commerce-horizontal-light-cherry-v1\.webp" alt="QCT Commerce"/, path);
     }
   }
   assert.ok(regularPages > 100, 'check brand wordmark across the localized website');
