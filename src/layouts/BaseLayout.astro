@@ -236,8 +236,9 @@ const graphSchema = { '@context': 'https://schema.org', '@graph': [organizationS
   </>}
   <link rel="stylesheet" href="/styles/titanium.css?v=20261218-1" />
   <link rel="stylesheet" href="/styles/commerce-palette.css?v=20261221-7" />
+  <link rel="stylesheet" href="/styles/showcase-v1.css" />
 </head>
-<body>
+<body data-route={currentPath}>
   <div id="page" class="site">
     <a class="skip-link screen-reader-text" href="#primary">{isAzerbaijani ? 'Məzmuna keç' : isEnglish ? 'Skip to content' : 'İçeriğe geç'}</a>
     <slot name="header" />

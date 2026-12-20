@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 640" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a7c7d3"/><stop offset=".74" stop-color="#ffe3c9"/><stop offset="1" stop-color="#d4a4a2"/></linearGradient>
+<linearGradient id="glass" x2="1" y2=".2"><stop stop-color="#283d56"/><stop offset=".7" stop-color="#9f5362"/><stop offset="1" stop-color="#fabad0"/></linearGradient>
+<pattern id="lights" width="9" height="8" patternUnits="userSpaceOnUse"><path d="M0 2h6" stroke="#fff3cf" stroke-width="2"/></pattern>
+<path id="towers" d="M1450 485Q1420 336 1538 219Q1501 325 1534 485Z M1550 485Q1500 281 1623 117Q1595 249 1654 485Z M1664 485Q1685 368 1641 252Q1760 344 1748 485Z"/>
+</defs>
+<path fill="url(#sky)" d="M0 0h1800v640H0z"/><circle cx="219" cy="258" r="89" fill="#fff2ce"/>
+<path fill="#ae878a" d="M0 309Q275 400 512 426T1300 402T1800 312V550H0Z"/>
+<use href="#towers" fill="url(#glass)"/><use href="#towers" fill="url(#lights)" opacity=".52"/>
+<path fill="#344259" d="M0 466h54v-71h26v27h26v-92h45v64h30v47h46v-65h50v67h108v-22h68v55h875v-38h150v26h228v-30h94v145H0Z"/>
+<path d="M0 507Q384 565 850 514T1800 510V640H0Z" fill="#6f9eaf"/>
+<path fill="none" stroke="#fae6d5" stroke-width="3" d="M0 529h290m-202 24h254m-327 28h165m1290-41h204m-65 30h191m-295 31h227"/>
+</svg>
