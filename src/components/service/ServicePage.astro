@@ -30,6 +30,7 @@ interface Props {
   ctaSecondaryHref?: string;
   brandRelationship?: BrandRelationship;
   problem?: {
+    wideHeader?: boolean;
     eyebrow: string;
     title: string;
     intro: string[];
@@ -138,7 +139,7 @@ const faqId = `${canonicalUrl}#faq`;
 <slot name="after-brand" />
 
 {problem && (
-  <section class="qct-section qct-svc-section">
+  <section class:list={['qct-section', 'qct-svc-section', problem.wideHeader && 'qct-svc-section--wide-problem']}>
     <div class="container">
       <div class="qct-section__header">
         <p class="qct-section__eyebrow">{problem.eyebrow}</p>
