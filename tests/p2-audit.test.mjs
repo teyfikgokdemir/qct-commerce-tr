@@ -1024,3 +1024,36 @@ test('dark EDGE service titles and pricing callouts are legible in all three loc
     await phone.close();
   }
 });
+
+test('sitewide v4 aligns the footer, EDGE plans, workflow and additional page families', async t => {
+  const cherry = 'rgb(180, 35, 60)';
+  const lightBerry = 'rgb(255, 170, 180)';
+  const label = (selector, color = cherry, prop = 'color', pseudo = null) => [selector, prop, pseudo, color];
+  const routes = [
+    ...['/yeni-nesil-web-altyapisi/', '/en/next-generation-web-foundation/', '/az/yeni-nesil-veb-infrastrukturu/'].map(route => [route, [
+      label('.premium-launch > .container > .eyebrow'),
+      label('.premium-launch__plan:not(.is-featured) li', cherry, 'color', '::before'),
+      label('.premium-launch__plan.is-featured li', lightBerry, 'color', '::before'),
+      label('.premium-process__grid article', 'rgb(238, 120, 144)', 'backgroundColor', '::before'),
+      label('.premium-launch', 'rgb(247, 243, 236)', 'backgroundColor'),
+    ]]),
+    ['/en/location/adana/', [label('.qct-location-parent a')]],
+    ['/en/work/', [label('.qct-portfolio-card__actions .qct-work-link')]],
+    ['/az/bloq/b2b-topdansatis-e-ticaret-portali-qurulmasi-2026/', [label('.az-blog-article .more a')]],
+    ['/az/isler/bubivela/', [label('.qct-work-case__actions .qct-button--primary', cherry, 'backgroundColor')]],
+    ['/tr/araclar/web-sitesi-fiyat-hesaplama/', [label('.calc__cta', cherry, 'backgroundColor'), label('.calc__hero-tag')]],
+  ];
+  for (const [path, targets] of routes) for (const width of [390, 1440]) {
+    const page = await pageFor(t, path, { viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+    for (const [selector, prop, pseudo, expected] of [
+      label('footer .qcte-desk__button', cherry, 'backgroundColor'),
+      label('footer .qcte-desk__badge', lightBerry),
+      label('footer .qcte-col__label', lightBerry),
+      ...targets,
+    ]) {
+      const el = page.locator(selector).first();
+      assert.equal(await el.evaluate((node, [property, pe]) => getComputedStyle(node, pe)[property], [prop, pseudo]), expected, path + ' ' + selector + ' at ' + width);
+    }
+    await page.close();
+  }
+});

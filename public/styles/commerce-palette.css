@@ -199,6 +199,10 @@ html body {
   --qct-color-muted: var(--home-muted);
   --qct-color-surface: var(--home-tint);
   --qct-color-accent: var(--home-cherry);
+  --qct-color-accent-strong: var(--home-cherry);
+  --qct-color-accent-soft: #b4233c1f;
+  --qct-color-line: #b4233c29;
+  --qct-color-line-strong: #b4233c52;
   background-color: var(--home-cream);
   color: var(--home-ink);
 }
@@ -466,20 +470,20 @@ html body .qct-edge-toast-cta {
 html body .qct-edge-toast-link:hover .qct-edge-toast-cta { box-shadow: 0 4px 14px #b4233c80; }
 html body .qct-edge-toast-bar { background-image: var(--qct-berry-rail); }
 
-/* Shared chrome: the consent and menu behavior is unchanged. */
-html body :is(.qcte-eyebrow, .qcte-status, .qcte-desk__badge, .qcte-col__label, .qcte-contact__type),
-html body .qct-cookie-consent a {
-  color: var(--qct-berry-highlight) !important;
-}
-html body .qcte-status__dot { background-color: #ee7890; box-shadow: 0 0 12px #ee789073; }
-html body .qcte-desk::before { background-image: linear-gradient(90deg, transparent, var(--home-cherry), #ee7890, transparent); }
-html body .qcte-rule { background-image: linear-gradient(90deg, transparent, #ee78902e 22%, #ee789054 50%, #ee78902e 78%, transparent); }
-html body .qcte-desk__button {
+/* Editorial footer selectors account for Astro's component scoping. */
+html body footer.site-footer--editorial :is(.qcte-eyebrow, .qcte-status, .qcte-desk__badge, .qcte-col__label, .qcte-contact__type),
+html body footer.site-footer--editorial .qcte-bottom__legal a:hover,
+html body .qct-cookie-consent a { color: var(--qct-berry-highlight) !important; }
+html body footer.site-footer--editorial .qcte-status__dot { background-color: #ee7890; box-shadow: 0 0 12px #ee789073; }
+html body footer.site-footer--editorial .qcte-desk::before { background-image: linear-gradient(90deg, transparent, var(--home-cherry), #ee7890, transparent); }
+html body footer.site-footer--editorial .qcte-rule { background-image: linear-gradient(90deg, transparent, #ee78902e 22%, #ee789054 50%, #ee78902e 78%, transparent); }
+html body footer.site-footer--editorial .qcte-desk__button {
   background-color: var(--home-cherry) !important;
   box-shadow: 0 4px 16px #b4233c59;
 }
-html body .qcte-desk__button:hover { background-color: var(--home-cherry-hover) !important; }
-html body :is(.qcte-desk__button, .qcte-col a, .qcte-utility a, .qcte-contact__card, .qcte-bottom__legal a, .qcte-logo):focus-visible {
+html body footer.site-footer--editorial .qcte-desk__button:hover { background-color: var(--home-cherry-hover) !important; }
+html body footer.site-footer--editorial .qcte-contact__card:hover { border-color: #ee78906b; background-color: #b4233c1f; }
+html body footer.site-footer--editorial :is(.qcte-desk__button, .qcte-col a, .qcte-utility a, .qcte-contact__card, .qcte-bottom__legal a, .qcte-logo):focus-visible {
   outline-color: var(--qct-berry-highlight);
 }
 html body .qct-cookie-consent { border-color: rgb(var(--qct-berry-rgb), .34) !important; }
@@ -542,10 +546,10 @@ html body #primary :is(.qct-work-card, .qct-work-fact-pill, .qct-founder__grid, 
   border-color: #b4233c38;
 }
 html body #primary .premium-hero__panel::before { background-image: var(--qct-berry-beam); }
-html body #primary :is(.premium-hero__marker, .premium-process article::before, .qct-work-eyebrow::before, .qct-blog-hero .qct-section__eyebrow::before) { background-color: #ee7890; }
+html body #primary :is(.premium-hero__marker, .qct-work-eyebrow::before, .qct-blog-hero .qct-section__eyebrow::before) { background-color: #ee7890; }
 html body #primary .premium-hero__marker { box-shadow: 0 0 0 4px #ee789025; }
-html body #primary :is(.premium-hero__panel-header strong span, .premium-hero__panel-header small, .premium-hero__step-arrow, .premium-launch__plan.is-featured li::before, .premium-launch__gift > strong) { color: var(--qct-berry-highlight); }
-html body #primary :is(.premium-problem .eyebrow, .premium-scope .eyebrow, .premium-faq-section .eyebrow, .premium-problem__link, .premium-problem__link span, .premium-launch__plan:not(.is-featured) .premium-launch__price, .premium-launch__plan:not(.is-featured) li::before, .premium-faq-section summary::after) { color: var(--home-cherry); }
+html body #primary :is(.premium-hero__panel-header strong span, .premium-hero__panel-header small, .premium-hero__step-arrow) { color: var(--qct-berry-highlight); }
+html body #primary :is(.premium-problem .eyebrow, .premium-scope .eyebrow, .premium-faq-section .eyebrow, .premium-problem__link, .premium-problem__link span, .premium-launch__plan:not(.is-featured) .premium-launch__price) { color: var(--home-cherry); }
 html body #primary .premium-launch__gift { box-shadow: 0 20px 48px #4e18222e; }
 
 html body #primary .premium-hero .premium-hero__panel {
@@ -583,9 +587,93 @@ html body #primary .qct-v2 .qct-close.titanium-end {
   background-image: radial-gradient(ellipse at 77% 65%, #6d25384d, transparent 53%) !important;
 }
 html body #primary :is(.qct-location, .location-page, .section:not(.page-hero)) .eyebrow { color: var(--home-cherry); }
-html body #primary .qct-int-case .qct-international-cta .eyebrow { color: var(--qct-berry-highlight) !important; }
+html body #primary .qct-int-case .qct-international-cta .section-heading p.eyebrow { color: var(--qct-berry-highlight) !important; }
 html body #primary .qct-pricing-hero-badges span { box-shadow: 0 2px 10px #b4233c0a; }
 html body #primary .qct-work-list .qct-work-fact-pill { background-color: #b4233c0a; }
 html body #primary .qct-work-list .qct-work-fact-pill span { color: var(--home-cherry); }
 html body #primary .premium-process :is(.eyebrow, .premium-section-head .eyebrow) { color: var(--qct-berry-highlight); }
 html body #primary .premium-hero .eyebrow { border-color: #b4233c4d !important; }
+
+/* EDGE service: pair bright accents with dark surfaces, cherry with light surfaces. */
+html body #primary .premium-launch { background-color: var(--home-cream); border-color: var(--home-line); }
+html body #primary :is(.premium-launch > .container > .eyebrow, .premium-launch__gift > strong, .premium-faq summary:hover) { color: var(--home-cherry) !important; }
+html body #primary .premium-launch__plan:not(.is-featured) { border-color: var(--home-line); }
+html body #primary .premium-launch__plan:not(.is-featured) li::before,
+html body #primary .premium-faq summary::after { color: var(--home-cherry); }
+html body #primary .premium-launch__plan.is-featured {
+  background-image: linear-gradient(155deg, #2a1921 0%, #181318 100%);
+  border-color: #914455;
+  box-shadow: 0 24px 60px #40192133;
+}
+html body #primary .premium-launch__plan.is-featured li::before,
+html body #primary .premium-final .eyebrow { color: var(--qct-berry-highlight); }
+html body #primary .premium-launch__plan .button { border-color: var(--home-cherry); }
+html body #primary .premium-launch__plan.is-featured .button:hover {
+  color: var(--home-white) !important;
+  background-color: var(--home-cherry-hover) !important;
+  border-color: var(--home-cherry-hover) !important;
+}
+html body #primary .premium-process__grid article::before { background-color: #ee7890; }
+html body #primary :is(.premium-process__grid, .premium-process__grid article) { border-color: #ee789033; }
+html body #primary .premium-final { background-image: linear-gradient(150deg, #2a1921 0%, #181318 100%); }
+html body #primary .premium-final .button--primary { border-color: #ee7890; box-shadow: 0 10px 28px #b4233c66; }
+
+/* Shared inside-page patterns with original scoped accents. */
+html body #primary .qct-location-parent a { color: var(--home-cherry) !important; }
+html body #primary .qct-location-parent a:focus-visible { outline-color: var(--home-cherry-hover); }
+html body #primary :is(.qct-article__more, .az-blog-article .more, .qct-article__topic-links) a,
+html body #primary .qct-ecommerce-pathways__eyebrow { color: var(--home-cherry) !important; }
+html body #primary :is(.qct-article__related, .az-blog-article .related) .qct-section__eyebrow { color: var(--qct-berry-highlight) !important; }
+html body #primary .az-page-section .eyebrow,
+html body #primary .marketplace-bottom .marketplace-eyebrow { color: var(--home-cherry) !important; }
+html body #primary .qct-v2 .qct-pricing-hero h1 em { color: var(--home-cherry) !important; -webkit-text-fill-color: var(--home-cherry) !important; }
+html body #primary .az-page-cta .eyebrow { color: var(--qct-berry-highlight) !important; }
+html body #primary .qct-work-case .qct-work-case__hero a:not(.qct-button),
+html body #primary .qct-work-case .qct-work-eyebrow:not(.qct-work-case__cta .qct-work-eyebrow) { color: var(--home-cherry) !important; }
+html body #primary .qct-work-case .qct-work-case__cta .qct-work-eyebrow { color: var(--qct-berry-highlight) !important; }
+html body #primary .qct-work-case .qct-work-case__hero .qct-button--primary { background-color: var(--home-cherry) !important; }
+html body #primary .qct-work-case .qct-work-case__hero .qct-button--primary:hover { background-color: var(--home-cherry-hover) !important; }
+html body #primary .qct-work-case .qct-work-case__outputs li::before,
+html body #primary :is(.qct-work-eyebrow, .qct-blog-hero .qct-section__eyebrow)::before { background-color: var(--home-cherry) !important; }
+html body #primary .qct-int-case :is(.qct-int-case__grid span, .qct-int-case__links a) { color: var(--home-cherry); }
+html body #primary .qct-int-case :is(.qct-int-case__note, .qct-int-case__links a) { border-color: #b4233c47; }
+
+/* Standalone calculators keep input behavior and semantic results unchanged. */
+html body #primary .calc { background-color: var(--home-cream); }
+html body #primary .calc :is(.calc__hero-tag, .calc__results-badge, .calc__card-header span, .calc__dl-highlight dd, .calc__range, .calc__table-total strong, .calc__m-total strong, .calc__nav a, .text-primary) { color: var(--home-cherry) !important; }
+html body #primary .calc :is(.calc__hero-tag, .calc__dl-highlight, .check:hover) { background-color: #b4233c12; }
+html body #primary .calc :is(.calc__range-box, .calc__card--accent) { border-color: #b4233c3d; }
+html body #primary .calc .calc__aside {
+  background-image: linear-gradient(135deg, #2a1921 0%, #181318 100%);
+  border-color: #ee789059;
+  box-shadow: 0 12px 32px #40192129;
+}
+html body #primary .calc .calc__cta { background-color: var(--home-cherry) !important; }
+html body #primary .calc .calc__cta:hover { background-color: var(--home-cherry-hover) !important; }
+html body #primary .calc :is(input[type=number], select):focus { border-color: var(--home-cherry); box-shadow: 0 0 0 3px #b4233c1f; }
+html body #primary .calc .check input[type=checkbox] { accent-color: var(--home-cherry); }
+
+/* Focus and text accents on the remaining shared template variants. */
+html body #primary :is(.qct-work-card__meta span, .qct-work-steps span, .process-grid article > span, .qct-platform-detail .qct-section-head h2 em, .qct-work-list .qct-work-link, .qct-location .section-heading .eyebrow, .qct-error-page__actions .qct-button--secondary, .qct-contact-page .qct-contact-card .eyebrow, .hub .hub__tools p),
+html body #primary .qct-international-faq__grid summary::after,
+html body #primary .qct-platform-price li::before,
+html body #primary .qct-founder .qct-founder__expertise a::after { color: var(--home-cherry) !important; }
+html body #primary .qct-int-case :is(.qct-int-case__dark, section.qct-int-case__mobile, section.qct-int-case__outcome) .eyebrow { color: var(--qct-berry-highlight) !important; }
+html body #primary .qct-international-cta .hero__actions .button--secondary {
+  background-color: transparent;
+  border-color: #ee789059;
+  color: var(--qct-berry-highlight) !important;
+}
+html body #primary .qct-international-cta .hero__actions .button--secondary:hover { background-color: #b4233c29; }
+html body #primary .qct-svc-answers dl > div::before { background-image: var(--qct-berry-rail) !important; }
+
+/* Expanded desktop menus use warm chrome; icons/emoji themselves are unmodified. */
+html body #masthead .sub-menu :is(.qct-mega-item:hover, .qct-mega-item:focus-visible, .qct-mega-footer-link:hover) {
+  background-color: #b4233c0d !important;
+  border-color: #b4233c22 !important;
+}
+html body #masthead .sub-menu .qct-mega-icon { background-color: #b4233c0d !important; }
+html body #masthead .sub-menu .qct-mega-item:hover .qct-mega-icon { background-color: #b4233c1f !important; }
+html body #masthead .sub-menu :is(.qct-mega-footer-arrow, .qct-mega-footer-link:hover, .qct-mega-item:hover .qct-mega-info strong) { color: var(--home-cherry) !important; }
+html[lang="en"] body #primary .qct-portfolio-grid .qct-work-card .qct-portfolio-card__actions a.qct-work-link { color: var(--home-cherry) !important; }
+html[lang="en"] body #primary .qct-portfolio-grid .qct-work-card .qct-portfolio-card__actions a.qct-work-link:is(:hover, :focus-visible) { color: var(--home-cherry-hover) !important; }
