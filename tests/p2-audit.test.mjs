@@ -974,3 +974,53 @@ test('cream and cherry remain legible on representative shared routes at desktop
     }
   }
 });
+
+test('QCT EDGE and pathways use cherry accents while preserving dark and cream surfaces', async t => {
+  for (const path of ['/', '/en/', '/az/']) {
+    const page = await pageFor(t, path, { reducedMotion: 'reduce' });
+    const colors = await page.evaluate(() => {
+      const c = (selector, prop, pseudo) => getComputedStyle(document.querySelector(selector), pseudo)[prop];
+      return {
+        dark: c('.qct-edge', 'backgroundColor'),
+        title: c('.qct-edge h2 em', 'color'),
+        pill: c('.qct-edge-topline .qct-section-label', 'color'),
+        strip: c('.qct-edge-benefits article', 'backgroundImage'),
+        rail: c('.qct-edge-benefits article', 'backgroundImage', '::before'),
+        frame: c('.qct-edge-launch__list li > span', 'borderTopColor'),
+        pathways: c('.qct-pathways', 'backgroundColor'),
+        pathRail: c('.qct-pathway-grid article', 'backgroundImage', '::before'),
+        pathPill: c('.qct-pathway-label', 'color'),
+      };
+    });
+    assert.equal(colors.dark, 'rgb(8, 10, 14)', path);
+    assert.equal(colors.pathways, 'rgb(247, 243, 236)', path);
+    assert.equal(colors.title, 'rgb(255, 170, 180)', path);
+    assert.equal(colors.pill, 'rgb(255, 170, 180)', path);
+    assert.match(colors.strip, /rgba\(60, 24, 36, 0.78\)/, path);
+    assert.match(colors.rail, /rgb\(180, 35, 60\)/, path);
+    assert.equal(colors.frame, 'rgba(238, 120, 144, 0.26)', path);
+    assert.match(colors.pathRail, /rgb\(180, 35, 60\)/, path);
+    assert.equal(colors.pathPill, 'rgb(180, 35, 60)', path);
+    await page.close();
+  }
+});
+
+test('dark EDGE service titles and pricing callouts are legible in all three locales', async t => {
+  const routes = [
+    ['/yeni-nesil-web-altyapisi/', '/fiyatlar/'],
+    ['/en/next-generation-web-foundation/', '/en/pricing/'],
+    ['/az/yeni-nesil-veb-infrastrukturu/', '/az/qiymetler/']
+  ];
+  for (const [service, pricing] of routes) {
+    const desktop = await pageFor(t, service, { viewport: { width: 1440, height: 900 } });
+    assert.equal(await desktop.locator('.premium-hero .eyebrow').first().evaluate(el => getComputedStyle(el).color), 'rgb(180, 35, 60)', service);
+    assert.equal(await desktop.locator('.premium-hero__panel-title').evaluate(el => getComputedStyle(el).color), 'rgb(249, 246, 242)', service);
+    assert.equal(await desktop.locator('.premium-hero__panel-header strong span').evaluate(el => getComputedStyle(el).color), 'rgb(255, 170, 180)', service);
+    assert.match(await desktop.locator('.premium-hero__panel').evaluate(el => getComputedStyle(el).backgroundImage), /rgba\(42, 25, 33, 0.92\)/, service);
+    await desktop.close();
+    const phone = await pageFor(t, pricing);
+    assert.equal(await phone.locator('.qct-pricing-hero .qct-eyebrow').first().evaluate(el => getComputedStyle(el).color), 'rgb(180, 35, 60)', pricing);
+    assert.deepEqual(await phone.locator('.qct-pricing-hero .qct-pricing-disclaimer > strong').evaluateAll(elements => elements.map(el => getComputedStyle(el).color)), ['rgb(249, 246, 242)', 'rgb(249, 246, 242)'], pricing);
+    await phone.close();
+  }
+});
