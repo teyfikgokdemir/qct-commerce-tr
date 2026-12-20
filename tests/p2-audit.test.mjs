@@ -1108,8 +1108,9 @@ test('service and audience cards use cherry on pointer hover and keyboard focus'
 
 test('showcase layouts balance card sets and preserve narrow viewports', async t => {
   const page = await pageFor(t, '/hizmetler/', { viewport:{width:1536,height:940}, reducedMotion:'reduce' });
+  const failures = [];
   for (const [path, grid, columns] of [
-    ['/hizmetler/', '.qct-svc-grid',5], ['/az/xidmetler/', '.az-page-grid',5],
+    ['/en/services/', '.service-grid',5], ['/hizmetler/', '.qct-svc-grid',5], ['/az/xidmetler/', '.az-page-grid',5],
     ['/en/web-design/', '.process-grid',4], ['/en/location/azerbaijan/', '.service-grid',3],
     ['/web-tasarim/', '.qct-svc-related__grid',3], ['/seo-geo/', '.qct-svc-related__grid',5],
     ['/e-ticaret/', '.qct-svc-grid:has(>:nth-child(8))',4], ['/meta-reklamlari/', '.qct-svc-grid:has(>:nth-child(8))',4],
@@ -1124,7 +1125,12 @@ test('showcase layouts balance card sets and preserve narrow viewports', async t
     if(path==='/en/web-design/') assert.equal(await page.locator('.process-grid article > span:first-child:visible').count(),0);
     for (const width of [1536,390]) {
       await page.setViewportSize({width,height:940});
-      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path+' overflow '+width);
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      try {
+        await assertNoHorizontalOverflow(page, path+' '+width);
+      } catch(error) { failures.push(error.message.slice(0,1400)); }
+      if(width===1536) console.log(path,await page.locator('main h1,.qct-work-case__lead,.qct-pricing-hero .qct-lead,.qct-svc-final__title,.qct-pricing-edge-card__note,.section-heading h2,.qct-section__title').evaluateAll(els=>els.map(el=>Math.round(el.getBoundingClientRect().height/parseFloat(getComputedStyle(el).lineHeight)))));
     }
   }
+  assert.deepEqual(failures, []);
 });
