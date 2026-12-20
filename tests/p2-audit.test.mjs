@@ -791,7 +791,15 @@ test('compact quote builder fits desktop fold and is reachable within one mobile
       for (const select of await calc.locator('select').all()) assert.ok((await select.boundingBox()).height >= 44, path + ': select touch target');
       assert.ok(result.height >= 44, path + ': quote touch target');
       assert.ok(await calc.locator('.qct-external-cost-note').isVisible(), path + ': price exclusions preserved');
-      assert.match(await page.locator('#masthead .site-title img').getAttribute('src'), /horizontal-dark\.webp$/);
+      assert.match(await page.locator('#masthead .site-title img').getAttribute('src'), /horizontal-light\.webp$/);
+      const style = (selector, property) => page.locator(selector).first().evaluate((element, name) => getComputedStyle(element)[name], property);
+      assert.equal(await style('#masthead', 'backgroundColor'), 'rgb(247, 243, 236)', path + ': cream header');
+      assert.equal(await style('.qct-hero', 'backgroundColor'), 'rgb(247, 243, 236)', path + ': cream hero');
+      assert.equal(await style('.qct-hero h1', 'webkitTextFillColor'), 'rgb(33, 31, 28)', path + ': charcoal headline');
+      assert.equal(await style('.qct-hero h1 em', 'webkitTextFillColor'), 'rgb(33, 31, 28)', path + ': charcoal emphasis');
+      assert.equal(await style('.qct-hero-actions .qct-btn-primary', 'backgroundColor'), 'rgb(180, 35, 60)', path + ': cherry primary action');
+      assert.equal(await style('.qct-hero-actions .qct-text-link', 'borderTopColor'), 'rgb(128, 116, 103)', path + ': neutral outline');
+      assert.equal(await style('.qct-calculator', 'backgroundColor'), 'rgb(255, 255, 255)', path + ': white calculator');
       await assertNoHorizontalOverflow(page,path);
       await page.close();
     }
@@ -938,6 +946,30 @@ test('new case studies are reachable from their work cards and preserve the exis
       assert.equal(gap.marginBetweenSections, 0, expected + ' continuous sections');
       assert.ok(gap.workBelow <= 48 && gap.outputsAbove <= 48, expected + ' compact section transition');
       await assertNoHorizontalOverflow(page, expected + ' desktop');
+      await page.close();
+    }
+  }
+});
+
+test('cream and cherry remain legible on representative shared routes at desktop and mobile widths', async t => {
+  const routes = [
+    ['/e-ticaret/', '.qct-svc-hero'],
+    ['/en/ecommerce/', '.page-hero'],
+    ['/az/e-ticaret/', '.az-page-hero'],
+    ['/fiyatlar/', '.qct-pricing-hero'],
+    ['/calismalar/', '.qct-work-index'],
+    ['/iletisim/', '.qct-svc-hero'],
+  ];
+  for (const [path, hero] of routes) {
+    for (const viewport of [{width:1440,height:900}, {width:390,height:844}]) {
+      const page = await pageFor(t, path, { viewport, reducedMotion:'reduce' });
+      const style = (selector, property) => page.locator(selector).first().evaluate((element, name) => getComputedStyle(element)[name], property);
+      assert.equal(await style('#masthead', 'backgroundColor'), 'rgb(247, 243, 236)', path + ': shared cream header');
+      assert.equal(await style(hero, 'backgroundColor'), 'rgb(247, 243, 236)', path + ': cream hero');
+      assert.equal(await style(hero + ' h1', 'webkitTextFillColor'), 'rgb(33, 31, 28)', path + ': readable heading');
+      if (viewport.width >= 1000) assert.equal(await style('#masthead .qct-header-cta', 'backgroundColor'), 'rgb(180, 35, 60)', path + ': shared cherry action');
+      else assert.equal(await page.locator('#masthead .qctm-toggle').isVisible(), true, path + ': mobile menu remains reachable');
+      await assertNoHorizontalOverflow(page, path);
       await page.close();
     }
   }
