@@ -1079,3 +1079,29 @@ test('approved two-surface palette matches the homepage in all three locales', a
     await page.close();
   }
 });
+
+test('service and audience cards use cherry on pointer hover and keyboard focus', async t => {
+  let verifiedCards = 0;
+  for (const path of ['/web-tasarim/', '/e-ticaret/', '/hakkimizda/', '/hizmetler/', '/meta-reklamlari/', '/seo-geo/', '/whatsapp-satis/', '/yapay-zeka-otomasyonlari/']) {
+    const page = await pageFor(t, path, { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+    const cards = page.locator('#primary a.qct-svc-card--link, #primary a.qct-svc-related__card');
+    const exists = await cards.count();
+    assert.ok(exists > 0, path + ': at least one linked card is present');
+    for (const card of await cards.all()) {
+      const heading = card.locator('h3');
+      if (await heading.count() !== 1) continue;
+      const href = await card.getAttribute('href');
+      await card.hover();
+      await page.waitForFunction(el => getComputedStyle(el).color === 'rgb(180, 35, 60)', await heading.elementHandle(), {timeout:1200});
+      await page.mouse.move(5, 5);
+      await page.keyboard.press('Tab');
+      await card.focus();
+      await page.waitForFunction(el => getComputedStyle(el).color === 'rgb(180, 35, 60)', await heading.elementHandle(), {timeout:1200});
+      assert.equal(await card.getAttribute('href'), href, path);
+      assert.equal(await card.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(247, 243, 236)', path);
+      verifiedCards++;
+    }
+    await page.close();
+  }
+  assert.equal(verifiedCards, 53, 'all current linked service and audience cards exercised');
+});
