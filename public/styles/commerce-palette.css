@@ -1,0 +1,326 @@
+/* QCT cream and cherry palette, loaded after Titanium. Color only. */
+html body {
+  --home-cream: #f7f3ec;
+  --home-ink: #211f1c;
+  --home-muted: #5d554b;
+  --home-line: #d7cdbf;
+  --home-outline: #807467;
+  --home-cherry: #b4233c;
+  --home-cherry-hover: #911a30;
+  --home-white: #fff;
+  --home-tint: #eee7dc;
+}
+
+html body:has(.qct-motion-home),
+html body #primary .qct-motion-home,
+html body #primary .qct-motion-home > section.qct-hero,
+html body #primary .qct-motion-home :is(.qct-pathways, .qct-benefits, .qct-offers) {
+  background: var(--home-cream) !important;
+  color: var(--home-ink);
+}
+
+html body #primary .qct-motion-home > section.qct-hero::before {
+  background: none !important;
+}
+
+html body #primary .qct-motion-home > section.qct-hero::after {
+  background: var(--home-line) !important;
+  opacity: 1 !important;
+}
+
+html body #primary .qct-motion-home .qct-hero :is(h1, h1 em) {
+  color: var(--home-ink) !important;
+  -webkit-text-fill-color: var(--home-ink) !important;
+  background: none !important;
+}
+
+html body #primary .qct-motion-home .qct-hero :is(.qct-lead, .qct-eyebrow, .qct-proof-line span),
+html body #primary .qct-motion-home .qct-calculator :is(.qct-builder-status, .qct-builder-sub, .qct-field small, legend small, .qct-check small) {
+  color: var(--home-muted) !important;
+  border-color: var(--home-line) !important;
+}
+
+html body #primary .qct-motion-home .qct-hero :is(.qct-proof-line, .qct-signal) {
+  border-color: var(--home-line) !important;
+}
+
+html body #primary .qct-motion-home .qct-hero .qct-signal {
+  background: var(--home-white) !important;
+  color: var(--home-ink) !important;
+}
+
+html body #primary .qct-motion-home .qct-signal :is(.qct-signal-labels, .qct-signal-link) {
+  color: var(--home-ink) !important;
+  border-color: var(--home-line);
+}
+
+html body #primary .qct-motion-home .qct-hero-actions .qct-text-link {
+  color: var(--home-ink) !important;
+  border-color: var(--home-outline) !important;
+  background: transparent !important;
+}
+
+html body #primary .qct-motion-home .qct-hero-actions .qct-text-link:hover {
+  background: var(--home-tint) !important;
+}
+
+html body #primary .qct-motion-home #fiyat-hesapla.qct-calculator,
+html body #primary .qct-motion-home #qiymet-hesabla.qct-calculator {
+  background: var(--home-white) !important;
+  border-color: var(--home-line) !important;
+  color: var(--home-ink) !important;
+  box-shadow: 0 14px 36px #29201814 !important;
+}
+
+html body #primary .qct-motion-home .qct-calculator::before {
+  background: none !important;
+}
+
+html body #primary .qct-motion-home .qct-calculator :is(h2, label > span, legend, select, strong) {
+  color: var(--home-ink) !important;
+}
+
+html body #primary .qct-motion-home .qct-calculator :is(select, .qct-check) {
+  background: var(--home-white) !important;
+  border-color: var(--home-outline) !important;
+}
+
+html body #primary .qct-motion-home .qct-calculator .qct-check:has(input:checked) {
+  background: var(--home-tint) !important;
+}
+
+html body #primary .qct-motion-home .qct-calculator .qct-check input {
+  accent-color: var(--home-ink);
+}
+
+html body #primary .qct-motion-home :is(.qct-live-dot, .qct-builder-progress .is-active),
+html body #primary .qct-motion-home .qct-hero-copy > .qct-eyebrow::before {
+  background: var(--home-cherry) !important;
+  box-shadow: none !important;
+}
+
+html body #primary .qct-motion-home .qct-calculator .qct-price-result {
+  background: var(--home-cream) !important;
+  color: var(--home-ink) !important;
+  border-color: var(--home-line) !important;
+}
+
+html body #primary .qct-motion-home .qct-price-result :is(.qct-price-label, small, p) {
+  color: var(--home-muted) !important;
+}
+
+html body #primary .qct-motion-home .qct-price-result strong {
+  color: var(--home-ink) !important;
+}
+
+html body #primary .qct-motion-home .qct-btn-primary,
+html body #masthead.site-header[data-site-header] .qct-header-cta {
+  background: var(--home-cherry) !important;
+  border-color: var(--home-cherry) !important;
+  color: var(--home-white) !important;
+  box-shadow: none !important;
+}
+
+html body #primary .qct-motion-home :is(.qct-hero-actions, .qct-price-result) .qct-btn-primary span {
+  color: var(--home-white) !important;
+}
+
+html body #primary .qct-motion-home .qct-btn-primary:hover,
+html body #masthead.site-header[data-site-header] .qct-header-cta:hover {
+  background: var(--home-cherry-hover) !important;
+  border-color: var(--home-cherry-hover) !important;
+}
+
+html body #primary .qct-motion-home .qct-price-result .qct-result-btn[aria-disabled="true"] {
+  background: #5a5148 !important;
+  border-color: #5a5148 !important;
+  color: var(--home-white) !important;
+}
+
+html body #masthead.site-header[data-site-header],
+html body #masthead.site-header[data-site-header] .site-header__inner.container {
+  background: var(--home-cream) !important;
+  border-color: var(--home-line) !important;
+}
+
+html body #masthead.site-header[data-site-header] .qctm-toggle {
+  background: transparent !important;
+  border-color: var(--home-outline) !important;
+  box-shadow: none !important;
+}
+
+html body #masthead.site-header[data-site-header] .qctm-toggle span {
+  background: var(--home-ink) !important;
+}
+
+html body #masthead.site-header[data-site-header] :is(.site-title--logo, .qctm-toggle):focus-visible,
+html body #primary .qct-motion-home .qct-hero :is(a, button, input, select):focus-visible {
+  outline-color: var(--home-cherry-hover) !important;
+}
+
+@media (min-width: 1000px) {
+  html body #masthead.site-header[data-site-header] .primary-menu > li > :is(a, .submenu-toggle),
+  html body #masthead.site-header[data-site-header] .primary-menu > li > .submenu-toggle span,
+  html body #masthead.site-header[data-site-header] .qct-desktop-languages a {
+    color: var(--home-ink) !important;
+  }
+
+  html body #masthead.site-header[data-site-header] .primary-menu > li > .submenu-toggle::after {
+    border-color: var(--home-muted) !important;
+  }
+
+  html body #masthead.site-header[data-site-header] .qct-desktop-languages {
+    background: transparent !important;
+    border-color: var(--home-line) !important;
+  }
+
+  html body #masthead.site-header[data-site-header] .primary-menu > li > :is(a, .submenu-toggle):is(:hover, :focus-visible, [aria-current="page"], [aria-expanded="true"]),
+  html body #masthead.site-header[data-site-header] .qct-desktop-languages a:is(:hover, :focus-visible, [aria-current="page"]) {
+    background: var(--home-tint) !important;
+  }
+
+  html body #masthead.site-header[data-site-header] :is(.primary-menu > li > a, .submenu-toggle, .qct-desktop-languages a):focus-visible {
+    outline-color: var(--home-cherry-hover) !important;
+  }
+}
+
+/* Shared site surfaces. Keep dark media stages and feature consoles self-contained. */
+html body {
+  --paper: var(--home-cream);
+  --ink: var(--home-ink);
+  --warm-surface: var(--home-tint);
+  --text: var(--home-ink);
+  --muted-text: var(--home-muted);
+  --coral: var(--home-cherry);
+  --coral-dark: var(--home-cherry-hover);
+  --qct-color-background: var(--home-cream);
+  --qct-color-text: var(--home-ink);
+  --qct-color-ink: var(--home-ink);
+  --qct-color-muted: var(--home-muted);
+  --qct-color-surface: var(--home-tint);
+  --qct-color-accent: var(--home-cherry);
+  background-color: var(--home-cream);
+  color: var(--home-ink);
+}
+
+html body #page,
+html body #primary,
+html body #primary :is(.qct-work-list, .qct-pricing-list, .qct-contact-page, .qct-brief, .qct-segment-alt, .legal-page, .qct-location, .location-page) {
+  background-color: var(--home-cream) !important;
+}
+
+html body #primary :is(.qct-svc-hero, .qct-segment-hero, .page-hero, .qct-platform-hero, .qct-legal-hero, .qct-blog-hero, .qct-pricing-hero, .qct-work-index, .qct-work-case__hero, .qct-article__hero, .az-page-hero, .az-blog-index-hero, .az-blog-hero, .en-info-hero, .resource__hero, .premium-hero, .marketplace-hero) {
+  --qct-color-muted: var(--home-muted);
+  --qct-color-ink: var(--home-ink);
+  --qct-color-text: var(--home-ink);
+  --qct-ink: var(--home-ink);
+  --qct-muted: var(--home-muted);
+  background: var(--home-cream) !important;
+  border-color: var(--home-line) !important;
+  color: var(--home-ink) !important;
+}
+
+html body #primary .marketplace-hero {
+  box-shadow: 0 0 0 100vmax var(--home-cream);
+}
+
+html body #primary :is(.qct-svc-hero, .qct-segment-hero, .page-hero, .qct-platform-hero, .qct-legal-hero, .qct-blog-hero, .qct-pricing-hero, .qct-work-index, .qct-work-case__hero, .qct-article__hero, .az-page-hero, .az-blog-index-hero, .az-blog-hero, .en-info-hero, .resource__hero, .premium-hero, .marketplace-hero) :is(h1, h1 em, h1 span) {
+  color: var(--home-ink) !important;
+  -webkit-text-fill-color: var(--home-ink) !important;
+  background: none !important;
+}
+
+html body #primary :is(.qct-svc-hero, .qct-segment-hero, .page-hero, .qct-platform-hero, .qct-legal-hero, .qct-blog-hero, .qct-pricing-hero, .qct-work-index, .qct-work-case__hero, .qct-article__hero, .az-page-hero, .az-blog-index-hero, .az-blog-hero, .en-info-hero, .resource__hero, .premium-hero, .marketplace-hero) :is(p, li, .qct-lead, .page-hero__lead, .az-page-lead, .qct-svc-hero__lead, .qct-breadcrumb a, .eyebrow, .qct-section__eyebrow, .qct-eyebrow, .qct-svc-hero__kicker, .qct-work-eyebrow, .marketplace-eyebrow, .qct-text-link, .qct-work-link) {
+  color: var(--home-muted) !important;
+}
+
+html body #primary .qct-work-case .qct-work-case__hero .qct-work-eyebrow,
+html body #primary .qct-location .page-hero .eyebrow,
+html body #primary .qct-work-index .qct-work-eyebrow {
+  color: var(--home-muted) !important;
+  background-color: var(--home-tint) !important;
+  border-color: var(--home-line) !important;
+}
+
+html body #primary :is(.qct-platform-price, .qct-pricing-disclaimer, .qct-pricing-hero-badges span, .marketplace-channel) {
+  background: var(--home-white) !important;
+  color: var(--home-ink) !important;
+  border-color: var(--home-line) !important;
+}
+
+html body #primary :is(.qct-platform-price, .qct-pricing-disclaimer, .qct-pricing-hero-badges) :is(strong, small) {
+  color: var(--home-ink) !important;
+}
+
+html body #primary :is(.qct-btn--primary, .qct-button--primary, .qct-btn-primary, .marketplace-primary, .button--primary, .az-primary, .az-btn-primary) {
+  background: var(--home-cherry) !important;
+  color: var(--home-white) !important;
+  border-color: var(--home-cherry) !important;
+  box-shadow: none !important;
+}
+
+html body #primary :is(.qct-btn--primary, .qct-button--primary, .qct-btn-primary, .marketplace-primary, .button--primary, .az-primary, .az-btn-primary):hover {
+  background: var(--home-cherry-hover) !important;
+  border-color: var(--home-cherry-hover) !important;
+}
+
+html body #primary :is(.qct-svc-hero, .qct-segment-hero, .page-hero, .qct-platform-hero, .qct-pricing-hero, .qct-work-case__hero, .az-page-hero, .en-info-hero, .resource__hero, .premium-hero, .marketplace-hero) :is(.qct-btn--secondary, .qct-button--secondary, .button-secondary, .button--secondary, .marketplace-secondary, .az-secondary, .az-btn-secondary) {
+  color: var(--home-ink) !important;
+  background: transparent !important;
+  border-color: var(--home-outline) !important;
+}
+
+html body #primary :is(.qct-svc-hero, .qct-segment-hero, .page-hero, .qct-platform-hero, .qct-pricing-hero, .qct-work-case__hero, .az-page-hero, .en-info-hero, .resource__hero, .premium-hero, .marketplace-hero) :is(.qct-btn--secondary, .qct-button--secondary, .button-secondary, .button--secondary, .marketplace-secondary, .az-secondary, .az-btn-secondary):hover {
+  background: var(--home-tint) !important;
+}
+
+html body #primary :is(.qct-contact-card, .qct-contact-prompts li, .qct-svc-card, .qct-svc-step, .qct-blog-list__link, .hub__tools, .legal-card, .service-card, .qct-segment-grid article) {
+  background: var(--home-white) !important;
+  color: var(--home-ink) !important;
+  border-color: var(--home-line) !important;
+}
+
+html body #primary :is(.qct-contact-card, .hub__tools) :is(h2, h3, p, .qct-contact-card__item, .eyebrow) {
+  color: var(--home-ink) !important;
+}
+
+html body #primary :is(.qct-contact-card, .qct-svc-card, .qct-svc-step, .qct-blog-list__link):hover {
+  border-color: var(--home-outline) !important;
+}
+
+html body #primary .qct-search-faq {
+  background: var(--home-cream) !important;
+}
+
+html body #primary .qct-search-faq :is(h2, h2 em, summary, p, .qct-section-label) {
+  color: var(--home-ink) !important;
+}
+
+html body #primary .qct-search-faq details {
+  background: var(--home-white) !important;
+  border-color: var(--home-line) !important;
+  color: var(--home-ink) !important;
+}
+
+html body #primary :is(.qct-pathways, .qct-offers) h2 em,
+html body #primary :is(.legal-eyebrow, .marketplace-section .marketplace-eyebrow) {
+  color: var(--home-ink) !important;
+}
+
+html body footer.site-footer--editorial {
+  background: var(--home-ink) !important;
+}
+
+html body footer.site-footer--editorial .qcte-desk {
+  background: #312b25 !important;
+  border-color: #61564a !important;
+}
+
+html body #primary :is(a, button, input, select, textarea):focus-visible {
+  outline-color: var(--home-cherry-hover);
+}
+
+/* Give focus contrast against dark media and closing panels too. */
+html body #primary :is(.qct-close, .qct-system, .qct-image-story, .qct-ecosystem, #qct-project-showcase) :focus-visible {
+  outline-color: var(--home-cream) !important;
+}
