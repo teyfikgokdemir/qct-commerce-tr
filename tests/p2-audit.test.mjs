@@ -791,7 +791,7 @@ test('compact quote builder fits desktop fold and is reachable within one mobile
       for (const select of await calc.locator('select').all()) assert.ok((await select.boundingBox()).height >= 44, path + ': select touch target');
       assert.ok(result.height >= 44, path + ': quote touch target');
       assert.ok(await calc.locator('.qct-external-cost-note').isVisible(), path + ': price exclusions preserved');
-      assert.match(await page.locator('#masthead .site-title img').getAttribute('src'), /horizontal-light\.webp$/);
+      assert.match(await page.locator('#masthead .site-title img').getAttribute('src'), /horizontal-light-cherry-v1\.webp$/);
       const style = (selector, property) => page.locator(selector).first().evaluate((element, name) => getComputedStyle(element)[name], property);
       assert.equal(await style('#masthead', 'backgroundColor'), 'rgb(247, 243, 236)', path + ': cream header');
       assert.equal(await style('.qct-hero', 'backgroundColor'), 'rgb(247, 243, 236)', path + ': cream hero');
