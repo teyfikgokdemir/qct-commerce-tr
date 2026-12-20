@@ -138,3 +138,14 @@ html body #primary .qct-v2 .qct-close .qct-close-grid>*{min-width:0;max-width:10
   html body #primary .qct-v2 :is(.qct-pricing-faq,.qct-close) :is(h2,h2 em){font-size:clamp(1.65rem,7vw,2.25rem)!important;line-height:1.15!important}
   html body #primary .qct-v2 .qct-close .qct-close-grid .qct-btn{box-sizing:border-box;max-width:100%;white-space:normal!important}
 }
+
+/* Never interpolate type or box dimensions through viewport changes. */
+html body #primary :is(h1,h2,h3){transition-property:color,text-shadow!important}
+@media(max-width:760px){
+  html body #primary :is(h1,h2,h3){overflow-wrap:anywhere;max-inline-size:100%}
+  html body #primary :is(.qct-ecommerce-pathways,.service-entry) h2{font-size:clamp(1.5rem,6.4vw,2rem)!important;line-height:1.16!important;white-space:normal!important;overflow-wrap:anywhere!important}
+  html body #primary .qct-ecommerce-pathways .container{width:92%;padding-inline:1rem;box-sizing:border-box}
+}
+@media(prefers-reduced-motion:reduce){
+  html body #primary *,html body #primary *::before,html body #primary *::after{transition-duration:0s!important;transition-delay:0s!important}
+}
