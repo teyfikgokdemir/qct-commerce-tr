@@ -710,7 +710,7 @@ for (const path of ['/pazaryeri-kurulumu/', '/amazon-turkiye-magaza-kurulumu/', 
     assert.equal(await page.locator('.marketplace-channel-track').evaluate(el => getComputedStyle(el).animationName), 'marketplace-marquee');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.locator('[data-qctm-toggle]').click();
-    await page.getByRole('button', { name: /Hizmetler/ }).click();
+    await page.locator('[data-qctm-group-toggle]').and(page.getByRole('button', { name: /Hizmetler/ })).click();
     assert.equal(await page.locator('[data-qctm-group-panel] a[href="/pazaryeri-kurulumu/"]').count(), 1);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     assert.equal(await page.locator('.marketplace-channel-track').evaluate(el => getComputedStyle(el).animationName), 'none');
@@ -1239,4 +1239,27 @@ test('mobile ticker loops, pauses and respects motion settings',async t=>{
   assert.equal(await track.isVisible(),false);
   assert.ok(await page.locator('.qct-proof-line').isVisible());
  }
+});
+
+test('mobile footer groups expand and recover at desktop width', async t=>{
+  for(const path of ['/','/e-ticaret/','/en/','/az/']){
+    const page=await pageFor(t,path,{reducedMotion:'reduce'});
+    const reject=page.locator('[data-cookie-reject]').first();
+    if(await reject.isVisible())await reject.click();
+    const groups=page.locator('#colophon .ti-grid details, #colophon .qcte-grid nav');
+    assert.ok(await groups.count()>=3,path);
+    for(const group of await groups.all()){
+      const link=group.locator('a').first();
+      assert.equal(await link.isVisible(),false,path);
+      await group.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+      await group.locator('summary,button').first().click();
+      assert.ok(await link.isVisible(),path);
+      await assertNoHorizontalOverflow(page,path);
+    }
+    await page.waitForSelector('html[data-footer-visible]');
+    assert.equal(await page.locator('.qct-whatsapp').first().isVisible(),false);
+    await page.setViewportSize({width:1366,height:900});
+    await page.waitForSelector('#colophon .qcte-grid button',{state:'detached'});
+    for(const group of await groups.all())assert.ok(await group.locator('a').first().isVisible(),path);
+  }
 });

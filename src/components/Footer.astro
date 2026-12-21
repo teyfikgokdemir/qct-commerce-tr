@@ -630,7 +630,68 @@ const contactHref = isAzerbaijani ? '/az/elaqe/' : isEnglish ? '/en/contact/' : 
   @media(max-width: 320px) {
     .qcte-grid { grid-template-columns: minmax(0, 1fr); }
   }
+  @media(max-width:650px){
+    #colophon .qcte-grid{grid-template-columns:minmax(0,1fr);gap:0}
+    #colophon .qcte-rule{margin:1.6rem 0 0}
+    #colophon .qcte-grid nav{width:100%;gap:0;border-bottom:1px solid #ffffff20}
+    #colophon .qcte-grid nav h3{width:100%;margin:0!important}
+    #colophon .qcte-grid nav h3 :global(button),#colophon .ti-grid summary{
+      display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;
+      line-height:1.4;font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.08em;
+      color:#ffaab4;background:none;border:none;padding:0;cursor:pointer;text-transform:uppercase;text-align:left
+    }
+    #colophon .qcte-grid nav h3 :global(button)::after,#colophon .ti-grid summary::after{
+      content:'+';display:grid;place-items:center;width:26px;height:26px;border-radius:50%;
+      background:#ffffff09;border:1px solid #ffffff22;color:#fff;font:400 18px/1 system-ui
+    }
+    #colophon .qcte-grid nav h3 :global(button[aria-expanded=true])::after,#colophon .ti-grid details[open] summary::after{content:'−'}
+    #colophon .qcte-grid nav[data-folded] > a{display:none!important}
+    #colophon .qcte-grid nav > a,#colophon .ti-grid details a{display:flex!important;align-items:center;min-height:44px;width:100%;font-size:14px!important}
+    #colophon .qcte-grid nav > a:last-child,#colophon .ti-grid details a:last-child{margin-bottom:12px}
+    #colophon .qcte-contact{width:100%;margin-top:26px;align-items:center;text-align:center}
+    #colophon .qcte-contact__card{max-width:none;width:100%;box-sizing:border-box;padding:14px 6px;align-items:center}
+    #colophon .qcte-contact__value{overflow-wrap:anywhere}
+    #colophon .qcte-utility,#colophon .qcte-bottom{align-items:center;justify-content:center;text-align:center}
+    #colophon .qcte-utility__links,#colophon .qcte-bottom__legal{justify-content:center}
+    :global(html[data-footer-visible] body .qct-whatsapp){display:none!important}
+  }
   @media(prefers-reduced-motion:reduce) {
     .qcte-desk__button, .qcte-col a { transition: none; }
   }
 </style>
+
+<script>
+  const footer = document.querySelector('#colophon');
+  if (footer) {
+    const mobileFooter = matchMedia('(max-width:650px)');
+    const groups = footer.querySelectorAll<HTMLElement>('.qcte-grid nav.qcte-col');
+    const updateFooter = () => {
+      for (const details of footer.querySelectorAll<HTMLDetailsElement>('.ti-grid details')) {
+        details.open = !mobileFooter.matches;
+      }
+      groups.forEach(group => {
+        const title = group.querySelector('h3');
+        if (!title) return;
+        const label = title.textContent || '';
+        group.removeAttribute('data-folded');
+        title.textContent = label;
+        if (!mobileFooter.matches) return;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label;
+        group.setAttribute('data-folded','');
+        button.setAttribute('aria-expanded','false');
+        button.addEventListener('click', () => {
+          const folded = group.toggleAttribute('data-folded');
+          button.setAttribute('aria-expanded',String(!folded));
+        });
+        title.replaceChildren(button);
+      });
+    };
+    updateFooter();
+    mobileFooter.addEventListener('change',updateFooter);
+    new IntersectionObserver(([entry])=>{
+      document.documentElement.toggleAttribute('data-footer-visible',entry.isIntersecting);
+    }).observe(footer);
+  }
+</script>
