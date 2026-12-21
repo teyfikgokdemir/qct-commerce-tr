@@ -31,6 +31,7 @@ test('visual inventory',async()=>{
  return out.slice(0,4);
  });
  if(errors.length)flags.push([path,errors]);
+ if(path==='/en/')console.log('HERO',width,(await page.locator('.qct-system-heading').screenshot({type:'jpeg',scale:'css',timeout:5000})).toString('base64'));
  const pic=await page.screenshot({fullPage:true,type:'jpeg',quality:68,timeout:12000});
  const w=width===390?44:92;
  const input=await sharp(pic).resize(w,310,{fit:'contain',position:'top',background:'#626262'}).jpeg().toBuffer();
