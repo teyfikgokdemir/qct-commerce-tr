@@ -1,4 +1,5 @@
 ---
+import HeroBenefits from "./HeroBenefits.astro";
 import CommerceExperience from "./CommerceExperience.astro";
 import CommerceComparison from "./CommerceComparison.astro";
 import { whatsappBase, whatsappHref, whatsappSource } from '../lib/whatsapp-source.mjs';
@@ -45,11 +46,7 @@ const platforms = [
           <a class="qct-btn qct-btn-primary" href="/iletisim/">Projenizi Başlatın <span>→</span></a>
           <a class="qct-text-link" href="#fiyat-hesapla">Fiyatınızı Hesaplayın</a>
         </div>
-        <div class="qct-proof-line">
-          <span>Şeffaf fiyatlandırma</span>
-          <span>Kurulum + geliştirme</span>
-          <span>Mobil uyumlu web tasarım</span>
-        </div>
+        <HeroBenefits items={["Şeffaf fiyatlandırma","Kurulum + geliştirme","Mobil uyumlu web tasarım"]} />
         <CommerceExperience lang="tr" mode="hero" />
       </div>
 

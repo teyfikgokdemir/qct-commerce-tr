@@ -1196,3 +1196,47 @@ test('menu illustrations load in three languages and audience cards balance',asy
   }
  }
 });
+
+test('mobile hero benefits form one equal row without clipped labels',async t=>{
+  for(const route of ['/','/en/','/az/']){
+    const page=await pageFor(t,route,{reducedMotion:'reduce'});
+    for(const width of [320,360,390,430,760]){
+      await page.setViewportSize({width,height:844});
+      const cells=await page.locator('.qct-hero-copy > .qct-proof-line > span').evaluateAll(async els=>{
+        await document.fonts.ready;
+        return els.map(el=>{
+          const {top,width}=el.getBoundingClientRect();
+          return {top,width,overflow:el.scrollWidth-el.clientWidth,icon:getComputedStyle(el,'::before').backgroundImage};
+        });
+      });
+      assert.equal(cells.length,3);
+      assert.ok(cells.every(c=>c.top===cells[0].top && Math.abs(c.width-cells[0].width)<1 && c.overflow<=1 && c.icon.includes('svg')),route+' '+width+JSON.stringify(cells.map(({top,width,overflow})=>[top,width,overflow])));
+    }
+  }
+});
+
+test('mobile ticker loops, pauses and respects motion settings',async t=>{
+ for(const path of ['/','/en/','/az/']){
+  const page=await pageFor(t,path,{reducedMotion:'no-preference'});
+  const track=page.locator('.ticker-track');
+  for(const width of [320,390,760]){
+   await page.setViewportSize({width,height:850});
+   assert.ok(await track.isVisible(),path);
+   assert.equal(await page.locator('.qct-proof-line').isVisible(),false);
+   const state=await track.evaluate(async el=>{
+    await document.fonts.ready;
+    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+    return [el.getAnimations().length,el.scrollWidth,el.parentElement.clientWidth,document.documentElement.scrollWidth,innerWidth,getComputedStyle(el).animationName];
+   });
+   assert.ok(state[0]>0 && state[1]*2/3>=state[2] && state[3]<=state[4]+1,path+' '+state.join(' '));
+  }
+  assert.equal(await page.locator('.hero-ticker :is(input,button)').count(),0);
+  await page.locator('.hero-ticker').hover();
+  await page.mouse.down();
+  assert.equal(await track.evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
+  await page.mouse.up();
+  await page.setViewportSize({width:1366,height:850});
+  assert.equal(await track.isVisible(),false);
+  assert.ok(await page.locator('.qct-proof-line').isVisible());
+ }
+});
