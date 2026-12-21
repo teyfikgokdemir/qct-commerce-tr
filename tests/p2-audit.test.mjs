@@ -1170,3 +1170,27 @@ test('website estimate controls stay within the mobile viewport',async t=>{
     assert.ok(await page.locator('.calc__form select').first().evaluate(el=>el.getBoundingClientRect().right<=innerWidth));
   }
 });
+
+test('menu illustrations load in three languages and audience cards balance',async t=>{
+ const page=await pageFor(t,'/e-ticaret/',{viewport:{width:1536,height:940},reducedMotion:'reduce'});
+ const cards=page.locator('.qct-svc-grid:has(>:nth-child(5):last-child)').first();
+ const boxes=await cards.locator(':scope > *').evaluateAll(els=>els.map(e=>e.getBoundingClientRect().toJSON()));
+ assert.equal(boxes.length,5);
+ assert.equal(boxes[2].top,boxes[0].top);
+ assert.ok(boxes[3].top>boxes[0].top && boxes[4].top===boxes[3].top);
+ assert.ok(Math.abs(boxes[4].right-boxes[2].right)<2 && boxes[3].width>boxes[0].width);
+ for(const path of ["/yeni-nesil-web-altyapisi/","/en/next-generation-web-foundation/","/az/yeni-nesil-veb-infrastrukturu/","/hizmetler/","/en/services/","/az/xidmetler/","/e-ticaret/","/en/ecommerce/","/az/e-ticaret/","/pazaryeri-kurulumu/","/en/marketplace-setup/","/az/pazaryeri-qurulmasi/","/amazon-turkiye-magaza-kurulumu/","/en/amazon-turkiye-store-setup/","/az/amazon-turkiye-magaza-qurulmasi/","/amazon-amerika-magaza-kurulumu/","/en/amazon-us-store-setup/","/az/amazon-amerika-magaza-qurulmasi/","/shopify-magaza-kurulumu/","/en/shopify-store-setup/","/az/shopify-magaza-qurulmasi/","/ikas-magaza-kurulumu/","/en/ikas-store-setup/","/az/ikas-magaza-qurulmasi/","/web-tasarim/","/en/web-design/","/az/veb-dizayn/","/whatsapp-satis/","/en/whatsapp-sales/","/az/whatsapp-satis/","/seo-geo/","/en/search-visibility/","/az/seo-geo/","/meta-reklamlari/","/en/meta-ads/","/az/meta-reklamlari/","/yapay-zeka-otomasyonlari/","/en/ai-automation/","/az/ai-avtomatlasdirma/","/ureticiler/","/en/manufacturers/","/az/istehsalcilar/","/ihracatcilar/","/en/exporters/","/az/ixracatcilar/","/distributor-b2b/","/en/distributors-b2b/","/az/distributor-b2b/","/e-ticaret-markalari/","/en/ecommerce-brands/","/az/e-ticaret-brendleri/"]){
+  await page.goto(new URL(path,page.url()).href,{waitUntil:'domcontentloaded'});
+  for(const width of [1536,390]){
+   await page.setViewportSize({width,height:900});
+   const result=await page.evaluate(async()=>{
+    const hero=document.querySelector('main h1').closest('.qct-svc-hero,.az-page-hero,.page-hero,.premium-hero,.marketplace-hero,.qct-platform-hero,.qct-segment-hero');
+    const src=getComputedStyle(hero).backgroundImage.match(/url\("([^"]+atlas[^"]+)"\)/)?.[1];
+    if(!src)return false;
+    const img=new Image();img.src=src;await img.decode();
+    return document.documentElement.scrollWidth<=innerWidth+1;
+   });
+   assert.ok(result,path+' '+width);
+  }
+ }
+});

@@ -161,3 +161,53 @@ html body #primary .qct-article h1{
     font-size:clamp(1.45rem,6vw,1.9rem)!important;line-height:1.17!important;text-wrap:balance
   }
 }
+
+/* Keep the launch label attached to the story. */
+html body #primary .qct-edge .qct-edge-story .qct-edge-topline{width:fit-content;margin:0 0 1rem;padding:0;border:0;background:none!important}
+html body #primary .qct-edge .qct-edge-story .qct-edge-topline .qct-section-label{display:flex;align-items:center;gap:.8rem;width:fit-content!important;padding:0!important;margin:0!important;background:none!important}
+html body #primary .qct-edge .qct-edge-story .qct-edge-topline .qct-section-label::before{content:"";width:2rem;height:1px;background:currentColor}
+@media(min-width:640px){
+ html body[data-route="/e-ticaret/"] #primary .qct-svc-grid:has(>:nth-child(5):last-child){--cols:2;grid-auto-rows:auto}
+ html body[data-route="/e-ticaret/"] #primary .qct-svc-grid:has(>:nth-child(5):last-child)>:last-child{grid-column:span 2}
+}
+@media(min-width:1024px){
+ html body[data-route="/e-ticaret/"] #primary .qct-svc-grid:has(>:nth-child(5):last-child){--cols:6}
+ html body[data-route="/e-ticaret/"] #primary .qct-svc-grid:has(>:nth-child(5):last-child)>*{grid-column:span 2}
+ html body[data-route="/e-ticaret/"] #primary .qct-svc-grid:has(>:nth-child(5):last-child)>:nth-child(n+4){grid-column:span 3}
+}
+html body[data-route="/e-ticaret/"] #primary .qct-svc-grid:has(>:nth-child(5):last-child) h3{font-size:clamp(1.1rem,1.35vw,1.35rem)!important;text-wrap:balance}
+html body[data-route="/e-ticaret/"] #primary .qct-svc-grid:has(>:nth-child(5):last-child) p{text-wrap:pretty}
+
+/* Edge illustrations leave the centre clear for localised copy. */
+body:is([data-route="/yeni-nesil-web-altyapisi/"],[data-route="/en/next-generation-web-foundation/"],[data-route="/az/yeni-nesil-veb-infrastrukturu/"]){--scene:url('/images/atlas/edge.svg')}
+body:is([data-route="/hizmetler/"],[data-route="/en/services/"],[data-route="/az/xidmetler/"]){--scene:url('/images/atlas/services.svg')}
+body:is([data-route="/e-ticaret/"],[data-route="/en/ecommerce/"],[data-route="/az/e-ticaret/"]){--scene:url('/images/atlas/cart.svg')}
+body:is([data-route="/pazaryeri-kurulumu/"],[data-route="/en/marketplace-setup/"],[data-route="/az/pazaryeri-qurulmasi/"]){--scene:url('/images/atlas/market.svg')}
+body:is([data-route="/amazon-turkiye-magaza-kurulumu/"],[data-route="/en/amazon-turkiye-store-setup/"],[data-route="/az/amazon-turkiye-magaza-qurulmasi/"]){--scene:url('/images/atlas/istanbul.svg')}
+body:is([data-route="/amazon-amerika-magaza-kurulumu/"],[data-route="/en/amazon-us-store-setup/"],[data-route="/az/amazon-amerika-magaza-qurulmasi/"]){--scene:url('/images/atlas/usa.svg')}
+body:is([data-route="/shopify-magaza-kurulumu/"],[data-route="/en/shopify-store-setup/"],[data-route="/az/shopify-magaza-qurulmasi/"]){--scene:url('/images/atlas/shop.svg')}
+body:is([data-route="/ikas-magaza-kurulumu/"],[data-route="/en/ikas-store-setup/"],[data-route="/az/ikas-magaza-qurulmasi/"]){--scene:url('/images/atlas/inventory.svg')}
+body:is([data-route="/web-tasarim/"],[data-route="/en/web-design/"],[data-route="/az/veb-dizayn/"]){--scene:url('/images/atlas/design.svg')}
+body:is([data-route="/whatsapp-satis/"],[data-route="/en/whatsapp-sales/"],[data-route="/az/whatsapp-satis/"]){--scene:url('/images/atlas/chat.svg')}
+body:is([data-route="/seo-geo/"],[data-route="/en/search-visibility/"],[data-route="/az/seo-geo/"]){--scene:url('/images/atlas/search.svg')}
+body:is([data-route="/meta-reklamlari/"],[data-route="/en/meta-ads/"],[data-route="/az/meta-reklamlari/"]){--scene:url('/images/atlas/ads.svg')}
+body:is([data-route="/yapay-zeka-otomasyonlari/"],[data-route="/en/ai-automation/"],[data-route="/az/ai-avtomatlasdirma/"]){--scene:url('/images/atlas/ai.svg')}
+body:is([data-route="/ureticiler/"],[data-route="/en/manufacturers/"],[data-route="/az/istehsalcilar/"]){--scene:url('/images/atlas/factory.svg')}
+body:is([data-route="/ihracatcilar/"],[data-route="/en/exporters/"],[data-route="/az/ixracatcilar/"]){--scene:url('/images/atlas/export.svg')}
+body:is([data-route="/distributor-b2b/"],[data-route="/en/distributors-b2b/"],[data-route="/az/distributor-b2b/"]){--scene:url('/images/atlas/distribution.svg')}
+body:is([data-route="/e-ticaret-markalari/"],[data-route="/en/ecommerce-brands/"],[data-route="/az/e-ticaret-brendleri/"]){--scene:url('/images/atlas/brand.svg')}
+html body[data-route]:is([data-route="/yeni-nesil-web-altyapisi/"],[data-route="/en/next-generation-web-foundation/"],[data-route="/az/yeni-nesil-veb-infrastrukturu/"],[data-route="/hizmetler/"],[data-route="/en/services/"],[data-route="/az/xidmetler/"],[data-route="/e-ticaret/"],[data-route="/en/ecommerce/"],[data-route="/az/e-ticaret/"],[data-route="/pazaryeri-kurulumu/"],[data-route="/en/marketplace-setup/"],[data-route="/az/pazaryeri-qurulmasi/"],[data-route="/amazon-turkiye-magaza-kurulumu/"],[data-route="/en/amazon-turkiye-store-setup/"],[data-route="/az/amazon-turkiye-magaza-qurulmasi/"],[data-route="/amazon-amerika-magaza-kurulumu/"],[data-route="/en/amazon-us-store-setup/"],[data-route="/az/amazon-amerika-magaza-qurulmasi/"],[data-route="/shopify-magaza-kurulumu/"],[data-route="/en/shopify-store-setup/"],[data-route="/az/shopify-magaza-qurulmasi/"],[data-route="/ikas-magaza-kurulumu/"],[data-route="/en/ikas-store-setup/"],[data-route="/az/ikas-magaza-qurulmasi/"],[data-route="/web-tasarim/"],[data-route="/en/web-design/"],[data-route="/az/veb-dizayn/"],[data-route="/whatsapp-satis/"],[data-route="/en/whatsapp-sales/"],[data-route="/az/whatsapp-satis/"],[data-route="/seo-geo/"],[data-route="/en/search-visibility/"],[data-route="/az/seo-geo/"],[data-route="/meta-reklamlari/"],[data-route="/en/meta-ads/"],[data-route="/az/meta-reklamlari/"],[data-route="/yapay-zeka-otomasyonlari/"],[data-route="/en/ai-automation/"],[data-route="/az/ai-avtomatlasdirma/"],[data-route="/ureticiler/"],[data-route="/en/manufacturers/"],[data-route="/az/istehsalcilar/"],[data-route="/ihracatcilar/"],[data-route="/en/exporters/"],[data-route="/az/ixracatcilar/"],[data-route="/distributor-b2b/"],[data-route="/en/distributors-b2b/"],[data-route="/az/distributor-b2b/"],[data-route="/e-ticaret-markalari/"],[data-route="/en/ecommerce-brands/"],[data-route="/az/e-ticaret-brendleri/"]) #primary.site-main :is(.qct-svc-hero,.az-page-hero,.page-hero,.premium-hero,.marketplace-hero,.qct-platform-hero,.qct-segment-hero):has(h1){
+ background-image:linear-gradient(90deg,#f7f3ec33,#f7f3ecf5 20%,#f7f3ec 50%,#f7f3ecf5 80%,#f7f3ec33),var(--scene),radial-gradient(ellipse at left bottom,#eac5c5,transparent 44%)!important;
+ background-size:100% 100%,21% auto,100% 100%!important;
+ background-position:center,right -2vw center,center!important;
+ background-repeat:no-repeat!important;
+}
+
+@media(max-width:760px){
+ html body[data-route]:is([data-route="/yeni-nesil-web-altyapisi/"],[data-route="/en/next-generation-web-foundation/"],[data-route="/az/yeni-nesil-veb-infrastrukturu/"],[data-route="/hizmetler/"],[data-route="/en/services/"],[data-route="/az/xidmetler/"],[data-route="/e-ticaret/"],[data-route="/en/ecommerce/"],[data-route="/az/e-ticaret/"],[data-route="/pazaryeri-kurulumu/"],[data-route="/en/marketplace-setup/"],[data-route="/az/pazaryeri-qurulmasi/"],[data-route="/amazon-turkiye-magaza-kurulumu/"],[data-route="/en/amazon-turkiye-store-setup/"],[data-route="/az/amazon-turkiye-magaza-qurulmasi/"],[data-route="/amazon-amerika-magaza-kurulumu/"],[data-route="/en/amazon-us-store-setup/"],[data-route="/az/amazon-amerika-magaza-qurulmasi/"],[data-route="/shopify-magaza-kurulumu/"],[data-route="/en/shopify-store-setup/"],[data-route="/az/shopify-magaza-qurulmasi/"],[data-route="/ikas-magaza-kurulumu/"],[data-route="/en/ikas-store-setup/"],[data-route="/az/ikas-magaza-qurulmasi/"],[data-route="/web-tasarim/"],[data-route="/en/web-design/"],[data-route="/az/veb-dizayn/"],[data-route="/whatsapp-satis/"],[data-route="/en/whatsapp-sales/"],[data-route="/az/whatsapp-satis/"],[data-route="/seo-geo/"],[data-route="/en/search-visibility/"],[data-route="/az/seo-geo/"],[data-route="/meta-reklamlari/"],[data-route="/en/meta-ads/"],[data-route="/az/meta-reklamlari/"],[data-route="/yapay-zeka-otomasyonlari/"],[data-route="/en/ai-automation/"],[data-route="/az/ai-avtomatlasdirma/"],[data-route="/ureticiler/"],[data-route="/en/manufacturers/"],[data-route="/az/istehsalcilar/"],[data-route="/ihracatcilar/"],[data-route="/en/exporters/"],[data-route="/az/ixracatcilar/"],[data-route="/distributor-b2b/"],[data-route="/en/distributors-b2b/"],[data-route="/az/distributor-b2b/"],[data-route="/e-ticaret-markalari/"],[data-route="/en/ecommerce-brands/"],[data-route="/az/e-ticaret-brendleri/"]) #primary.site-main :is(.qct-svc-hero,.az-page-hero,.page-hero,.premium-hero,.marketplace-hero,.qct-platform-hero,.qct-segment-hero):has(h1){
+  padding-top:112px!important;
+  background-image:var(--scene),linear-gradient(#f6eae5,#f7f3ec 45%)!important;
+  background-position:center 0,center!important;
+  background-size:86px auto,cover!important;
+ }
+}
