@@ -659,7 +659,8 @@ const desktopLanguageLabel = isAzerbaijani ? 'Dil seçimi' : isEnglish ? 'Langua
     </nav>
     <div class="qct-desktop-right">
       <nav class="qct-desktop-languages" aria-label={desktopLanguageLabel}>
-        {desktopLanguageLinks.map(([code, href, locale]) => (
+        {!hasPublishedLocaleEquivalent && <span lang="tr" title="Bu içerik yalnızca Türkçe yayımlandı.">Yalnızca TR</span>}
+        {desktopLanguageLinks.filter(([,href]) => href).map(([code, href, locale]) => (
           <a href={href} hreflang={locale} lang={locale}>{code}</a>
         ))}
       </nav>

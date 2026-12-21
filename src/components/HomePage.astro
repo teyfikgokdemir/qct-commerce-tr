@@ -36,8 +36,8 @@ const faqItems = isEnglish ? [
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  '@id': 'https://qctcommerce.com/#faq',
-  url: 'https://qctcommerce.com/',
+  '@id': new URL('#faq', 'https://qctcommerce.com' + Astro.url.pathname).href,
+  url: new URL(Astro.url.pathname,'https://qctcommerce.com').href,
   inLanguage: isEnglish ? 'en-US' : 'tr-TR',
   mainEntity: faqItems.map((item) => ({
     '@type': 'Question',
@@ -49,6 +49,6 @@ const faqSchema = {
 <BaseLayout title={seo.title} description={seo.description} image="/og-commerce-1200x630.jpg" imageWidth={1200} imageHeight={630} lang={lang} isHome={true} includeWorkStyles={false} alternates={alternates}>
   <script slot="schema" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <Header slot="header" lang={lang} />
-  {isEnglish ? <QctCommerceV2En /> : <QctCommerceV2 />}
+  {isEnglish ? <QctCommerceV2En faqItems={faqItems} /> : <QctCommerceV2 faqItems={faqItems} />}
   <Footer slot="footer" lang={lang} />
 </BaseLayout>

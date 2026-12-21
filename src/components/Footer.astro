@@ -214,64 +214,6 @@ const editorial = isAzerbaijani ? {
 const contactHref = isAzerbaijani ? '/az/elaqe/' : isEnglish ? '/en/contact/' : '/iletisim/';
 
 ---
-{lang === 'tr' && Astro.url.pathname === '/' ? (
-<footer id="colophon" class="ti-foot">
-  <div class="ti-grid">
-    <div>
-      <a href="/" aria-label={homeLabel}><img src="/images/qct-commerce-horizontal-dark-cherry-v1.webp" width="1574" height="310" alt="QCT Commerce" loading="lazy" /></a>
-      <a href="mailto:info@qctcommerce.com">info@qctcommerce.com</a>
-      <a href={whatsappHref(lang)}>+90 532 622 63 36</a>
-      <div class="ti-tag">{editorial.tag}</div>
-    </div>
-    {[
-      {title:editorial.services, links:serviceLinks},
-      {title:editorial.audiences, links:audienceLinks},
-      {title:editorial.company, links:editorialCompanyLinks},
-      {title:editorial.resources, links:resourceLinks}
-    ].map(({title,links}) => (
-      <details open>
-        <summary>{title}</summary>
-        {links.map(([label, href]) => <a href={href}>{label}</a>)}
-      </details>
-    ))}
-  </div>
-  <details class="ti-regions">
-    <summary>Hizmet bölgeleri</summary>
-  <a href="/lokasyon/istanbul/">İstanbul</a>
-  <a href="/lokasyon/ankara/">Ankara</a>
-  <a href="/lokasyon/izmir/">İzmir</a>
-  <a href="/lokasyon/bursa/">Bursa</a>
-  <a href="/lokasyon/antalya/">Antalya</a>
-  <a href="/lokasyon/gaziantep/">Gaziantep</a>
-  <a href="/lokasyon/kocaeli/">Kocaeli</a>
-  <a href="/lokasyon/adana/">Adana</a>
-  <a href="/lokasyon/kayseri/">Kayseri</a>
-  <a href="/lokasyon/konya/">Konya</a>
-  <a href="/lokasyon/denizli/">Denizli</a>
-  <a href="/lokasyon/mersin/">Mersin</a>
-  <a href="/lokasyon/eskisehir/">Eskişehir</a>
-  <a href="/lokasyon/samsun/">Samsun</a>
-  <a href="/lokasyon/sakarya/">Sakarya</a>
-  <a href="/lokasyon/almanya/">Almanya</a>
-  <a href="/lokasyon/ingiltere/">İngiltere</a>
-  <a href="/lokasyon/azerbaycan/">Azerbaycan</a>
-  <a href="/lokasyon/dubai/">Dubai</a>
-
-  </details>
-  <div class="ti-legal">
-    <span>© 2026 QCT Commerce</span>
-    {legalLinks.map(([label, href]) => <a href={href}>{label}</a>)}
-  </div>
-  <script is:inline>
-    (() => {
-      const media = matchMedia('(max-width:650px)');
-      const sync = () => document.querySelectorAll('.ti-grid details').forEach(item => item.open = !media.matches);
-      sync();
-      media.addEventListener('change',sync);
-    })();
-  </script>
-</footer>
-) : (
 <footer id="colophon" class="site-footer site-footer--editorial">
   <div class="container qcte-editorial">
     <div class="qcte-editorial__lead">
@@ -390,37 +332,8 @@ const contactHref = isAzerbaijani ? '/az/elaqe/' : isEnglish ? '/en/contact/' : 
 </nav>
   )}
 </footer>
-)}
 
 <style>
-  .ti-foot{background:#090d14;color:#f5f7fa;padding:0 max(7%,calc((100% - 1230px)/2));font-size:14px;line-height:1.45}
-  .ti-foot a{color:#b4bfd0;text-decoration:none}
-  .ti-foot a:hover,.ti-foot summary:hover{color:#71b3ff}
-  .ti-grid{display:grid;grid-template-columns:1.4fr 1.25fr 1.1fr 1fr .85fr;gap:25px;padding:50px 0}
-  .ti-grid img{width:184px;height:auto;margin-bottom:18px}
-  .ti-grid a{display:block;width:fit-content;margin-bottom:11px;font-size:13px}
-  .ti-tag{color:#81bbff;font:700 10px monospace;border:1px solid #ffffff21;border-radius:22px;padding:10px;width:fit-content;margin:18px 0}
-  .ti-foot summary{cursor:pointer;font-weight:700;list-style:none}
-  .ti-foot summary::-webkit-details-marker{display:none}
-  .ti-grid summary{margin-bottom:20px}
-  .ti-regions,.ti-legal{border-top:1px solid #ffffff22;padding:20px 0;color:#b4bfd0;font-size:12px}
-  .ti-regions summary:after{content:'+';float:right}
-  .ti-foot details[open] summary:after{content:'−';float:right}
-  .ti-regions a{display:inline-block;margin:14px 20px 0 0}
-  .ti-legal{display:flex;gap:18px;flex-wrap:wrap}
-  .ti-legal span{margin-right:auto}
-  @media(max-width:1050px){.ti-grid{grid-template-columns:1fr 1fr}.ti-grid>div{grid-column:1/-1}}
-  @media(max-width:650px){
-    .ti-foot{padding:0 5.5% 55px}
-    .ti-grid{display:block;padding:26px 0 0}
-    .ti-grid details{border-top:1px solid #ffffff22}
-    .ti-foot summary{font-size:13px;margin:0;padding:15px 0}
-    .ti-grid summary:after{content:'+';float:right}
-    .ti-regions{padding:0}
-    .ti-legal{gap:12px 16px;font-size:11px}
-    .ti-legal span{width:100%}
-  }
-
   .site-footer--editorial {
     background: #090d16 !important;
     color: #f8fafc;

@@ -129,9 +129,9 @@ test('premium infrastructure is discoverable in every service index and gets a s
     const page = await pageFor(t, path);
     assert.equal(await page.locator('.qct-edge').count(), 1, `Missing QCT EDGE launch section on ${path}`);
     assert.equal(await page.locator(`.qct-edge a[href="${href}"]`).count(), 1, `Missing QCT EDGE service link on ${path}`);
-    assert.equal(await page.locator('.qct-edge').getByText('PERFORMANCE', { exact: true }).count(), 1);
-    assert.equal(await page.locator('.qct-edge').getByText('VISIBILITY', { exact: true }).count(), 1);
-    assert.equal(await page.locator('.qct-edge').getByText('COMMERCE', { exact: true }).count(), 1);
+    assert.equal(await page.locator('.qct-edge').getByText(path === '/en/' ? 'PERFORMANCE' : 'Performans', { exact: true }).count(), 1);
+    assert.equal(await page.locator('.qct-edge').getByText(path === '/en/' ? 'VISIBILITY' : 'Görünürlük', { exact: true }).count(), 1);
+    assert.equal(await page.locator('.qct-edge').getByText(path === '/en/' ? 'COMMERCE' : path === '/az/' ? 'Ticarət' : 'Ticaret', { exact: true }).count(), 1);
     assert.equal(await page.locator('.qct-edge').getByText(/34[.,]900/).count(), 0, `Unapproved price claim on ${path}`);
     await page.locator(serviceSelector).selectOption('premium-infrastructure');
     assert.equal(await page.locator(totalSelector).textContent(), expectedTotal);

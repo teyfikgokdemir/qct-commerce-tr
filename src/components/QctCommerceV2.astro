@@ -1,4 +1,5 @@
 ---
+const { faqItems } = Astro.props;
 import HeroBenefits from "./HeroBenefits.astro";
 import CommerceExperience from "./CommerceExperience.astro";
 import CommerceComparison from "./CommerceComparison.astro";
@@ -213,7 +214,7 @@ const platforms = [
         </div>
       </div>
     </div>
-    <div class="qct-edge-benefits" aria-label="QCT EDGE değerleri"><article><b>PERFORMANCE</b><span>Hızlı ve mobil öncelikli deneyim</span></article><article><b>VISIBILITY</b><span>Sürekli SEO, GEO, AEO ve AIO gelişimi</span></article><article><b>COMMERCE</b><span>Talep ve dönüşüm yollarıyla uyumlu yapı</span></article></div>
+    <div class="qct-edge-benefits" aria-label="QCT EDGE değerleri"><article><b>Performans</b><span>Hızlı ve mobil öncelikli deneyim</span></article><article><b>Görünürlük</b><span>Sürekli SEO, GEO, AEO ve AIO gelişimi</span></article><article><b>Ticaret</b><span>Talep ve dönüşüm yollarıyla uyumlu yapı</span></article></div>
   </div>
 </section>
   <section class="qct-pathways">
@@ -316,7 +317,7 @@ const platforms = [
   </section>
 
 
-  <section class="qct-search-faq">
+  <section class="qct-search-faq" id="faq">
     <div class="qct-shell">
       <div class="qct-section-head">
         <div>
@@ -326,22 +327,7 @@ const platforms = [
         <p>Web sitesi sahiplerinin Google ve yapay zekâ aramalarında en sık sorduğu soruları teknik jargon yerine uygulanabilir cevaplarla ele alıyoruz.</p>
       </div>
       <div class="qct-faq-grid">
-        <details>
-          <summary>Google’da nasıl çıkarım?</summary>
-          <p>Önce sitenin taranabilir ve indekslenebilir olması gerekir. Ardından doğru hizmet ve ürün sayfaları, arama niyetine uygun içerik, teknik SEO, iç bağlantılar, yapılandırılmış veri ve güven sinyalleri birlikte çalışır. QCT Commerce önce mevcut durumu analiz eder, sonra en yüksek etkili düzeltmeleri önceliklendirir.</p>
-        </details>
-        <details>
-          <summary>ChatGPT’de firmam nasıl görünür?</summary>
-          <p>Tek bir ayar veya garanti yoktur. Marka ve hizmet bilgilerinin açık, doğrulanabilir ve tutarlı olması; özgün içerik, güçlü entity sinyalleri, kaynak niteliğinde sayfalar ve teknik erişilebilirlik önemlidir. GEO, AEO ve AI görünürlük çalışmaları bu yapıyı güçlendirmeyi hedefler.</p>
-        </details>
-        <details>
-          <summary>SEO yaptırmak istiyorum. Nereden başlamalıyım?</summary>
-          <p>İlk adım paket satın almak değil, mevcut sitenin teknik durumunu, hangi sorgularda görünmek istediğinizi ve ticari hedefinizi belirlemektir. Site analizi sonrası teknik SEO, içerik, hız, sayfa mimarisi ve görünürlük çalışmalarından gerçekten gerekenler seçilir.</p>
-        </details>
-        <details>
-          <summary>Web sitem neden Google’da çıkmıyor?</summary>
-          <p>İndeksleme sorunları, zayıf içerik, yanlış sayfa yapısı, düşük teknik kalite, yetersiz iç bağlantı, yeni alan adı veya yüksek rekabet bunun nedeni olabilir. Search Console, sitemap, robots, canonical, performans ve içerik eşleşmesi birlikte kontrol edilmeden tek bir neden söylemek doğru olmaz.</p>
-        </details>
+        {faqItems.map(({q,a}) => <details><summary>{q}</summary><p>{a}</p></details>)}
       </div>
     </div>
   </section>

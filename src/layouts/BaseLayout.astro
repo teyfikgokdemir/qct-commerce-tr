@@ -140,7 +140,7 @@ const knowsAbout = ['E-commerce architecture','Web design and website improvemen
 
 const organizationSchema = {
   '@type': 'Organization', '@id': organizationId, name: 'QCT Commerce', url: SITE_URL,
-  logo: { '@type': 'ImageObject', '@id': `${organizationId}/logo`, url: new URL('/images/qct-commerce-primary-dark.webp', SITE_URL).toString(), contentUrl: new URL('/images/qct-commerce-primary-dark.webp', SITE_URL).toString(), width: 940, height: 490, caption: 'QCT Commerce' },
+  logo: { '@type': 'ImageObject', '@id': `${organizationId}/logo`, url: new URL('/images/qct-commerce-primary-dark-cherry-v1.webp', SITE_URL).toString(), contentUrl: new URL('/images/qct-commerce-primary-dark-cherry-v1.webp', SITE_URL).toString(), width: 940, height: 490, caption: 'QCT Commerce' },
   image: { '@type': 'ImageObject', url: ogImageUrl, width: imageWidth, height: imageHeight },
   description: isAzerbaijani ? 'Azərbaycan şirkətləri üçün veb sayt, e-ticarət, SEO, GEO, AEO, AIO və rəqəmsal satış sistemləri.' : isEnglish ? 'Website, e-commerce, search visibility and AI-supported digital services for English-speaking businesses and founders operating in Türkiye.' : 'QCT Commerce, Türkiye’de e-ticaret ve ölçülebilir dijital büyüme sistemleri kurar.',
   areaServed: areaServedSchema,
@@ -237,6 +237,19 @@ const graphSchema = { '@context': 'https://schema.org', '@graph': [organizationS
   <link rel="stylesheet" href="/styles/titanium.css?v=20261218-1" />
   <link rel="stylesheet" href="/styles/commerce-palette.css?v=20261221-7" />
   <link rel="stylesheet" href="/styles/showcase-v1.css?v=20261221-179" />
+<style is:global>
+  #masthead .qct-desktop-languages span, .qctm-languages span {font-size:.8rem;font-weight:600;padding:.3rem .6rem}
+  #primary .qct-method-grid h3, #primary .process-grid h3 {white-space:normal!important;text-wrap:balance;overflow-wrap:anywhere}
+  @media(min-width:1100px){html body #primary .process-grid:has(>article:nth-child(8):last-child){grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+  @media(max-width:760px){
+    html body #primary .qct-v2 .qct-pathway-grid article ul,
+    html body #primary .qct-v2 .qct-pathway-grid article ul li {text-align:start!important;text-wrap:pretty!important}
+    html body #primary .qct-v2 .qct-pathway-grid article ul {width:fit-content!important;max-width:100%;margin-inline:auto!important}
+    html body #primary .qct-v2 .qct-offer-grid a small.offer-detail {max-width:100%!important;text-wrap:pretty!important;line-height:1.5!important}
+    html body #primary .qct-v2 .qct-offer-grid a .qct-offer-price strong {white-space:nowrap}
+    html body #primary [data-qct-az] .qct-hero .qct-eyebrow {background:#f6e5e7!important;color:#8e1830!important;-webkit-text-fill-color:#8e1830!important}
+  }
+</style>
 </head>
 <body data-route={currentPath}>
   <div id="page" class="site">

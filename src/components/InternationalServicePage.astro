@@ -64,7 +64,7 @@ const faqSchema = {
     <div class="container">
       <div class="section-heading"><p class="eyebrow">How we work</p><h2>A focused route from commercial need to measurable system.</h2></div>
       <div class="process-grid">
-        {process.map((item, index) => <article><span>0{index + 1}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}
+        {process.map((item) => <article><h3>{item.title}</h3><p>{item.text}</p></article>)}
       </div>
     </div>
   </section>

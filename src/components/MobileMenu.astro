@@ -71,9 +71,10 @@ const isCurrent = (path: string) => currentPath === path;
 
     <div class="qctm-bottom">
       <div class="qctm-languages">
-        <a href={trHref} hreflang="tr-TR" class:list={[{ active: !isEnglish && !isAzerbaijani }]}>TR</a>
-        <a href={enHref} hreflang="en" class:list={[{ active: isEnglish }]}>EN</a>
-        <a href={azHref} hreflang="az-AZ" class:list={[{ active: isAzerbaijani }]}>AZ</a>
+        {!enHref && !azHref && <span>Yalnızca Türkçe</span>}
+        {(enHref || azHref) && <a href={trHref} hreflang="tr-TR" class:list={[{ active: !isEnglish && !isAzerbaijani }]}>TR</a>}
+        {enHref && <a href={enHref} hreflang="en" class:list={[{ active: isEnglish }]}>EN</a>}
+        {azHref && <a href={azHref} hreflang="az-AZ" class:list={[{ active: isAzerbaijani }]}>AZ</a>}
       </div>
       <a class="qctm-project" href={isAzerbaijani ? 'mailto:info@qctcommerce.com?subject=Azerbaijan%20digital%20project' : isEnglish ? '/en/contact/' : '/iletisim/'}>
         <span>{isAzerbaijani ? 'Layihəyə başlayın' : isEnglish ? 'Start a project' : 'Proje başlat'}</span><i aria-hidden="true">→</i>

@@ -1,4 +1,5 @@
 ---
+const { faqItems } = Astro.props;
 import HeroBenefits from "./HeroBenefits.astro";
 import CommerceExperience from "./CommerceExperience.astro";
 import CommerceComparison from "./CommerceComparison.astro";
@@ -40,8 +41,8 @@ const platforms = [
     <div class="qct-shell qct-hero-grid">
       <div class="qct-hero-copy">
         <p class="qct-eyebrow">FEWER QUESTION MARKS. A CLEARER PROJECT.</p>
-        <h1 id="qct-hero-title">One place for your <em>digital presence.</em></h1>
-        <p class="qct-lead">We build new websites and improve existing ones through audits, redesign, performance and visibility work. For e-commerce, corporate and personal websites, we bring SEO, GEO, AEO, AIO, product operations and platform work into one scope.</p>
+        <h1 id="qct-hero-title">Websites and online stores <em>built for growth.</em></h1>
+        <p class="qct-lead">We design and build websites and online stores. If you already have a site, we can help customers find it, fix slow pages and make checkout easier.</p>
         <div class="qct-hero-actions">
           <a class="qct-btn qct-btn-primary" href="/en/contact/">Start Your Project <span>→</span></a>
           <a class="qct-text-link" href="#fiyat-hesapla">Calculate Your Price</a>
@@ -198,7 +199,7 @@ const platforms = [
         <ul class="qct-edge-launch__list">
           <li><span>⚡</span> <div><strong>Mobile Performance:</strong> Pages designed for fast loading with Astro and Cloudflare</div></li>
           <li><span>🔍</span> <div><strong>Search Readiness:</strong> A clear structure to support crawling and content discovery</div></li>
-          <li><span>🎁</span> <div><strong>3 Months Growth Support:</strong> Complimentary Dynamic SEO following store launch</div></li>
+          <li><span>🎁</span> <div><strong>Three months of SEO support:</strong> Complimentary Dynamic SEO following store launch</div></li>
           <li><span>🛡️</span> <div><strong>Fewer Plugin Dependencies:</strong> An architecture designed to reduce maintenance work</div></li>
         </ul>
         <div class="qct-edge-launch__footer">
@@ -309,7 +310,7 @@ const platforms = [
   </section>
 
 
-  <section class="qct-search-faq">
+  <section class="qct-search-faq" id="faq">
     <div class="qct-shell">
       <div class="qct-section-head">
         <div>
@@ -319,22 +320,7 @@ const platforms = [
         <p>Practical answers to common Google and AI-search questions without unnecessary jargon.</p>
       </div>
       <div class="qct-faq-grid">
-        <details>
-          <summary>How do I appear on Google?</summary>
-          <p>The site must first be crawlable and indexable. Then service and product pages, search-intent content, technical SEO, internal links, structured data and trust signals need to work together. QCT Commerce audits the current state first and prioritises the highest-impact fixes.</p>
-        </details>
-        <details>
-          <summary>How can my company appear in ChatGPT?</summary>
-          <p>There is no single setting or guarantee. Clear, verifiable and consistent company and service information, original content, strong entity signals, source-quality pages and technical accessibility all matter. GEO, AEO and AI-visibility work strengthens this foundation.</p>
-        </details>
-        <details>
-          <summary>I want SEO work. Where should I start?</summary>
-          <p>The first step is not buying a package. It is understanding the current technical state, the searches you need to appear for and the commercial goal. After an audit, only the necessary technical SEO, content, performance, architecture and visibility work is scoped.</p>
-        </details>
-        <details>
-          <summary>Why is my website not showing on Google?</summary>
-          <p>Indexing issues, weak content, poor page structure, technical problems, weak internal linking, a new domain or strong competition can all contribute. Search Console, sitemap, robots, canonical, performance and content relevance should be reviewed together.</p>
-        </details>
+        {faqItems.map(({q,a}) => <details><summary>{q}</summary><p>{a}</p></details>)}
       </div>
     </div>
   </section>
