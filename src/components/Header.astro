@@ -2439,12 +2439,7 @@ const desktopLanguageLabel = isAzerbaijani ? 'Dil seçimi' : isEnglish ? 'Langua
     background-size:300% 100%!important;background-position:100% 0!important;
   }
   @media(prefers-reduced-motion:no-preference){
-    @supports(animation-timeline:scroll()){
-      #masthead .qct-reading-rail::before{
-        animation:qct-reading-progress auto linear both;
-        animation-timeline:scroll(root block);
-      }
-    }
+    #masthead .qct-reading-rail::before{transform:scaleX(var(--reading-progress,0))}
     #masthead .qct-reading-rail::after{
       content:"";position:absolute;inset:0;width:35%;
       background:linear-gradient(90deg,transparent,#d53552,transparent);
@@ -2479,8 +2474,33 @@ const desktopLanguageLabel = isAzerbaijani ? 'Dil seçimi' : isEnglish ? 'Langua
     #masthead .qctm-panel.is-open .qctm-primary>:nth-child(3){animation-delay:70ms}
     #masthead .qctm-panel.is-open .qctm-primary>:nth-child(n+4){animation-delay:105ms}
   }
-  @keyframes qct-reading-progress{to{transform:scaleX(1)}}
+
   @keyframes qct-rail-glow{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
   @keyframes qct-toggle-intro{0%,100%{scale:1 1}45%{scale:1.4 1}}
   @keyframes qct-menu-reveal{from{translate:0 8px;opacity:.45}to{translate:0 0;opacity:1}}
 </style>
+
+<script>
+  const rail=document.querySelector<HTMLElement>('#masthead .qct-reading-rail');
+  if(rail){
+    const motion=matchMedia('(prefers-reduced-motion: no-preference)');
+    let queued=false;
+    const refresh=()=>{
+      if(queued || !motion.matches)return;
+      queued=true;
+      requestAnimationFrame(()=>{
+        const root=document.scrollingElement || document.documentElement;
+        const distance=root.scrollHeight-root.clientHeight;
+        const ratio=distance>0 ? Math.max(0,Math.min(1,root.scrollTop/distance)) : 0;
+        rail.style.setProperty('--reading-progress',String(ratio));
+        queued=false;
+      });
+    };
+    window.addEventListener('scroll',refresh,{passive:true});
+    window.addEventListener('pageshow',refresh);
+    window.addEventListener('resize',refresh);
+    motion.addEventListener('change',refresh);
+    new ResizeObserver(refresh).observe(document.body);
+    refresh();
+  }
+</script>
