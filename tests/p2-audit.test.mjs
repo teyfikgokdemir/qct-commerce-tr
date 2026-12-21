@@ -1196,3 +1196,21 @@ test('menu illustrations load in three languages and audience cards balance',asy
   }
  }
 });
+
+test('mobile hero benefits form one equal row without clipped labels',async t=>{
+  for(const route of ['/','/en/','/az/']){
+    const page=await pageFor(t,route,{reducedMotion:'reduce'});
+    for(const width of [320,360,390,430,760]){
+      await page.setViewportSize({width,height:844});
+      const cells=await page.locator('.qct-hero-copy > .qct-proof-line > span').evaluateAll(async els=>{
+        await document.fonts.ready;
+        return els.map(el=>{
+          const {top,width}=el.getBoundingClientRect();
+          return {top,width,overflow:el.scrollWidth-el.clientWidth,icon:getComputedStyle(el,'::before').backgroundImage};
+        });
+      });
+      assert.equal(cells.length,3);
+      assert.ok(cells.every(c=>c.top===cells[0].top && Math.abs(c.width-cells[0].width)<1 && c.overflow<=1 && c.icon.includes('svg')),route+' '+width+JSON.stringify(cells.map(({top,width,overflow})=>[top,width,overflow])));
+    }
+  }
+});
