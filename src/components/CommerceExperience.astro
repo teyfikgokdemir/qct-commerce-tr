@@ -3,8 +3,8 @@ interface Props { lang: 'tr' | 'en' | 'az'; mode?: 'hero' | 'lab' }
 const { lang, mode = 'lab' } = Astro.props;
 const copy = {
   tr: {
-    title: 'Bir web sitesi değil, çalışan bir sistem.',
-    intro: 'Üç katmanı keşfedin: teknik temel, görünürlük ve satış. Her biri diğerini besler.',
+    title: 'Web siteniz satışa nasıl katkı sağlar?',
+    intro: 'Hızlı bir site, aramalarda görünürlük ve kolay alışverişin birbirini nasıl tamamladığını inceleyin.',
     legend: 'Dijital sistem katmanı',  demo: 'Etkileşimli sistem modeli · gerçek zamanlı müşteri verisi değildir.',
     explore: 'Sistemi keşfedin', service: 'Hizmeti inceleyin',
     layers: [
@@ -14,8 +14,8 @@ const copy = {
     ],
   },
   en: {
-    title:'Not just a website. A connected system.',
-    intro:'Explore three connected layers: technical foundation, discoverability and commerce.',
+    title:'How your website supports sales',
+    intro:'See how a fast website, better search visibility and a smooth checkout help customers find you and buy.',
     legend:'Digital system layer',  demo:'Interactive system model · not real-time customer data.',
     explore:'Explore the system', service:'Explore the service',
     layers:[
@@ -25,9 +25,9 @@ const copy = {
     ],
   },
   az: {
-    title:'Sadəcə veb sayt deyil, vahid sistem.',
-    intro:'Üç əlaqəli təbəqəni kəşf edin: texniki təməl, görünürlük və satış.',
-    legend:'Rəqəmsal sistem təbəqəsi',  demo:'İnteraktiv sistem modeli · real vaxt müştəri məlumatı deyil.',
+    title:'Saytınız satışa necə kömək edir?',
+    intro:'Saytın sürəti, axtarışda görünməsi və rahat sifariş prosesi müştərinin seçiminə necə təsir edir?',
+    legend:'Bölmə seçin',  demo:'İnteraktiv sistem modeli · real vaxt müştəri məlumatı deyil.',
     explore:'Sistemi kəşf edin', service:'Xidmətə baxın',
     layers:[
       {name:'İnfrastruktur', short:'Sürət və təcrübə', heading:'Sürətli təməl, rahat təcrübə.', detail:'Statik, tarana bilən səhifələr, mobil-öncül dizayn və sadə texniki arxitektura.', nodes:['Məzmun','Veb infrastrukturu','Cihazlar'], tags:['Astro','Edge','Mobil UX'], href:'/az/yeni-nesil-veb-infrastrukturu/'},

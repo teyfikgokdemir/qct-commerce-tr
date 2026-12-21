@@ -87,9 +87,9 @@ html[lang="en"] .site-main .qct-motion-home .qct-hero h1 em,
   background-image:radial-gradient(ellipse at 90% 20%,#38212d,transparent 55%);
   scroll-margin-top: 100px;
 }
-.qct-system-heading { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,.72fr); gap:32px; align-items:end; margin-bottom:30px; }
-.qct-system-heading h2 { font-size:clamp(33px,4.5vw,62px); line-height:1.06; letter-spacing:-.045em; color:#f6f9ff; margin:0; text-wrap:balance; }
-.qct-system-heading p { font-size:16px; line-height:1.65; color:#ded1d3; margin:0; max-width:42ch; }
+.qct-system-heading { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; text-align:center; margin:0 auto clamp(26px,3vw,42px); }
+.qct-system-heading h2 { font-size:clamp(29px,3.6vw,54px); line-height:1.06; letter-spacing:-.045em; color:#f6f9ff; margin:0; text-wrap:balance; }
+.qct-system-heading p { font-size:clamp(16px,1.16vw,18px); line-height:1.6; color:#ded1d3; margin:0 auto; text-wrap:balance; }
 .qct-system-console { min-width:0; border:1px solid #66505a; background:#101d37; border-radius:24px; padding:18px; margin:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; position:relative; }
 .qct-system-legend { font-size:13px; color:#ffc2cc; font-weight:650; padding:0 8px; }
 .qct-system-radio { position:absolute; width:1px; height:1px; padding:0; margin:0; opacity:0; pointer-events:none; }
