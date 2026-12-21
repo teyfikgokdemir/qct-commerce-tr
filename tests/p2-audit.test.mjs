@@ -1349,3 +1349,27 @@ test('phone offer details separate scope from alternative prices',async t=>{
   }
  }
 });
+
+test('header motion follows scrolling and respects reduced motion',async t=>{
+  for(const path of ['/','/en/','/az/']){
+    const page=await pageFor(t,path,{reducedMotion:'no-preference'});
+    for(const width of [390,1440]){
+      await page.setViewportSize({width,height:850});
+      const rail=page.locator('#masthead .qct-reading-rail');
+      await page.evaluate(async()=>{
+        await document.fonts.ready;
+        const root=document.scrollingElement;
+        root.scrollTo({top:(root.scrollHeight-root.clientHeight)/2,behavior:'instant'});
+      });
+      await page.waitForFunction(()=>{
+        const line=document.querySelector('.qct-reading-rail');
+        const scale=new DOMMatrix(getComputedStyle(line,'::before').transform).a;
+        return scale>.35 && scale<.8;
+      },null,{timeout:3000}).catch(async()=>assert.fail(JSON.stringify(await rail.evaluate(el=>[location.pathname,innerWidth,scrollY,document.documentElement.scrollHeight,el.style.cssText,getComputedStyle(el,'::before').transform,getComputedStyle(el).display]))));
+      assert.ok(await rail.isVisible());
+      await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+    }
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.waitForFunction(()=>matchMedia('(prefers-reduced-motion:reduce)').matches && new DOMMatrix(getComputedStyle(document.querySelector('.qct-reading-rail'),'::before').transform).a===0,null,{timeout:3000});
+  }
+});
