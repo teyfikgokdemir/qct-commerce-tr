@@ -33,7 +33,7 @@ test('Ankara-specific leads do not appear on other city or service pages', () =>
   for (const path of ['/lokasyon/bursa/seo-geo/', '/lokasyon/ankara/e-ticaret/', '/en/location/bursa/search-visibility/']) {
     const hero = read(path).match(/<\/h1>\s*<p\b[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '';
     assert.ok(hero, path);
-    assert.match(hero, path.startsWith('/en/') ? /^For Bursa, the objective is to / : /^(Ankara|Bursa) pazarında amaç, /, path);
+    assert.match(hero, path.startsWith('/en/') ? /^An automotive supplier in Bursa can help engineers check part compatibility/ : /^(Ankara|Bursa) pazarında amaç, /, path);
     assert.doesNotMatch(hero, /Ankara’daki B2B|B2B (sites|businesses) in Ankara|\$\{/);
   }
 });

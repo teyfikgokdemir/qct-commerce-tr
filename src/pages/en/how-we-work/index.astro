@@ -5,23 +5,19 @@ import Footer from '../../../components/Footer.astro';
 
 const phases = [
   {
-    number: '01',
-    title: 'Commercial audit',
+    title: 'Site review',
     text: 'We examine the current customer journey, offer, website, sales channels and visible points where demand is lost.'
   },
   {
-    number: '02',
-    title: 'Market-specific direction',
+    title: 'Project plan',
     text: 'We define the audience, positioning, proof, content structure and conversion route before choosing a platform.'
   },
   {
-    number: '03',
-    title: 'Focused implementation',
-    text: 'We build the smallest complete system that can improve the commercial journey without creating unnecessary complexity.'
+    title: 'Pilot build',
+    text: 'We build a working version of the most important task, such as placing an order, and test it on phones and computers.'
   },
   {
-    number: '04',
-    title: 'Measurement and improvement',
+    title: 'Review and refine',
     text: 'We track meaningful actions, review real usage and refine the system using evidence rather than assumptions.'
   }
 ];
@@ -46,7 +42,7 @@ const principles = [
     <div class="container">
       <p class="eyebrow">How we work</p>
       <h1>Market first. Technology second.</h1>
-      <p class="page-hero__lead">We define the commercial route before selecting platforms, integrations or automation. Every project starts with the business constraint the system must solve.</p>
+      <p class="page-hero__lead">We start with the problem your customers face. Then we choose the tools, agree on a budget and decide how to measure progress.</p>
       <div class="hero__actions">
         <a class="button button--primary" href="#process">See the process</a>
         <a class="button button--secondary" href="/en/contact/">Discuss your project</a>
@@ -58,13 +54,13 @@ const principles = [
     <div class="container">
       <div class="section-heading">
         <p class="eyebrow">A focused route</p>
-        <h2>From commercial need to a measurable system.</h2>
-        <p>The process stays structured enough to protect quality and flexible enough to match the company, market and operational reality.</p>
+        <h2>How we plan and build your project</h2>
+        <p>We agree on the goal, build the first working version and check how customers use it.</p>
       </div>
       <div class="qct-method-grid">
         {phases.map((phase) => (
           <article>
-            <span>{phase.number}</span>
+            
             <h3>{phase.title}</h3>
             <p>{phase.text}</p>
           </article>
@@ -91,7 +87,7 @@ const principles = [
     <div class="container">
       <div class="section-heading">
         <p class="eyebrow">Start with context</p>
-        <h2>Bring us the constraint, not a predetermined platform.</h2>
+        <h2>What’s slowing your business down?</h2>
         <p>We will review the current structure and identify the most practical first step before recommending a build scope.</p>
         <a class="button button--primary" href="/en/contact/">Start a project conversation</a>
       </div>

@@ -63,6 +63,15 @@ The blog covers platform conditions, setup, search visibility and operational mi
 - [B2B wholesale & dealer portal guide 2026](https://qctcommerce.com/blog/b2b-toptan-satis-e-ticaret-sitesi-nasil-kurulur/): dealer-only pricing, MOQ rules, quick SKU ordering and ERP synchronization (EN: /en/blog/b2b-wholesale-ecommerce-portal-setup-2026/ · AZ: /az/bloq/b2b-topdansatis-e-ticaret-portali-qurulmasi-2026/).
 
 ## Programmatic SEO
+
+Examples on market pages illustrate possible buyer journeys. They do not establish a local office, completed engagement or measured result. Refer to the portfolio for project evidence.
+- Azerbaijan, English overview: https://qctcommerce.com/en/location/azerbaijan/
+- Azerbaijani services and local terms: https://qctcommerce.com/az/xidmetler/
+- Turkish calculators use visitor assumptions and provide estimates. They are not binding quotes.
+  - Marketplace commission: https://qctcommerce.com/tr/araclar/pazaryeri-komisyon-hesaplama/
+  - Website budget: https://qctcommerce.com/tr/araclar/web-sitesi-fiyat-hesaplama/
+  - E-commerce operating costs: https://qctcommerce.com/tr/araclar/e-ticaret-maliyet-hesaplama/
+
 Turkish market/location hubs: [Location hub](https://qctcommerce.com/lokasyon/)
 English market/location hubs: [Location hub](https://qctcommerce.com/en/location/)
 Both hubs list 19 market/location parent pages per language. Each parent has 3 service-specific children (web design, e-commerce and SEO/GEO), producing 57 service pages per TR/EN locale. Market pages describe target-market use cases; they do not assert local offices or clients.
