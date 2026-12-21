@@ -255,3 +255,12 @@ html body[data-route="/e-ticaret/"] #primary .qct-svc-grid:has(>:nth-child(5):la
     margin-inline:auto!important;text-align:center!important
   }
 }
+
+html body #primary .qct-v2 .qct-offer-grid>a .offer-detail>span {
+  font:inherit!important;color:inherit!important;letter-spacing:inherit!important;text-transform:none!important;
+}
+@media(max-width:650px){
+  html body #primary .qct-v2 .qct-offer-grid>a .offer-detail{display:block!important;width:100%;line-height:1.5!important;text-wrap:balance}
+  html body #primary .qct-v2 .qct-offer-grid>a .offer-detail .offer-divider{display:none!important}
+  html body #primary .qct-v2 .qct-offer-grid>a .offer-detail .offer-extra{display:block!important;margin-top:3px}
+}
