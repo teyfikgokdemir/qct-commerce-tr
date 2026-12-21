@@ -182,6 +182,7 @@ const desktopLanguageLinks = isAzerbaijani
 const desktopLanguageLabel = isAzerbaijani ? 'Dil seçimi' : isEnglish ? 'Language selection' : 'Dil seçimi';
 ---
 <header id="masthead" class="site-header" data-site-header>
+  <div class="qct-reading-rail" aria-hidden="true"></div>
   <div class="site-header__inner container">
     <div class="site-branding"><a class="site-title site-title--logo" href={isAzerbaijani ? '/az/' : isEnglish ? '/en/' : '/'} rel="home" aria-label="QCT Commerce"><img src="/images/qct-commerce-horizontal-light-cherry-v1.webp" alt="QCT Commerce" width="1574" height="310" decoding="async" fetchpriority="high" /></a></div>
     <button class="site-menu-toggle qct-legacy-mobile-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" data-menu-toggle>
@@ -2410,4 +2411,76 @@ const desktopLanguageLabel = isAzerbaijani ? 'Dil seçimi' : isEnglish ? 'Langua
   @media(prefers-reduced-motion:reduce) {
     #masthead.site-header, #masthead .qct-header-cta, #masthead .primary-menu > li > a { transition:none !important; }
   }
+</style>
+
+<style is:global>
+  #masthead.site-header[data-site-header] .qct-reading-rail {
+    position:absolute; inset:auto 0 -1px; height:2px; pointer-events:none;
+    background:linear-gradient(90deg,transparent,#b4233c38 35%,#b4233c38 65%,transparent);
+    overflow:hidden;
+  }
+  #masthead .qct-reading-rail::before {
+    content:"";display:block;height:100%;transform:scaleX(0);transform-origin:left;
+    background:linear-gradient(90deg,#82122b,#c82043 84%,#ee7286);
+  }
+  html body #masthead.site-header[data-site-header] .site-header__inner.container{
+    background:linear-gradient(112deg,#ffffff55,transparent 40%,#ffe4dc38)!important;
+  }
+  html body #masthead.site-header[data-site-header] .qctm-toggle{
+    border-radius:14px!important;
+    background:linear-gradient(145deg,#fffdf9,#f5e7e2)!important;
+    border-color:#b4233c36!important;
+    box-shadow:inset 0 1px #fff,0 4px 12px #6317280d!important;
+  }
+  html body #masthead.site-header[data-site-header] .qctm-toggle span:last-child{background:#b4233c!important}
+  html body #masthead.site-header[data-site-header] .qct-header-cta{
+    box-shadow:inset 0 1px #ffffff40,0 4px 12px #8c0d2521!important;
+    background-image:linear-gradient(110deg,transparent 35%,#ffffff45 49%,transparent 63%)!important;
+    background-size:300% 100%!important;background-position:100% 0!important;
+  }
+  @media(prefers-reduced-motion:no-preference){
+    @supports(animation-timeline:scroll()){
+      #masthead .qct-reading-rail::before{
+        animation:qct-reading-progress auto linear both;
+        animation-timeline:scroll(root block);
+      }
+    }
+    #masthead .qct-reading-rail::after{
+      content:"";position:absolute;inset:0;width:35%;
+      background:linear-gradient(90deg,transparent,#d53552,transparent);
+      animation:qct-rail-glow 1.65s cubic-bezier(.2,.65,.35,1) both;
+    }
+    #masthead .site-title--logo img{transition:scale .32s cubic-bezier(.2,.8,.25,1)!important}
+    #masthead .site-title--logo:is(:hover,:focus-visible) img{scale:1.035}
+    html body #masthead.site-header[data-site-header] .qct-header-cta{
+      transition:background-position .78s ease,box-shadow .25s,translate .25s!important;
+    }
+    html body #masthead.site-header[data-site-header] .qct-header-cta:is(:hover,:focus-visible){
+      background-position:0 0!important;translate:0 -2px;
+      box-shadow:0 8px 20px #a01d3838!important;
+    }
+    @media(min-width:1000px){
+      html body #masthead.site-header[data-site-header] .primary-menu>li>:is(a,.submenu-toggle){
+        transition:color .2s,background-color .24s,box-shadow .28s!important;
+      }
+      html body #masthead.site-header[data-site-header] .primary-menu>li:is(:hover,:focus-within)>:is(a,.submenu-toggle){
+        box-shadow:inset 0 -2px #b4233c!important;
+        background-color:#b4233c0c!important;color:#98142c!important;
+      }
+      #masthead .qct-mega-item .qct-mega-icon{transition:scale .24s,rotate .24s!important}
+      #masthead .qct-mega-item:is(:hover,:focus-visible) .qct-mega-icon{scale:1.09;rotate:-6deg}
+    }
+    #masthead .qctm-toggle:active{scale:.94}
+    #masthead .qctm-toggle span:last-child{animation:qct-toggle-intro 1.25s ease-out}
+    #masthead .qctm-panel.is-open .qctm-primary>*,#masthead .qctm-group.is-open .qctm-group-panel{
+      animation:qct-menu-reveal .32s cubic-bezier(.2,.75,.2,1) backwards;
+    }
+    #masthead .qctm-panel.is-open .qctm-primary>:nth-child(2){animation-delay:35ms}
+    #masthead .qctm-panel.is-open .qctm-primary>:nth-child(3){animation-delay:70ms}
+    #masthead .qctm-panel.is-open .qctm-primary>:nth-child(n+4){animation-delay:105ms}
+  }
+  @keyframes qct-reading-progress{to{transform:scaleX(1)}}
+  @keyframes qct-rail-glow{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+  @keyframes qct-toggle-intro{0%,100%{scale:1 1}45%{scale:1.4 1}}
+  @keyframes qct-menu-reveal{from{translate:0 8px;opacity:.45}to{translate:0 0;opacity:1}}
 </style>

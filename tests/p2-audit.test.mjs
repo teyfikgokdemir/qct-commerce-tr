@@ -1349,3 +1349,23 @@ test('phone offer details separate scope from alternative prices',async t=>{
   }
  }
 });
+
+test('header motion follows scrolling and respects reduced motion',async t=>{
+  for(const path of ['/','/en/','/az/']){
+    const page=await pageFor(t,path,{reducedMotion:'no-preference'});
+    for(const width of [390,1440]){
+      await page.setViewportSize({width,height:850});
+      const rail=page.locator('#masthead .qct-reading-rail');
+      await page.evaluate(()=>scrollTo({top:document.documentElement.scrollHeight/2,behavior:'instant'}));
+      await page.waitForFunction(()=>{
+        const line=document.querySelector('.qct-reading-rail');
+        const scale=new DOMMatrix(getComputedStyle(line,'::before').transform).a;
+        return scale>.35 && scale<.8;
+      },null,{timeout:3000});
+      assert.ok(await rail.isVisible());
+      await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+    }
+    await page.emulateMedia({reducedMotion:'reduce'});
+    assert.equal(await page.locator('.qct-reading-rail').evaluate(el=>getComputedStyle(el,'::before').animationName),'none');
+  }
+});
