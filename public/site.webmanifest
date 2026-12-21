@@ -5,17 +5,17 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#101c34",
-  "theme_color": "#101c34",
+  "background_color": "#f7f3ed",
+  "theme_color": "#f7f3ed",
   "icons": [
     {
-      "src": "/icons/qct-commerce-192.png",
+      "src": "/icons/qct-commerce-192.png?v=20261221-1",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/qct-commerce-512.png",
+      "src": "/icons/qct-commerce-512.png?v=20261221-1",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
