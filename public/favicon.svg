@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="QCT Commerce">
   <title>QCT Commerce</title>
   <defs>
-    <linearGradient id="qBlue" x1="20%" y1="0%" x2="76%" y2="100%">
-      <stop offset="0%" stop-color="#52DDFB"/><stop offset="29%" stop-color="#1F97F7"/>
-      <stop offset="66%" stop-color="#1265E8"/><stop offset="100%" stop-color="#0742A7"/>
+    <linearGradient id="qBurgundy" x1="20%" y1="0%" x2="76%" y2="100%">
+      <stop offset="0%" stop-color="#EF526B"/><stop offset="29%" stop-color="#D52F4C"/>
+      <stop offset="66%" stop-color="#B5203B"/><stop offset="100%" stop-color="#8E132C"/>
     </linearGradient>
     <linearGradient id="qSlash" x1="12%" y1="2%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0A58CC"/><stop offset="48%" stop-color="#278EF7"/><stop offset="100%" stop-color="#4BD9FF"/>
+      <stop offset="0%" stop-color="#91102C"/><stop offset="48%" stop-color="#C32843"/><stop offset="100%" stop-color="#F05A70"/>
     </linearGradient>
   </defs>
-  <path fill="url(#qBlue)" fill-rule="evenodd" d="M32 3 A29 29 0 1 1 32 61 A29 29 0 1 1 32 3 Z M32 15 A17 17 0 1 0 32 49 A17 17 0 1 0 32 15 Z"/>
+  <path fill="url(#qBurgundy)" fill-rule="evenodd" d="M32 3 A29 29 0 1 1 32 61 A29 29 0 1 1 32 3 Z M32 15 A17 17 0 1 0 32 49 A17 17 0 1 0 32 15 Z"/>
   <path fill="url(#qSlash)" d="M25 17 L37 15 L64 58 L48 58 Z"/>
 </svg>

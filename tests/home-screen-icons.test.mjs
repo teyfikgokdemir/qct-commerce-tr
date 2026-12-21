@@ -8,8 +8,10 @@ const read = (path) => readFileSync(new URL(path.replace(/^\//, ''), dist));
 test('the manifest and Apple home icon are linked from all three language pages', () => {
   for (const page of ['index.html', 'en/index.html', 'az/index.html']) {
     const html = read(page).toString('utf8');
-    assert.match(html, /<link[^>]+rel="manifest"[^>]+href="\/site\.webmanifest"/);
-    assert.match(html, /<link[^>]+rel="apple-touch-icon"[^>]+href="\/icons\/qct-commerce-apple-180\.png"/);
+    assert.ok(html.includes('/favicon.svg?v=20261221-1'));
+    assert.ok(html.includes('/images/favicon-32.webp?v=20261221-1'));
+    assert.match(html, /<link[^>]+rel="manifest"[^>]+href="\/site\.webmanifest\?v=20261221-1"/);
+    assert.match(html, /<link[^>]+rel="apple-touch-icon"[^>]+href="\/icons\/qct-commerce-apple-180\.png\?v=20261221-1"/);
   }
 });
 
@@ -30,7 +32,7 @@ test('home-screen icons are real PNG files at their declared sizes', () => {
     assert.ok(icon);
     assert.equal(icon.type, 'image/png');
     assert.ok(icon.src.startsWith('/icons/'));
-    checkSquarePng(icon.src, size);
+    checkSquarePng(new URL(icon.src, 'https://qctcommerce.com').pathname, size);
   }
   checkSquarePng('icons/qct-commerce-apple-180.png', 180);
 });
