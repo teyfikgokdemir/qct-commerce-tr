@@ -31,7 +31,7 @@ before(async () => {
       let file = resolve(root, '.' + decodeURIComponent(new URL(req.url, 'http://localhost').pathname));
       if (file !== root && !file.startsWith(root + sep)) throw new Error('Invalid path');
       if ((await stat(file)).isDirectory()) file = resolve(file, 'index.html');
-      const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mp4': 'video/mp4' };
+      const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mp4': 'video/mp4', '.svg': 'image/svg+xml' };
       res.setHeader('Content-Type', types[extname(file)] || 'application/octet-stream');
       res.end(await readFile(file));
     } catch { res.writeHead(404).end(); }
