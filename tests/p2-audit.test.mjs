@@ -1263,3 +1263,21 @@ test('mobile footer groups expand and recover at desktop width', async t=>{
     for(const group of await groups.all())assert.ok(await group.locator('a').first().isVisible(),path);
   }
 });
+
+test('mobile introductions, footer branding and every price category align centrally',async t=>{
+  const page=await pageFor(t,'/',{reducedMotion:'reduce'});
+  for(const path of ['/','/en/','/az/','/fiyatlar/','/az/qiymetler/']){
+    await page.goto(base+path);
+    for(const width of [320,390,430]){
+      await page.setViewportSize({width,height:850});
+      const result=await page.evaluate(async()=>{
+        await document.fonts.ready;
+        const nodes=[...document.querySelectorAll('.qct-ecosystem-head p,.qct-edge-launch__pricing strong,.qct-edge-benefits article span,.qct-benefit-grid article h3,.qct-offers h2,.qct-search-faq h2,.end-copy h2,.qct-price-category h2,.qct-price-info p,.qct-price-tag small,.ti-grid>div,.qcte-brand')];
+        return {count:nodes.length,miss:nodes.filter(el=>getComputedStyle(el).textAlign!=='center').map(el=>el.textContent.slice(0,32))};
+      });
+      assert.ok(result.count>3,path);
+      assert.deepEqual(result.miss,[],path+' '+width);
+      await assertNoHorizontalOverflow(page,path);
+    }
+  }
+});

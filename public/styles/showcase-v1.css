@@ -213,3 +213,35 @@ html body[data-route]:is([data-route="/yeni-nesil-web-altyapisi/"],[data-route="
 }
 
 html body[data-route="/e-ticaret/"] #primary .qct-svc-grid:has(>:nth-child(5):last-child) .qct-svc-card__top{gap:.4rem!important}
+
+/* Centre mobile introductions and price stacks without affecting forms or disclosures. */
+@media (max-width: 650px) {
+  html body #primary .qct-v2 :is(.qct-ecosystem-head,.qct-section-head,.qct-edge-story,.qct-edge-launch__header,.qct-edge-launch__pricing,.qct-edge-benefits article,.qct-benefit-grid article,.qct-pathway-grid article,.qct-close-grid,.end-copy,.qct-price-category>div:first-child,.qct-price-info,.qct-price-tag,.qct-pricing-edge-card__info,.qct-pricing-edge-card__action),
+  html body #primary .qct-v2 :is(.qct-ecosystem-head,.qct-section-head,.qct-edge-story,.qct-edge-launch__pricing,.qct-edge-benefits article,.qct-benefit-grid article,.qct-pathway-grid article,.qct-close-grid,.end-copy,.qct-price-category>div:first-child,.qct-price-info,.qct-price-tag,.qct-pricing-edge-card__info) :is(h2,h3,p,span,b,small,strong,.tag) {
+    text-align:center!important;
+    margin-inline:auto!important;
+    text-wrap:balance;
+  }
+  html body #primary .qct-v2 :is(.qct-ecosystem-head,.qct-edge-launch__header,.qct-edge-launch__pricing,.qct-price-tag,.qct-pricing-edge-card__tags){
+    display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important
+  }
+  html body #primary .qct-v2 :is(.qct-edge-launch__price,.qct-edge-actions,.qct-edge-benefits article,.qct-benefit-grid article,.qct-close-grid,.end-copy nav,.qct-pricing-edge-card__action,.qct-section-head,.qct-price-rows article){
+    align-items:center!important;justify-content:center!important;justify-items:center!important
+  }
+  html body #primary .qct-v2 .qct-edge .qct-edge-story .qct-edge-topline{margin-inline:auto!important}
+  html body #primary .qct-v2 .qct-edge-topline .qct-section-label::after{content:"";width:2rem;height:1px;background:currentColor}
+  html body #primary .qct-v2 .qct-price-category h2{line-height:1.18!important}
+  html body #primary .qct-v2 .qct-price-rows article{display:flex!important;flex-direction:column!important;gap:12px!important;padding:20px 14px!important}
+  html body #primary .qct-v2 .qct-price-tag small{white-space:normal!important;max-width:100%}
+  html body #primary .qct-v2 .qct-offer-grid>a{
+    display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:8px!important
+  }
+  html body #primary .qct-v2 .qct-offer-grid>a :is(.qct-offer-price,span,strong,small){text-align:center!important;align-items:center!important;margin-inline:auto!important;text-wrap:balance}
+  html body #primary .qct-v2 .end-copy :is(.tag,nav){width:fit-content!important;max-width:100%;margin-inline:auto!important;flex-wrap:wrap}
+  html body #colophon :is(.ti-grid>div,.ti-legal,.qcte-brand,.qcte-desk,.qcte-bottom__brand){
+    text-align:center!important;align-items:center!important;justify-content:center!important
+  }
+  html body #colophon :is(.ti-grid>div,.qcte-brand,.qcte-desk)>*,html body #colophon :is(.ti-grid>div,.qcte-brand) img{
+    margin-inline:auto!important;text-align:center!important
+  }
+}
