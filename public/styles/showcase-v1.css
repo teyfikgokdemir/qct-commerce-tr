@@ -216,8 +216,18 @@ html body[data-route="/e-ticaret/"] #primary .qct-svc-grid:has(>:nth-child(5):la
 
 /* Centre mobile introductions and price stacks without affecting forms or disclosures. */
 @media (max-width: 650px) {
-  html body #primary .qct-v2 :is(.qct-ecosystem-head,.qct-section-head,.qct-edge-story,.qct-edge-launch__header,.qct-edge-launch__pricing,.qct-edge-benefits article,.qct-benefit-grid article,.qct-pathway-grid article,.qct-close-grid,.end-copy,.qct-price-category>div:first-child,.qct-price-info,.qct-price-tag,.qct-pricing-edge-card__info,.qct-pricing-edge-card__action),
-  html body #primary .qct-v2 :is(.qct-ecosystem-head,.qct-section-head,.qct-edge-story,.qct-edge-launch__pricing,.qct-edge-benefits article,.qct-benefit-grid article,.qct-pathway-grid article,.qct-close-grid,.end-copy,.qct-price-category>div:first-child,.qct-price-info,.qct-price-tag,.qct-pricing-edge-card__info) :is(h2,h3,p,span,b,small,strong,.tag) {
+  /* Keep narrative cards and marker lists on the same reading axis. */
+  html body #primary .qct-v2 :is(.qct-pathway-grid article,.qct-pathway-grid ul,.qct-pathway-grid li,.qct-edge-launch__list li,.qct-pricing-edge-card__perks li){
+    text-align:start!important;
+    text-wrap:wrap;
+  }
+  html body #primary .qct-v2 .qct-pathway-grid ul{justify-items:stretch}
+  html body #primary .qct-v2 .qct-pathway-grid li{padding-inline-start:17px;line-height:1.5}
+  html body #primary .qct-v2 .qct-pricing-edge-card__perks li{justify-content:flex-start!important}
+  html body #primary .qct-v2 .qct-pricing-edge-card__perks li>span{flex:none;margin-inline:0!important}
+  html body #primary .qct-v2 .qct-pricing-edge-card__info > :is(h2,p){text-align:center!important;margin-inline:auto}
+  html body #primary .qct-v2 :is(.qct-ecosystem-head,.qct-section-head,.qct-edge-story,.qct-edge-launch__header,.qct-edge-launch__pricing,.qct-edge-benefits article,.qct-benefit-grid article,.qct-close-grid,.end-copy,.qct-price-category>div:first-child,.qct-price-info,.qct-price-tag,.qct-pricing-edge-card__action),
+  html body #primary .qct-v2 :is(.qct-ecosystem-head,.qct-section-head,.qct-edge-story,.qct-edge-launch__pricing,.qct-edge-benefits article,.qct-benefit-grid article,.qct-close-grid,.end-copy,.qct-price-category>div:first-child,.qct-price-info,.qct-price-tag) :is(h2,h3,p,span,b,small,strong,.tag) {
     text-align:center!important;
     margin-inline:auto!important;
     text-wrap:balance;

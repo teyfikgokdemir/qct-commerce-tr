@@ -1307,3 +1307,29 @@ test('mobile portfolio facts share equal tracks with a full-width final odd entr
     }
   }
 });
+
+test('mobile pathway bullets stay beside their first word and EDGE lists read from the left',async t=>{
+  const page=await pageFor(t,'/',{reducedMotion:'reduce'});
+  for(const path of ['/','/en/','/az/','/fiyatlar/','/az/qiymetler/']){
+    await page.goto(base+path);
+    for(const width of [320,390,430,650]){
+      await page.setViewportSize({width,height:850});
+      const report=await page.evaluate(async()=>{
+        await document.fonts.ready;
+        const items=[...document.querySelectorAll('.qct-pathway-grid li,.qct-edge-launch__list li,.qct-pricing-edge-card__perks li')];
+        const bad=items.filter(el=>{
+          if(!['start','left'].includes(getComputedStyle(el).textAlign))return true;
+          if(!el.closest('.qct-pathway-grid'))return false;
+          const r=document.createRange();
+          r.selectNodeContents(el);
+          const gap=r.getClientRects()[0].left-el.getBoundingClientRect().left;
+          return gap<9 || gap>25;
+        });
+        return {count:items.length,bad:bad.map(el=>el.innerText.slice(0,30))};
+      });
+      assert.ok(report.count>0,path);
+      assert.deepEqual(report.bad,[],path+' '+width);
+      await assertNoHorizontalOverflow(page,path);
+    }
+  }
+});
