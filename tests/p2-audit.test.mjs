@@ -710,7 +710,7 @@ for (const path of ['/pazaryeri-kurulumu/', '/amazon-turkiye-magaza-kurulumu/', 
     assert.equal(await page.locator('.marketplace-channel-track').evaluate(el => getComputedStyle(el).animationName), 'marketplace-marquee');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.locator('[data-qctm-toggle]').click();
-    await page.getByRole('button', { name: /Hizmetler/ }).click();
+    await page.locator('[data-qctm-group-toggle]').and(page.getByRole('button', { name: /Hizmetler/ })).click();
     assert.equal(await page.locator('[data-qctm-group-panel] a[href="/pazaryeri-kurulumu/"]').count(), 1);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     assert.equal(await page.locator('.marketplace-channel-track').evaluate(el => getComputedStyle(el).animationName), 'none');
