@@ -1333,3 +1333,19 @@ test('mobile pathway bullets stay beside their first word and EDGE lists read fr
     }
   }
 });
+
+test('phone offer details separate scope from alternative prices',async t=>{
+ const page=await pageFor(t,'/',{reducedMotion:'reduce'});
+ for(const path of ['/','/en/','/az/']){
+  await page.goto(base+path);
+  for(const width of [320,390,430]){
+   await page.setViewportSize({width,height:844});
+   const lines=await page.locator('.offer-extra').evaluateAll(async nodes=>{
+    await document.fonts.ready;
+    return nodes.map(el=>el.getBoundingClientRect().top>el.parentElement.getBoundingClientRect().top+10 && el.scrollWidth<=el.clientWidth+1);
+   });
+   assert.ok(lines.length>=3 && lines.every(Boolean),path+' '+width);
+   await assertNoHorizontalOverflow(page,path);
+  }
+ }
+});
