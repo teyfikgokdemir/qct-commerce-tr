@@ -1244,11 +1244,14 @@ test('mobile ticker loops, pauses and respects motion settings',async t=>{
 test('mobile footer groups expand and recover at desktop width', async t=>{
   for(const path of ['/','/e-ticaret/','/en/','/az/']){
     const page=await pageFor(t,path,{reducedMotion:'reduce'});
+    const reject=page.locator('[data-cookie-reject]').first();
+    if(await reject.isVisible())await reject.click();
     const groups=page.locator('#colophon .ti-grid details, #colophon .qcte-grid nav');
     assert.ok(await groups.count()>=3,path);
     for(const group of await groups.all()){
       const link=group.locator('a').first();
       assert.equal(await link.isVisible(),false,path);
+      await group.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
       await group.locator('summary,button').first().click();
       assert.ok(await link.isVisible(),path);
       await assertNoHorizontalOverflow(page,path);
