@@ -1370,6 +1370,6 @@ test('header motion follows scrolling and respects reduced motion',async t=>{
       await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
     }
     await page.emulateMedia({reducedMotion:'reduce'});
-    assert.equal(await page.locator('.qct-reading-rail').evaluate(el=>new DOMMatrix(getComputedStyle(el,'::before').transform).a),0);
+    await page.waitForFunction(()=>matchMedia('(prefers-reduced-motion:reduce)').matches && new DOMMatrix(getComputedStyle(document.querySelector('.qct-reading-rail'),'::before').transform).a===0,null,{timeout:3000});
   }
 });

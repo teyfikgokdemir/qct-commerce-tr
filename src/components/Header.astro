@@ -2475,6 +2475,10 @@ const desktopLanguageLabel = isAzerbaijani ? 'Dil seçimi' : isEnglish ? 'Langua
     #masthead .qctm-panel.is-open .qctm-primary>:nth-child(n+4){animation-delay:105ms}
   }
 
+  @media(prefers-reduced-motion:reduce){
+    #masthead .qct-reading-rail::before{transform:scaleX(0)!important;transition:none!important}
+    #masthead .qct-reading-rail::after{display:none!important}
+  }
   @keyframes qct-rail-glow{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
   @keyframes qct-toggle-intro{0%,100%{scale:1 1}45%{scale:1.4 1}}
   @keyframes qct-menu-reveal{from{translate:0 8px;opacity:.45}to{translate:0 0;opacity:1}}
