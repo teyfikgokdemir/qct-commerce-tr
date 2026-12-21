@@ -3,9 +3,8 @@ import {chromium} from 'playwright';
 import sharp from 'sharp';
 test('public page review',async()=>{
 const root='https://qctcommerce.com',out=(...v)=>console.log('REVIEW '+JSON.stringify(v));
-for(const path of ['/robots.txt','/llms.txt','/llms-full.txt','/sitemap.xml','/sitemap-index.xml','/sitemap-0.xml','/en/llms.txt','/az/llms.txt','/non-existent-qct-audit-404/']){
-const r=await fetch(root+path),s=await r.text();
-out('file',path,r.status,r.url,r.headers.get('content-type'),s.length,s.slice(0,path==='/robots.txt'?3000:250),s.match(/<lastmod>/g)?.length,[...new Set(s.match(/https:\/\/qctcommerce\.com\/[^\s)<>"]*/g))].slice(0,path.includes('llms')?600:2))
+for(const path of ["/en/location/adana/search-visibility/","/en/location/antalya/web-design/","/en/location/denizli/web-design/","/en/location/denizli/ecommerce/","/en/location/denizli/search-visibility/","/en/location/eskisehir/ecommerce/","/en/location/istanbul/web-design/","/en/location/kocaeli/search-visibility/","/en/location/konya/search-visibility/","/en/location/samsun/search-visibility/","/en/location/uk/web-design/","/lokasyon/adana/seo-geo/","/lokasyon/antalya/web-tasarim/","/lokasyon/denizli/web-tasarim/","/lokasyon/denizli/e-ticaret/","/lokasyon/denizli/seo-geo/","/lokasyon/eskisehir/e-ticaret/","/lokasyon/ingiltere/web-tasarim/","/lokasyon/istanbul/web-tasarim/","/lokasyon/kocaeli/seo-geo/","/lokasyon/konya/seo-geo/","/lokasyon/samsun/seo-geo/","/.well-known/ard.json","/.well-known/ai-catalog.json","/og-commerce-1200x630.jpg","/images/work/adakci/adakci-ozha-cover.jpg","/images/work/portfolio-previews/ctseg.webp","/images/work/portfolio-previews/bubivela.webp","/images/work/artman/artman-web-deneyimi.webp","/images/work/headwear/headwear-web-deneyimi.webp","/images/work/misima/misima-web-deneyimi.webp"]){
+const r=await fetch(root+path);const html=await r.text();out('extra',path,r.status,r.headers.get('content-type'),html.match(/<meta[^>]+name="robots"[^>]+>/)?.[0],path.endsWith('json')?html.slice(0,190):'')
 }
 const xml=await(await fetch(root+'/sitemap-0.xml')).text(), paths=[...xml.matchAll(/<loc>https:\/\/qctcommerce\.com(\/[^<]*)<\/loc>/g)].map(m=>m[1]);
 out('paths',paths.length);
@@ -27,34 +26,32 @@ const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],me
 const schema=[];function walk(a){if(!a||typeof a!=='object')return;if(a['@type'])schema.push(a['@type']);Object.values(a).forEach(walk)}
 all('script[type="application/ld+json"]').forEach(x=>{try{walk(JSON.parse(x.textContent))}catch{schema.push('ERROR')}});
 const main=q('main')||document.body,body=main.innerText.replace(/\s+/g,' ');
-return {lang:document.documentElement.lang,title:document.title,desc:meta('description'),robots:meta('robots'),canonical:q('link[rel=canonical]')?.href,alt:all('link[hreflang]').map(x=>[x.hreflang,x.href]),h1:all('h1').map(x=>x.innerText),schema:[...new Set(schema.flat())],og:meta('og:image'),ogTitle:meta('og:title'),ogDesc:meta('og:description'),twitter:meta('twitter:card'),foot:q('footer#colophon')?.className,links:[...new Set(all('a[href]').filter(x=>x.origin===location.origin).map(x=>x.pathname+x.hash))],ids:all('[id]').map(x=>x.id),missingAlt:all('img:not([alt])').length,broken:all('img').filter(x=>x.complete&&!x.naturalWidth&&x.src).map(x=>x.src),length:body.length,text:body.slice(0,430),faq:main.querySelectorAll('details').length,hero:getComputedStyle(q('main h1')?.closest('section,header')||main).backgroundImage.includes('/atlas/')}
+let faq=0,missing=0,article=0,by=0,dates=0;
+const clean=x=>x.toLowerCase().replace(/[^\p{L}\d]/gu,'');
+const maintext=clean(main.textContent);
+function check(a){if(!a||typeof a!=='object')return;if(a['@type']==='Question'){faq++;if(!maintext.includes(clean(a.name||'')))missing++}if(a['@type']==='Article'){article++;if(a.author)by++;if(a.dateModified||a.datePublished)dates++}Object.values(a).forEach(check)}
+all('script[type="application/ld+json"]').forEach(x=>check(JSON.parse(x.textContent)));
+return {faq,missing,article,by,dates,text:body.slice(0,3600),ctas:main.querySelectorAll('a[href*="wa.me"],a[href*="iletisim"],a[href*="/contact/"],a[href*="/elaqe/"]').length,
+bad:all('main a').filter(e=>!e.innerText.trim()&&!e.ariaLabel&&!e.querySelector('img[alt]')).length,empty:all('main img[alt=""]').length,
+switches:all('.qct-desktop-languages a').map(e=>e.pathname),foot:getComputedStyle(q('footer')).backgroundColor,faqvisible:main.querySelectorAll('details summary').length}
 });
-data.status=res.status();data.final=page.url();data.xr=res.headers()['x-robots-tag'];
-const issues=[];
+out('meta',path,data);
+if(!examples.includes(path)&&!['/en/how-we-work/','/en/manufacturers/','/en/distributors-b2b/','/en/ecommerce-brands/','/en/exporters/','/en/web-design/','/seo-geo/','/en/contact/'].includes(path))continue;
 for(const width of [1536,390]){
-if(width===390)await page.setViewportSize({width,height:844});
-const flags=await page.evaluate(async()=>{
-await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-const f=[];
-if(document.documentElement.scrollWidth>innerWidth+1)f.push('wide');
-for(const x of document.querySelectorAll('main h1,main h2,main h3,main p,main li,footer a')){
-const b=x.getBoundingClientRect(),st=getComputedStyle(x);
-if(b.width<45||x.closest('[hidden],[aria-hidden=true],.ticker-track,.qct-marquee,.qctm-panel,.sr-only'))continue;
-let reason=b.left< -3||b.right>innerWidth+3||x.scrollWidth>x.clientWidth+4?'overflow':x.matches('h1,h2')&&b.height>parseFloat(st.lineHeight)*(innerWidth<600?5.2:3.2)?'long':x.matches('li')&&st.textAlign==='center'&&st.listStyleType!=='none'?'bullet':'';
-if(reason)f.push([reason,x.tagName,x.innerText.slice(0,38)])
+await page.setViewportSize({width,height:870});
+const locator=page.locator('footer#colophon').first();
+if(width===390 && path.includes('araclar')||width===390&&path==='/iletisim/'){
+ await locator.evaluate(el=>window.scrollTo({top:el.offsetTop-110,behavior:'instant'}));
+ await page.waitForTimeout(180);
+ out('bottom',path,(await page.screenshot({type:'jpeg',quality:65})).toString('base64'));
 }
-return f.slice(0,7)
-});if(flags.length)issues.push([width,flags]);
-if(examples.includes(path)){
-const footer=await page.locator('footer#colophon').first().boundingBox();
-if(footer){
-const pic=await page.screenshot({clip:{x:0,y:footer.y+await page.evaluate(()=>scrollY),width,height:Math.min(footer.height,1600)},type:'jpeg',timeout:6000}).catch(()=>null);
-if(pic)out('foot',path,width,(await sharp(pic).resize({width:320,height:440,fit:'inside'}).jpeg({quality:60}).toBuffer()).toString('base64'));
-}
-out('pic',path,width,(await sharp(await page.screenshot({type:'jpeg'})).resize({width:480,height:410,fit:'inside'}).jpeg({quality:64}).toBuffer()).toString('base64'))
+const bad=await page.evaluate(()=>[...document.querySelectorAll('main h1,main h2,main h3')].filter(e=>e.clientWidth>40&&e.scrollWidth>e.clientWidth+3).map(e=>[e.innerText.slice(0,65),e.clientWidth,e.scrollWidth,e.parentElement.className,getComputedStyle(e).overflow]));
+if(bad.length)out('overflow',path,width,bad);
+if(width===1536 && bad.length){
+const e=page.getByText(bad[0][0],{exact:false}).first();await e.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'})).catch(()=>{});
+out('detail',path,(await sharp(await page.screenshot({type:'jpeg'})).resize(650).jpeg({quality:68}).toBuffer()).toString('base64'))
 }
 }
-out('page',path,data,issues);
 }catch(e){out('fail',path,e.message.slice(0,120))}
 }
 }));
