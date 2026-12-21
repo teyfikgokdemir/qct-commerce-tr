@@ -1,4 +1,5 @@
 ---
+import { examples } from "../../../../data/market-examples";
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import Header from "../../../../components/Header.astro";
 import Footer from "../../../../components/Footer.astro";
@@ -17,8 +18,10 @@ export function getStaticPaths() {
 const { market, service } = Astro.props;
 const editorial = getLocationServiceIntro(market.alternateId, service.trSlug, "en");
 const isIndexable = isProgrammaticLocationServiceIndexable(market.alternateId, service.trSlug);
+const example = examples[market.id];
 const title = `${market.name} ${service.enName} Services | QCT Commerce`;
-const description = `${service.enName} for ${market.name}: ${service.enOutcome} Build a measurable, scalable digital growth system with QCT Commerce.`;
+const advice = service.enSlug === 'web-design' ? example.web : service.enSlug === 'ecommerce' ? example.shop : example.question;
+const description = `${service.enName} for ${market.name}. ${advice}`;
 const alternates = isIndexable ? [
   { lang: "tr-TR", href: trServicePath(market.alternateId, service) },
   { lang: "en", href: enServicePath(market.id, service) },
@@ -39,7 +42,7 @@ const breadcrumbs = [
       <nav aria-label="Market navigation" class="qct-location-parent"><a href="/en/location/">← All markets and locations</a></nav>
       <p class="eyebrow">{market.name.toUpperCase()} · {service.enName.toUpperCase()}</p>
       <h1>{service.enName} for {market.name}.</h1>
-      <p class="page-hero__lead">{editorial ? editorial.lead : <>For {market.name}, the objective is to {service.enIntent}. Scope is shaped around how {market.industries.slice(0, 2).join(" and ").toLowerCase()} businesses in this market build trust and capture demand.</>}</p>
+      <p class="page-hero__lead">{editorial ? editorial.lead : example.context}</p>
       <div class="hero__actions">
         <a class="button button--primary" href="/en/contact/">Discuss a project for {market.name}</a>
         <a class="button button--secondary" href={service.enCorePath}>Explore the core service</a>
@@ -52,12 +55,12 @@ const breadcrumbs = [
       <div class="section-heading">
         <p class="eyebrow">COMMERCIAL CONTEXT</p>
         <h2>What should {service.enName.toLowerCase()} solve for {market.name}?</h2>
-        <p>{market.commercialContext}{editorial && <>{' '}<a href={editorial.next.href}>{editorial.next.label}</a>.</>}</p>
+        <p>{service.enSlug === 'search-visibility' ? 'Start with a question a buyer might ask.' : 'Here is one way to put this into practice.'}{editorial && <>{' '}<a href={editorial.next.href}>{editorial.next.label}</a>.</>}</p>
       </div>
       <div class="service-grid">
         <article class="service-card"><h3>Outcome</h3><p>{service.enOutcome}</p></article>
-        <article class="service-card"><h3>Market fit</h3><p>The objective is to {market.marketAngle}; scope and messaging are built around that priority.</p></article>
-        <article class="service-card"><h3>Measurement</h3><p>Organic visibility, qualified enquiries, conversion paths and technical performance are measured together.</p></article>
+        <article class="service-card"><h3>{service.enSlug === "search-visibility" ? "Example search" : "A practical example"}</h3><p>{advice}</p></article>
+        <article class="service-card"><h3>What to track</h3><p>{service.enSlug === 'web-design' ? 'Compare visits to key pages with completed enquiries on mobile and desktop.' : service.enSlug === 'ecommerce' ? 'Check where shoppers leave checkout and how often they complete a purchase.' : 'Review search queries, clicks and enquiries for each landing page.'}</p></article>
       </div>
     </div>
   </section>
@@ -67,15 +70,15 @@ const breadcrumbs = [
       <div class="section-heading">
         <p class="eyebrow">SCOPE</p>
         <h2>Core delivery components.</h2>
-        <p>For {market.industries.join(", ")} businesses, these components are treated as parts of one commercial system rather than isolated tasks.</p>
+        <p>We agree on the first release and how to test it before development begins.</p>
       </div>
       <div class="service-grid">
         {service.enDeliverables.map((item, index) => {
-          const detail = index === 0
-            ? `We structure ${item.toLowerCase()} around the information and trust expectations of ${market.industries[0].toLowerCase()} buyers in ${market.name}.`
-            : index === 1
-              ? `${item} shortens the mobile path from discovery to a qualified product, service or project enquiry.`
-              : `We use ${item.toLowerCase()} to help businesses ${market.marketAngle}. Progress is tracked through clear technical signals and reporting.`;
+          const detail = ({
+            'ecommerce': ['Let shoppers compare products using the attributes that affect their choice.', 'Test shipping costs, payment errors and order confirmation on a phone.', 'Compare actual orders with recorded purchases to catch missing or duplicate events.'],
+            'web-design': ['Sketch the steps from the first visit to a useful enquiry.', 'Test navigation and forms with a narrow screen and a touch keyboard.', 'Check indexability and match structured data to visible page content.'],
+            'search-visibility': ['Group questions by topic and give each one a clear destination.', 'Check canonical URLs, language links and page markup.', 'Write concise answers and link to the evidence behind each claim.']
+          } as Record<string,string[]>)[service.enSlug][index];
           return <article class="service-card"><h3>{item}</h3><p>{detail}</p></article>;
         })}
       </div>

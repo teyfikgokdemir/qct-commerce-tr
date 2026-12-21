@@ -1,4 +1,5 @@
 ---
+import { examples } from "../../../data/market-examples";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Header from "../../../components/Header.astro";
 import Footer from "../../../components/Footer.astro";
@@ -13,8 +14,9 @@ export function getStaticPaths() {
 
 const { market } = Astro.props;
 const isCountry = market.type === "country";
+const example = examples[market.id];
 const title = `${market.name} Web Design & E-Commerce Agency | QCT Commerce`;
-const description = `Web design, e-commerce and SEO/GEO for ${market.name}. QCT Commerce helps ${market.marketAngle}.`;
+const description = `Web design, online stores and SEO for ${market.name}. ${example.question}`;
 const alternates = [
   { lang: "tr-TR", href: `/lokasyon/${market.alternateId}/` },
   { lang: "en", href: `/en/location/${market.id}/` },
@@ -35,7 +37,7 @@ const breadcrumbs = [
       <nav aria-label="Market navigation" class="qct-location-parent"><a href="/en/location/">← All markets and locations</a></nav>
       <p class="eyebrow">{isCountry ? "INTERNATIONAL MARKET" : "LOCAL GROWTH"} · {market.name.toUpperCase()}</p>
       <h1>Grow your online sales in {market.name}.</h1>
-      <p class="page-hero__lead">{market.id === 'azerbaijan' ? 'We help businesses in Türkiye and Azerbaijan reach buyers across both markets with multilingual websites and online stores.' : <>We build websites and online stores for {market.audience.charAt(0).toLowerCase() + market.audience.slice(1)} and help buyers find them in search.</>}</p>
+      <p class="page-hero__lead">{market.id === 'azerbaijan' ? 'We help businesses in Türkiye and Azerbaijan reach buyers across both markets with multilingual websites and online stores.' : example.context}</p>
       <div class="hero__actions">
         <a class="button button--primary" href="/en/contact/">Discuss a project for {market.name}</a>
         <a class="button button--secondary" href="/en/work/">View selected work</a>
@@ -48,7 +50,7 @@ const breadcrumbs = [
       <div class="section-heading">
         <p class="eyebrow">MARKET CONTEXT</p>
         <h2>How customers find and contact you in {market.name}</h2>
-        <p>{market.id === 'azerbaijan' ? 'Show buyers what you offer in their language and make it easy to request a quote.' : market.commercialContext}</p>
+        <p>{market.id === 'azerbaijan' ? 'Show buyers what you offer in their language and make it easy to request a quote.' : "Make it easy to compare options, ask a question and place an order."}</p>
       </div>
       <div class="service-grid">
         <article class="service-card"><h3>Search visibility</h3><p>We organise your service pages around the questions buyers ask in search engines and AI tools.</p></article>
@@ -65,20 +67,11 @@ const breadcrumbs = [
         <h2>Where to focus first in {market.name}</h2>
       </div>
       <div class="service-grid">
-        {market.priorityServices.map((service, index) => {
-          const sector = market.industries[index % market.industries.length];
-          const detail = market.id === 'azerbaijan' ? [
-            'Show potential partners what you do, who you work with and how to request a proposal.',
-            'Give buyers the same product details and ordering information in each language they use.',
-            'Track which searches lead to enquiries and route each request to the right sales team.'
-          ][index] : index === 0
-            ? `For ${sector.toLowerCase()} businesses, ${service.toLowerCase()} shapes the first trust and information layer a buyer sees.`
-            : index === 1
-              ? `In ${market.name}, we position ${service.toLowerCase()} within the path from discovery to a qualified commercial enquiry.`
-              : `We use ${service.toLowerCase()} to help businesses ${market.marketAngle}; content, technical foundations and measurement are aligned to that objective.`;
+        {[example.web, example.shop, example.question].map((detail, index) => {
+
           return (
             <article class="service-card">
-              <h3>{service}</h3>
+              <h3>{['Website content', 'Ordering', 'A buyer’s question'][index]}</h3>
               <p>{detail}</p>
             </article>
           );

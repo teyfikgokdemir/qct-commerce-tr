@@ -33,7 +33,7 @@ const {
   title,
   description,
   lang = 'tr',
-  image = '/og-commerce-1200x630.jpg',
+  image: suppliedImage = '/og-commerce-1200x630.jpg',
   imageWidth = 1200,
   imageHeight = 630,
   type = 'website',
@@ -115,7 +115,9 @@ const isInternational = isEnglish || isAzerbaijani;
 const locale = isAzerbaijani ? 'az_AZ' : isEnglish ? 'en_US' : 'tr_TR';
 const ogLocaleByLanguage: Record<string, string> = { 'tr-TR': 'tr_TR', en: 'en_US', 'az-AZ': 'az_AZ' };
 const alternateLocales = [...new Set(alternates.map((alternate) => ogLocaleByLanguage[alternate.lang]).filter((value) => value && value !== locale))];
-const imageAlt = isAzerbaijani ? 'QCT Commerce — veb sayt, e-ticarət və rəqəmsal satış sistemləri' : isEnglish ? 'QCT Commerce — E-commerce and digital commerce systems' : 'QCT Commerce — E-ticaret ve dijital ticaret sistemleri';
+const customCard = suppliedImage === '/og-commerce-1200x630.jpg';
+const image = customCard ? '/social' + currentPath.replace(/\/$/, '') + '/card.jpg' : suppliedImage;
+const imageAlt = customCard ? title : isAzerbaijani ? 'QCT Commerce — veb sayt, e-ticarət və rəqəmsal satış sistemləri' : isEnglish ? 'QCT Commerce — E-commerce and digital commerce systems' : 'QCT Commerce — E-ticaret ve dijital ticaret sistemleri';
 const languageTag = isAzerbaijani ? 'az-AZ' : isEnglish ? 'en-US' : 'tr-TR';
 const defaultDescription = isAzerbaijani
   ? 'QCT Commerce Azərbaycan şirkətləri üçün veb sayt, e-ticarət, SEO, GEO, AEO, AIO və rəqəmsal satış sistemləri qurur.'
@@ -247,6 +249,8 @@ const graphSchema = { '@context': 'https://schema.org', '@graph': [organizationS
     html body #primary .qct-v2 .qct-pathway-grid article ul {width:fit-content!important;max-width:100%;margin-inline:auto!important}
     html body #primary .qct-v2 .qct-offer-grid a small.offer-detail {max-width:100%!important;text-wrap:pretty!important;line-height:1.5!important}
     html body #primary .qct-v2 .qct-offer-grid a .qct-offer-price strong {white-space:nowrap}
+    html body #primary .qct-v2 .qct-offer-grid a .offer-divider{display:none!important}
+    html body #primary .qct-v2 .qct-offer-grid a .offer-extra{display:block!important;margin-top:.18rem}
     html body #primary [data-qct-az] .qct-hero .qct-eyebrow {background:#f6e5e7!important;color:#8e1830!important;-webkit-text-fill-color:#8e1830!important}
   }
 </style>

@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { trMarkets, programmaticServices, trServicePath, enServicePath } from './src/data/programmatic-markets.ts';
+import { enMarkets, trMarkets, programmaticServices, trServicePath, enServicePath } from './src/data/programmatic-markets.ts';
 import { portfolioRoutes } from './src/data/portfolio-discovery.ts';
 import { isProgrammaticLocationServiceIndexable } from './src/data/location-indexation.mjs';
 
@@ -24,6 +24,9 @@ const lastModified = new Map([
     '/seo-geo/', '/en/search-visibility/', '/az/seo-geo/',
     '/e-ticaret/', '/en/ecommerce/', '/az/e-ticaret/',
   ].map((path) => [path, '2026-12-17']),
+  ...['/', '/en/', '/az/', '/en/how-we-work/', '/en/exporters/', '/en/ecommerce-brands/', '/en/distributors-b2b/', '/en/manufacturers/',
+    ...enMarkets.flatMap(({id})=>[`/en/location/${id}/`, ...programmaticServices.map(s=>enServicePath(id,s))])
+  ].map(path=>[path, '2026-12-21']),
 ]);
 
 // deployment sync 2026-09-28
