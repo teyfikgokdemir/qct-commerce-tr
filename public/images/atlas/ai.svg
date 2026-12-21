@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520">
+<defs>
+ <linearGradient id="pane" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#edcaca"/></linearGradient>
+ <pattern id="mesh" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#93243b" opacity=".32"/></pattern>
+</defs>
+<rect width="400" height="520" fill="url(#mesh)"/>
+<g fill="none" stroke="#aa243e" opacity=".5">
+<ellipse cx="212" cy="260" rx="144" ry="198" transform="rotate(-27 212 260)" opacity=".38"/>
+<ellipse cx="212" cy="260" rx="150" ry="207" transform="rotate(-23 212 260)" opacity=".38"/>
+<ellipse cx="212" cy="260" rx="156" ry="216" transform="rotate(-19 212 260)" opacity=".38"/>
+<ellipse cx="212" cy="260" rx="162" ry="225" transform="rotate(-15 212 260)" opacity=".38"/>
+<ellipse cx="212" cy="260" rx="168" ry="234" transform="rotate(-11 212 260)" opacity=".38"/>
+<ellipse cx="212" cy="260" rx="174" ry="243" transform="rotate(-7 212 260)" opacity=".38"/>
+<ellipse cx="212" cy="260" rx="180" ry="252" transform="rotate(-3 212 260)" opacity=".38"/>
+<ellipse cx="212" cy="260" rx="186" ry="261" transform="rotate(1 212 260)" opacity=".38"/>
+<ellipse cx="212" cy="260" rx="192" ry="270" transform="rotate(5 212 260)" opacity=".38"/>
+<ellipse cx="212" cy="260" rx="198" ry="279" transform="rotate(9 212 260)" opacity=".38"/>
+<ellipse cx="212" cy="260" rx="204" ry="288" transform="rotate(13 212 260)" opacity=".38"/>
+<ellipse cx="212" cy="260" rx="210" ry="297" transform="rotate(17 212 260)" opacity=".38"/>
+<ellipse cx="212" cy="260" rx="216" ry="306" transform="rotate(21 212 260)" opacity=".38"/>
+<ellipse cx="212" cy="260" rx="222" ry="315" transform="rotate(25 212 260)" opacity=".38"/>
+</g>
+<g transform="rotate(-9 212 260)">
+<rect x="109" y="178" width="206" height="206" rx="44" fill="#b32644" opacity=".15"/>
+<rect x="109" y="157" width="206" height="206" rx="44" fill="url(#pane)" stroke="white" stroke-width="3"/>
+<g transform="translate(142 190) scale(1.4)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"><path stroke="#26344a" d="M26 26H74V74H26Z M36 26V12 M50 26V12 M64 26V12 M36 74V88 M50 74V88 M64 74V88 M12 36H26 M12 50H26 M12 64H26 M74 36H88 M74 50H88 M74 64H88"/><path stroke="#bc183b" d="M50 32Q52 48 68 50Q52 52 50 68Q48 52 32 50Q48 48 50 32Z"/></g></g>
+<circle cx="102" cy="85" r="6" fill="#b4233c"/><circle cx="310" cy="453" r="9" fill="#b4233c"/></svg>
