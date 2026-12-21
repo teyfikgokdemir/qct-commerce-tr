@@ -1134,3 +1134,39 @@ test('showcase layouts balance card sets and preserve narrow viewports', async t
   }
   assert.deepEqual(failures, []);
 });
+
+test('home system heading and introduction share a centred column in all locales', async t => {
+  for (const path of ['/', '/en/', '/az/']) {
+    const page = await pageFor(t,path,{reducedMotion:'reduce'});
+    for (const width of [390,1366,1920]) {
+      await page.setViewportSize({width,height:920});
+      const layout = await page.locator('.qct-system-heading').evaluate(async el => {
+        await document.fonts.ready;
+        const [title, intro] = [...el.children].map(node => {
+          const box = node.getBoundingClientRect();
+          const style = getComputedStyle(node);
+          return {centre:box.left+box.width/2,align:style.textAlign,lines:Math.round(box.height/parseFloat(style.lineHeight)),top:box.top,bottom:box.bottom};
+        });
+        return {title,intro};
+      });
+      for (const block of Object.values(layout)) {
+        assert.equal(block.align,'center',path);
+        assert.ok(Math.abs(block.centre-width/2)<2,path);
+        if(width>=1366) assert.equal(block.lines,1,path+' '+width);
+      }
+      assert.ok(layout.intro.top>layout.title.bottom,path);
+    }
+    await page.close();
+  }
+});
+
+test('website estimate controls stay within the mobile viewport',async t=>{
+  const path='/tr/araclar/web-sitesi-fiyat-hesaplama/';
+  const page=await pageFor(t,path,{reducedMotion:'reduce'});
+  for(const width of [320,360,390,768]){
+    await page.setViewportSize({width,height:844});
+    await page.evaluate(()=>document.fonts.ready);
+    await assertNoHorizontalOverflow(page,path);
+    assert.ok(await page.locator('.calc__form select').first().evaluate(el=>el.getBoundingClientRect().right<=innerWidth));
+  }
+});
