@@ -1159,3 +1159,14 @@ test('home system heading and introduction share a centred column in all locales
     await page.close();
   }
 });
+
+test('website estimate controls stay within the mobile viewport',async t=>{
+  const path='/tr/araclar/web-sitesi-fiyat-hesaplama/';
+  const page=await pageFor(t,path,{reducedMotion:'reduce'});
+  for(const width of [320,360,390,768]){
+    await page.setViewportSize({width,height:844});
+    await page.evaluate(()=>document.fonts.ready);
+    await assertNoHorizontalOverflow(page,path);
+    assert.ok(await page.locator('.calc__form select').first().evaluate(el=>el.getBoundingClientRect().right<=innerWidth));
+  }
+});
