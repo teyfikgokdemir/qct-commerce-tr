@@ -1240,3 +1240,23 @@ test('mobile ticker loops, pauses and respects motion settings',async t=>{
   assert.ok(await page.locator('.qct-proof-line').isVisible());
  }
 });
+
+test('mobile footer groups expand and recover at desktop width', async t=>{
+  for(const path of ['/','/e-ticaret/','/en/','/az/']){
+    const page=await pageFor(t,path,{reducedMotion:'reduce'});
+    const groups=page.locator('#colophon .ti-grid details, #colophon .qcte-grid nav');
+    assert.ok(await groups.count()>=3,path);
+    for(const group of await groups.all()){
+      const link=group.locator('a').first();
+      assert.equal(await link.isVisible(),false,path);
+      await group.locator('summary,button').first().click();
+      assert.ok(await link.isVisible(),path);
+      await assertNoHorizontalOverflow(page,path);
+    }
+    await page.waitForSelector('html[data-footer-visible]');
+    assert.equal(await page.locator('.qct-whatsapp').first().isVisible(),false);
+    await page.setViewportSize({width:1366,height:900});
+    await page.waitForSelector('#colophon .qcte-grid button',{state:'detached'});
+    for(const group of await groups.all())assert.ok(await group.locator('a').first().isVisible(),path);
+  }
+});
