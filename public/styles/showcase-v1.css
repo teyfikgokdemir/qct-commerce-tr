@@ -175,7 +175,7 @@ html body #primary .qct-edge .qct-edge-story .qct-edge-topline .qct-section-labe
  html body[data-route="/e-ticaret/"] #primary .qct-svc-grid:has(>:nth-child(5):last-child)>*{grid-column:span 2}
  html body[data-route="/e-ticaret/"] #primary .qct-svc-grid:has(>:nth-child(5):last-child)>:nth-child(n+4){grid-column:span 3}
 }
-html body[data-route="/e-ticaret/"] #primary .qct-svc-grid:has(>:nth-child(5):last-child) h3{font-size:clamp(1.1rem,1.35vw,1.35rem)!important;text-wrap:balance}
+html body[data-route="/e-ticaret/"] #primary .qct-svc-grid:has(>:nth-child(5):last-child) h3{font-size:clamp(1.0625rem,1.17vw,1.15rem)!important;text-wrap:balance}
 html body[data-route="/e-ticaret/"] #primary .qct-svc-grid:has(>:nth-child(5):last-child) p{text-wrap:pretty}
 
 /* Edge illustrations leave the centre clear for localised copy. */
@@ -211,3 +211,5 @@ html body[data-route]:is([data-route="/yeni-nesil-web-altyapisi/"],[data-route="
   background-size:86px auto,cover!important;
  }
 }
+
+html body[data-route="/e-ticaret/"] #primary .qct-svc-grid:has(>:nth-child(5):last-child) .qct-svc-card__top{gap:.4rem!important}
