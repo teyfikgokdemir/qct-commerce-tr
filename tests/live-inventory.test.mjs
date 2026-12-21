@@ -22,6 +22,7 @@ test('visual inventory',async()=>{
  const errors=await page.evaluate(async()=>{
  await document.fonts.ready;
  const out=[];
+ if(location.pathname.includes('/web-sitesi-fiyat-hesaplama/'))console.log('CALC',innerWidth,document.documentElement.scrollWidth,document.querySelector('link[href*=showcase]')?.href);
  if(document.documentElement.scrollWidth>innerWidth+1)out.push('wide '+document.documentElement.scrollWidth);
  for(const e of document.querySelectorAll('main h1,main h2,main h3,main p,main a.button')){
  const r=e.getBoundingClientRect();
@@ -30,6 +31,7 @@ test('visual inventory',async()=>{
  }
  return out.slice(0,4);
  });
+ if(path.includes('/web-sitesi-fiyat-hesaplama/'))console.log('CALC',width,await page.evaluate(()=>[document.documentElement.scrollWidth,document.querySelector('link[href*=showcase]')?.href,getComputedStyle(document.querySelector('.calc__shell')).gridTemplateColumns]));
  if(errors.length)flags.push([path,errors]);
  if(path==='/en/')console.log('HERO',width,(await page.locator('.qct-system-heading').screenshot({type:'jpeg',scale:'css',timeout:5000})).toString('base64'));
  const pic=await page.screenshot({fullPage:true,type:'jpeg',quality:68,timeout:12000});
