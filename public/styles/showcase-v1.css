@@ -150,14 +150,6 @@ html body #primary :is(h1,h2,h3){transition-property:color,text-shadow!important
   html body #primary *,html body #primary *::before,html body #primary *::after{transition-duration:0s!important;transition-delay:0s!important}
 }
 
-/* Allow native controls to shrink below their longest option. */
-.calc .calc__shell :is(.calc__form,.calc__results,label,select,input,.check__text){min-inline-size:0;overflow-wrap:anywhere}
-.calc .calc__shell :is(select,input[type=number],.calc__cta){box-sizing:border-box;max-inline-size:100%}
-.calc .calc__shell select{width:100%;text-overflow:ellipsis}
-@media(max-width:900px){
-  .calc .calc__shell{grid-template-columns:minmax(0,1fr)}
-  .calc .calc__range{font-size:clamp(1.25rem,5vw,2rem);white-space:normal}
-}
 html body #primary :is(.qct-int-case__split,.qct-brief__grid,.premium-final__grid) h2{
   font-size:clamp(1.6rem,2.45vw,2.65rem)!important;line-height:1.14!important;text-wrap:balance
 }
