@@ -11,7 +11,7 @@ interface Props {
 const { lang } = Astro.props;
 
 const isEnglish = lang === 'en';
-const seo = isEnglish ? { title: 'Professional Website Design & Development | QCT Commerce', description: 'Professional business website design and development in Türkiye: responsive corporate sites, redesign, multilingual websites and e-commerce as an additional service.' } : {
+const seo = isEnglish ? { title: 'Professional Website Design & Development | QCT Commerce', description: 'We build and redesign business websites and online stores in Türkiye, with multilingual content, mobile layouts and technical SEO.' } : {
   title: 'Kurumsal Web Sitesi Tasarımı ve Yapımı | QCT Commerce',
   description: 'Kurumsal web sitesi yapımı, profesyonel web tasarım, site yenileme ve çok dilli web sitesi geliştirme. Mobil uyumlu tasarım, teknik SEO ve şeffaf proje kapsamı.',
 };
@@ -21,14 +21,14 @@ const alternates = [
   { lang: 'az-AZ', href: '/az/' },
 ];
 const faqItems = isEnglish ? [
-  { q: 'How do I appear on Google?', a: 'Your website needs crawlable architecture, useful service and product pages, technical SEO, internal links, structured data and consistent trust signals.' },
-  { q: 'How can my company appear in ChatGPT?', a: 'There is no single setting or guarantee. Clear and verifiable company information, original content, strong entity signals and technical accessibility are important.' },
+  { q: 'How do I appear on Google?', a: 'Check a page in Google Search Console using URL Inspection. If Google can access it, make sure the page answers a specific customer question and link to it from a relevant page.' },
+  { q: 'How can my company appear in ChatGPT?', a: 'Publish clear service details, original examples and verifiable company information. Check that OAI-SearchBot can access the public pages you want it to find. Inclusion is not guaranteed.' },
   { q: 'Where should I start with SEO?', a: 'Start by auditing the current technical state, the searches you need to appear for and the commercial objective.' },
   { q: 'Why is my website not showing on Google?', a: 'Indexing issues, weak content, poor architecture, technical errors, limited internal linking, a new domain or strong competition can all contribute.' },
   { q: 'Is the calculator amount a fixed quote?', a: 'No. It is a starting price for standard scope. Special integrations and custom development are scoped separately.' },
 ] : [
   { q: 'Google’da nasıl çıkarım?', a: 'Sitenin taranabilir ve indekslenebilir olması, doğru hizmet ve ürün sayfaları, arama niyetine uygun içerik, teknik SEO, iç bağlantılar, yapılandırılmış veri ve güven sinyallerinin birlikte çalışması gerekir.' },
-  { q: 'ChatGPT’de firmam nasıl görünür?', a: 'Tek bir ayar veya garanti yoktur. Marka ve hizmet bilgilerinin açık, doğrulanabilir ve tutarlı olması; özgün içerik, güçlü entity sinyalleri, kaynak niteliğinde sayfalar ve teknik erişilebilirlik önemlidir.' },
+  { q: 'ChatGPT’de firmam nasıl görünür?', a: 'Hizmetlerinizi, iletişim bilgilerinizi ve doğrulanabilir proje örneklerini yayımlayın. OAI-SearchBot’un bu sayfalara erişebildiğini kontrol edin. Bunlar ChatGPT’de önerilme garantisi vermez.' },
   { q: 'SEO yaptırmak istiyorum. Nereden başlamalıyım?', a: 'İlk adım mevcut sitenin teknik durumunu, görünmek istediğiniz sorguları ve ticari hedefinizi belirlemektir. Analiz sonrası teknik SEO, içerik, hız ve sayfa mimarisi çalışmalarından gerçekten gerekenler seçilir.' },
   { q: 'Web sitem neden Google’da çıkmıyor?', a: 'İndeksleme sorunları, zayıf içerik, yanlış sayfa yapısı, düşük teknik kalite, yetersiz iç bağlantı, yeni alan adı veya yüksek rekabet neden olabilir. Search Console ve teknik yapı birlikte kontrol edilmelidir.' },
   { q: 'Fiyat hesaplayıcıdaki tutar kesin fiyat mı?', a: 'Hayır. Gösterilen tutarlar standart kapsam için başlangıç fiyatıdır. Özel entegrasyon, yoğun varyant yapısı veya standart dışı geliştirme varsa kapsam ayrıca netleştirilir.' },

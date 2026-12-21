@@ -54,7 +54,7 @@ const breadcrumbs = [
     <div class="container">
       <div class="section-heading">
         <p class="eyebrow">COMMERCIAL CONTEXT</p>
-        <h2>What should {service.enName.toLowerCase()} solve for {market.name}?</h2>
+        <h2>{service.enSlug === "ecommerce" ? "Online orders" : service.enSlug === "web-design" ? "Website planning" : "Search visibility"} in {market.name}</h2>
         <p>{service.enSlug === 'search-visibility' ? 'Start with a question a buyer might ask.' : 'Here is one way to put this into practice.'}{editorial && <>{' '}<a href={editorial.next.href}>{editorial.next.label}</a>.</>}</p>
       </div>
       <div class="service-grid">

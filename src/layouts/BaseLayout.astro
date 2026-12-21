@@ -1,4 +1,5 @@
 ---
+import { titles, descriptions } from "../data/search-snippets";
 import motionStyles from "../styles/qct-commerce-motion.css?raw";
 import CookieConsent from '../components/CookieConsent.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
@@ -30,8 +31,8 @@ export interface Props {
 }
 
 const {
-  title,
-  description,
+  title: sourceTitle,
+  description: sourceDescription,
   lang = 'tr',
   image: suppliedImage = '/og-commerce-1200x630.jpg',
   imageWidth = 1200,
@@ -101,6 +102,8 @@ addLocaleCluster('/amazon-amerika-magaza-kurulumu/', '/en/amazon-us-store-setup/
 for (const item of localeParityClusters) addLocaleCluster(item.tr, item.en, item.az);
 
 const currentPath = Astro.url.pathname;
+const title = titles[currentPath] ?? sourceTitle;
+const description = descriptions[currentPath] ?? sourceDescription;
 const pairedPath = parityRoutes[currentPath];
 const cluster = localeClusters[currentPath];
 const clusterAlternates = cluster ? [
@@ -240,7 +243,10 @@ const graphSchema = { '@context': 'https://schema.org', '@graph': [organizationS
   <link rel="stylesheet" href="/styles/commerce-palette.css?v=20261221-7" />
   <link rel="stylesheet" href="/styles/showcase-v1.css?v=20261221-179" />
 <style is:global>
-  #masthead .qct-desktop-languages span, .qctm-languages span {font-size:.8rem;font-weight:600;padding:.3rem .6rem}
+  html body #masthead .qct-desktop-languages span {color:#562831!important;white-space:nowrap;font-size:.76rem;font-weight:600;padding:.3rem .45rem}
+  .qctm-languages span {font-size:.8rem;font-weight:600;padding:.3rem .6rem}
+  html:lang(az) body #primary .qct-v2[data-qct-az] .qct-hero .qct-hero-copy > .qct-eyebrow {color:#871932!important;background:#f6e5e7!important;-webkit-text-fill-color:#871932!important}
+  html body #primary .page-hero h1, html body #primary .section-heading h2 {text-wrap:balance}
   #primary .qct-method-grid h3, #primary .process-grid h3 {white-space:normal!important;text-wrap:balance;overflow-wrap:anywhere}
   @media(min-width:1100px){html body #primary .process-grid:has(>article:nth-child(8):last-child){grid-template-columns:repeat(4,minmax(0,1fr))!important}}
   @media(max-width:760px){

@@ -1,5 +1,5 @@
 # QCT Commerce — Detailed public site reference
-Updated: 2026-12-17
+Updated: 2026-12-21
 Canonical site: https://qctcommerce.com/
 Shorter reference: https://qctcommerce.com/llms.txt
 
@@ -85,6 +85,15 @@ Shorter reference: https://qctcommerce.com/llms.txt
 - B2B wholesale & dealer portal guide 2026: https://qctcommerce.com/blog/b2b-toptan-satis-e-ticaret-sitesi-nasil-kurulur/ | https://qctcommerce.com/en/blog/b2b-wholesale-ecommerce-portal-setup-2026/ | https://qctcommerce.com/az/bloq/b2b-topdansatis-e-ticaret-portali-qurulmasi-2026/
 
 ## Target-market and location content
+
+Examples on market pages illustrate possible buyer journeys. They do not establish a local office, completed engagement or measured result. Refer to the portfolio for project evidence.
+- Azerbaijan, English overview: https://qctcommerce.com/en/location/azerbaijan/
+- Azerbaijani services and local terms: https://qctcommerce.com/az/xidmetler/
+- Turkish calculators use visitor assumptions and provide estimates. They are not binding quotes.
+  - Marketplace commission: https://qctcommerce.com/tr/araclar/pazaryeri-komisyon-hesaplama/
+  - Website budget: https://qctcommerce.com/tr/araclar/web-sitesi-fiyat-hesaplama/
+  - E-commerce operating costs: https://qctcommerce.com/tr/araclar/e-ticaret-maliyet-hesaplama/
+
 - Turkish market hub: https://qctcommerce.com/lokasyon/
 - English market hub: https://qctcommerce.com/en/location/
 - These hubs cover different market needs and service intents, not physical office listings. The Azerbaijani site does not duplicate this route family.
