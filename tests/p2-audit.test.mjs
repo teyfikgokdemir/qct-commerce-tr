@@ -1281,3 +1281,29 @@ test('mobile introductions, footer branding and every price category align centr
     }
   }
 });
+
+test('mobile portfolio facts share equal tracks with a full-width final odd entry',async t=>{
+  const page=await pageFor(t,'/calismalar/',{reducedMotion:'reduce'});
+  for(const path of ['/calismalar/','/en/work/','/az/isler/']){
+    await page.goto(base+path);
+    for(const width of [320,390,430]){
+      await page.setViewportSize({width,height:850});
+      const sets=await page.locator('.qct-portfolio-grid .qct-work-facts-grid').evaluateAll(async grids=>{
+        await document.fonts.ready;
+        return grids.map(grid=>{
+          const entries=[...grid.children];
+          const rows=entries.map(el=>el.getBoundingClientRect());
+          return {count:entries.length,ok:entries.every((el,i)=>{
+            const full=i===entries.length-1 && i%2===0;
+            return Math.abs(rows[i].width-grid.clientWidth/(full?1:2))<2 &&
+              (i%2===0 || rows[i].top===rows[i-1].top) &&
+              el.scrollWidth<=el.clientWidth+1 && getComputedStyle(el).textAlign==='center';
+          })};
+        });
+      });
+      assert.ok(sets.length && sets.every(s=>s.ok),path+' '+width+' '+JSON.stringify(sets));
+      if(path==='/calismalar/')assert.ok(sets.some(s=>s.count===3));
+      await assertNoHorizontalOverflow(page,path);
+    }
+  }
+});

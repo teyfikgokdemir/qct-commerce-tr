@@ -78,4 +78,57 @@ const additions: Card[] = addedProjects.map(project => {
   .qct-portfolio-card__services { margin-top: 16px; font-size: .88rem; }
   .qct-portfolio-card__actions { margin-top: auto; padding-top: 14px; }
   .qct-portfolio-grid .qct-work-link { margin: 0; }
+  @media (max-width: 650px) {
+    html body #primary .qct-portfolio-grid .qct-work-card .qct-work-facts-grid {
+      display:grid!important;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:1px!important;
+      align-items:stretch;
+      padding:0!important;
+      border:1px solid #e2d7ca;
+      border-radius:14px;
+      overflow:hidden;
+      background:#e2d7ca;
+      box-shadow:0 4px 12px #42211706;
+    }
+    html body #primary .qct-portfolio-grid .qct-work-facts-grid .qct-work-fact-pill {
+      display:flex!important;
+      flex-direction:column;
+      align-items:center!important;
+      justify-content:center!important;
+      gap:5px;
+      min-width:0;
+      width:auto!important;
+      margin:0!important;
+      padding:13px 6px!important;
+      border:0!important;
+      border-radius:0!important;
+      box-shadow:none!important;
+      background:#fffaf5!important;
+      text-align:center!important;
+    }
+    html body #primary .qct-portfolio-grid .qct-work-fact-pill:last-child:nth-child(odd) {
+      grid-column:1/-1;
+      background:linear-gradient(110deg,#fff8f3,#f9efeb)!important;
+    }
+    html body #primary .qct-portfolio-grid .qct-work-fact-pill :is(small,strong) {
+      max-width:100%;
+      white-space:normal!important;
+      text-align:center!important;
+      text-wrap:balance;
+      line-height:1.35!important;
+      overflow-wrap:anywhere;
+      justify-content:center;
+    }
+    html body #primary .qct-portfolio-grid .qct-work-fact-pill small {
+      color:#655f5c!important;font-size:.625rem!important;letter-spacing:.065em!important;
+    }
+    html body #primary .qct-portfolio-grid .qct-work-fact-pill strong {
+      font-size:.8125rem!important;color:#98233c!important;
+    }
+    html body #primary .qct-portfolio-grid :is(.qct-portfolio-card__services,.qct-portfolio-card__actions) {
+      justify-content:center;text-align:center;
+    }
+    html body #primary .qct-portfolio-grid .qct-portfolio-card__details div {text-align:center;text-wrap:balance}
+  }
 </style>
