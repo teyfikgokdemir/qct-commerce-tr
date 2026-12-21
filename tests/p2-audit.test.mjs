@@ -1214,3 +1214,21 @@ test('mobile hero benefits form one equal row without clipped labels',async t=>{
     }
   }
 });
+
+test('mobile ticker loops, pauses and respects motion settings',async t=>{
+ for(const path of ['/','/en/','/az/']){
+  const page=await pageFor(t,path,{reducedMotion:'no-preference'});
+  const track=page.locator('.ticker-track');
+  for(const width of [320,390,760]){
+   await page.setViewportSize({width,height:850});
+   assert.ok(await track.isVisible(),path);
+   assert.equal(await page.locator('.qct-proof-line').isVisible(),false);
+   assert.ok(await track.evaluate(el=>el.getAnimations().length>0 && el.scrollWidth/3*2>=el.parentElement.clientWidth && document.documentElement.scrollWidth<=innerWidth+1));
+  }
+  await page.locator('.ticker-toggle input').check();
+  assert.equal(await track.evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
+  await page.setViewportSize({width:1366,height:850});
+  assert.equal(await track.isVisible(),false);
+  assert.ok(await page.locator('.qct-proof-line').isVisible());
+ }
+});
