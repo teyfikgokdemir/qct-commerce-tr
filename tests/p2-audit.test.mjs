@@ -1223,7 +1223,12 @@ test('mobile ticker loops, pauses and respects motion settings',async t=>{
    await page.setViewportSize({width,height:850});
    assert.ok(await track.isVisible(),path);
    assert.equal(await page.locator('.qct-proof-line').isVisible(),false);
-   assert.ok(await track.evaluate(el=>el.getAnimations().length>0 && el.scrollWidth/3*2>=el.parentElement.clientWidth && document.documentElement.scrollWidth<=innerWidth+1));
+   const state=await track.evaluate(async el=>{
+    await document.fonts.ready;
+    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+    return [el.getAnimations().length,el.scrollWidth,el.parentElement.clientWidth,document.documentElement.scrollWidth,innerWidth,getComputedStyle(el).animationName];
+   });
+   assert.ok(state[0]>0 && state[1]*2/3>=state[2] && state[3]<=state[4]+1,path+' '+state.join(' '));
   }
   assert.equal(await page.locator('.hero-ticker :is(input,button)').count(),0);
   await page.locator('.hero-ticker').hover();
