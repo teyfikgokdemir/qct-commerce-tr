@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
+import sharp from "sharp";
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -46,6 +47,15 @@ test('Sitemap pages fit desktop and mobile and use the shared footer', {timeout:
             }
             return errors;
           });
+          if(['/','/az/','/en/','/en/location/adana/ecommerce/','/en/how-we-work/','/tr/araclar/'].includes(url)){
+            console.log('SHOT',url,width,(await sharp(await page.screenshot()).resize({width:width===390?230:480}).jpeg({quality:65}).toBuffer()).toString('base64'));
+          }
+          if(width===1536){
+            const [title,desc,image]=await page.evaluate(()=>[document.title,document.querySelector('meta[name=description]')?.content,document.querySelector('meta[property="og:image"]')?.content]);
+            if(title.length>65||desc?.length>165)console.log('METAINFO',JSON.stringify([url,title,desc]));
+            if(image?.includes('/social/'))assert.ok(fs.existsSync('dist'+new URL(image).pathname),image);
+            if(url==='/az/'||url==='/en/how-we-work/')console.log('CARD',url,width,(await sharp('dist'+new URL(image).pathname).resize(400).jpeg().toBuffer()).toString('base64'));
+          }
           if(issues.length)problems.push([url,width,issues]);
         }
       }

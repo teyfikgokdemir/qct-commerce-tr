@@ -219,7 +219,10 @@ const contactHref = isAzerbaijani ? '/az/elaqe/' : isEnglish ? '/en/contact/' : 
     <div class="qcte-editorial__lead">
       <div class="qcte-brand">
         <a href={homeHref} class="qcte-logo" aria-label={homeLabel}>
-          <img src="/images/qct-commerce-primary-dark-cherry-v1.webp" width="940" height="490" alt="QCT Commerce" loading="lazy" decoding="async" />
+          <picture>
+            <source media="(max-width:760px)" srcset="/images/qct-commerce-horizontal-dark-cherry-v1.webp" width="1574" height="310" />
+            <img src="/images/qct-commerce-primary-dark-cherry-v1.webp" width="940" height="490" alt="QCT Commerce" loading="lazy" decoding="async" />
+          </picture>
         </a>
         <p class="qcte-eyebrow">{editorial.eyebrow}</p>
         <h2 class="qcte-brand__title">{editorial.title}</h2>
