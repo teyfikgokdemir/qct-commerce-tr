@@ -427,8 +427,8 @@ html body footer.site-footer--editorial .qcte-bottom__legal a:is(:hover, :focus-
 }
 
 @media (max-width: 760px) {
-  html body #primary .qct-v2 .qct-hero-actions a.qct-text-link {
-    border-color: #cbbcb1 !important;
+  html body #primary .qct-v2 :is(.qct-platform-checklist, .qct-benefits) .qct-hero-actions a.qct-text-link {
+    border-color: var(--home-outline) !important;
   }
   html body #primary .qct-v2 :is(.qct-platform-hero, .qct-pricing-hero, .qct-close) .qct-hero-actions a.qct-text-link {
     border-color: #a77b83 !important;
