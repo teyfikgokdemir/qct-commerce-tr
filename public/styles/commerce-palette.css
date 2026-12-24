@@ -330,6 +330,28 @@ html body #primary :is(.qct-close, .qct-system, .qct-image-story, .qct-ecosystem
   outline-color: var(--home-cream) !important;
 }
 
+/* Integration ribbon: retain the dark surface, match the active cherry palette. */
+html body #primary .qct-motion-home .qct-ecosystem .qct-marquee-item small {
+  color: #c5c2c0 !important;
+  background: transparent !important;
+}
+
+html body #primary .qct-motion-home .qct-ecosystem .qct-marquee-item:is(:hover, :focus-visible) {
+  background: #442633 !important;
+  border-color: #e68ba0 !important;
+  filter: none;
+  box-shadow: 0 10px 24px -4px #b4233c26, inset 0 1px 0 #e68ba044;
+}
+
+html body #primary .qct-motion-home .qct-ecosystem .qct-marquee-item:is(:hover, :focus-visible) small {
+  color: #f8c0ca !important;
+  background: transparent !important;
+}
+
+html body #primary .qct-motion-home .qct-ecosystem .qct-marquee-item:is(:hover, :focus-visible) strong {
+  color: #f5f6f8 !important;
+}
+
 /* Keep the original dark system section, but use warm chrome and cherry accents. */
 html body #primary .qct-motion-home .qct-system :is(.qct-system-console, .qct-system-stage, .qct-system-panel) {
   border-color: #5b414b !important;
