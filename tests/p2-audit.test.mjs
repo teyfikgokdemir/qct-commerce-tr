@@ -51,6 +51,69 @@ async function pageFor(t, path = '/', options = {}) {
   await page.goto(base + path);
   return page;
 }
+test('homepage integration ribbon uses the cream and cherry palette with readable hover and keyboard focus', async t => {
+  const luminance = color => {
+    const rgb = color.match(/\d+(?:\.\d+)?/g).slice(0, 3).map(Number).map(v => {
+      const x = v / 255;
+      return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+  };
+  const contrast = (a, b) => (Math.max(luminance(a), luminance(b)) + 0.05) / (Math.min(luminance(a), luminance(b)) + 0.05);
+  for (const path of ['/', '/en/', '/az/']) {
+    const page = await pageFor(t, path, { viewport: { width: 1920, height: 900 }, reducedMotion: 'reduce' });
+    const item = page.locator('.qct-ecosystem .qct-marquee-group').first().locator('.qct-marquee-item', { hasText: 'PayTR' });
+    const ribbon = await page.locator('.qct-ecosystem').evaluate(el => ({ image: getComputedStyle(el).backgroundImage, title: getComputedStyle(el.querySelector('.qct-section-label')).color, lead: getComputedStyle(el.querySelector('.qct-ecosystem-head > span')).color }));
+    assert.match(ribbon.image, /linear-gradient.*rgb\(247, 243, 236\)/, `${path}: cream ribbon backdrop`);
+    assert.ok(contrast(ribbon.title, 'rgb(239, 231, 220)') >= 4.5, `${path}: ribbon heading contrast`);
+    assert.ok(contrast(ribbon.lead, 'rgb(239, 231, 220)') >= 4.5, `${path}: ribbon lead contrast`);
+    await item.scrollIntoViewIfNeeded();
+    const colors = () => item.evaluate(el => ({ background: getComputedStyle(el).backgroundColor, border: getComputedStyle(el).borderTopColor, label: getComputedStyle(el.querySelector('small')).color, name: getComputedStyle(el.querySelector('strong')).color, focus: getComputedStyle(el).outlineStyle }));
+    // The previous Titanium hover used blue for both the surface and category text.
+    await item.hover();
+    await page.waitForFunction(el => getComputedStyle(el).backgroundColor === 'rgb(244, 228, 230)', await item.elementHandle());
+    const hover = await colors();
+    assert.equal(hover.border, 'rgb(180, 35, 60)', path);
+    assert.ok(contrast(hover.label, hover.background) >= 4.5, `${path}: category hover contrast`);
+    assert.ok(contrast(hover.name, hover.background) >= 4.5, `${path}: name hover contrast`);
+    await page.mouse.move(5, 5);
+    await page.keyboard.press('Tab');
+    await item.focus();
+    await page.waitForFunction(el => el.matches(':focus-visible'), await item.elementHandle());
+    await page.waitForFunction(el => getComputedStyle(el).backgroundColor === 'rgb(244, 228, 230)', await item.elementHandle());
+    const focused = await colors();
+    assert.notEqual(focused.focus, 'none', path);
+    assert.ok(contrast(focused.label, focused.background) >= 4.5, `${path}: category focus contrast`);
+    await page.close();
+  }
+});
+
+test('footer legal and utility links retain the cherry accent on desktop and mobile', async t => {
+  for (const path of ['/', '/en/', '/az/']) {
+    for (const viewport of [{ width: 1536, height: 940 }, { width: 390, height: 844 }]) {
+      const page = await pageFor(t, path, { viewport, reducedMotion: 'reduce' });
+      const reject = page.locator('[data-cookie-reject]');
+      if (await reject.isVisible()) await reject.click();
+      const legal = page.locator('.qcte-bottom__legal a').first();
+      await legal.hover();
+      await page.waitForFunction(el => getComputedStyle(el).color === 'rgb(255, 170, 180)', await legal.elementHandle());
+      await page.mouse.move(3, 3);
+      await page.keyboard.press('Tab');
+      await legal.focus();
+      await page.waitForFunction(el => el.matches(':focus-visible') && getComputedStyle(el).outlineColor === 'rgb(255, 170, 180)', await legal.elementHandle());
+      const utilities = page.locator('.qcte-utility__links a');
+      if (path === '/en/') assert.equal(await utilities.count(), 0, 'English footer has no utility row');
+      else {
+        assert.ok(await utilities.count() > 0, `${path}: utility links`);
+        const utility = utilities.first();
+        await utility.hover();
+        await page.waitForFunction(el => getComputedStyle(el).borderTopColor === 'rgba(238, 120, 144, 0.42)', await utility.elementHandle());
+      }
+      await page.close();
+    }
+  }
+});
+
 async function message(page) {
   return new URL(await page.locator('[data-whatsapp]').getAttribute('href')).searchParams.get('text');
 }
