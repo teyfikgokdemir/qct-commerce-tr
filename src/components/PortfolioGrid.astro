@@ -19,7 +19,7 @@ const additions: Card[] = addedProjects.map(project => {
     sector: project.sector[lang],
     summary: project.label[lang],
     ...(preview ? { image: { ...preview, alt: `${project.name} ${labels.preview}` } } : {}),
-    liveUrl: project.url,
+    liveUrl: project.id === 'qctone' && lang === 'en' ? 'https://qctone.com/en/' : project.url,
     caseHref: getAddedCasePath(project.id, lang),
     facts: [{ label: labels.type, value: project.sector[lang] }],
     added: true,
