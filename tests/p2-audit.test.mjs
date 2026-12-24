@@ -63,20 +63,24 @@ test('homepage integration ribbon uses the cream and cherry palette with readabl
   for (const path of ['/', '/en/', '/az/']) {
     const page = await pageFor(t, path, { viewport: { width: 1920, height: 900 }, reducedMotion: 'reduce' });
     const item = page.locator('.qct-ecosystem .qct-marquee-group').first().locator('.qct-marquee-item', { hasText: 'PayTR' });
+    const ribbon = await page.locator('.qct-ecosystem').evaluate(el => ({ image: getComputedStyle(el).backgroundImage, title: getComputedStyle(el.querySelector('.qct-section-label')).color, lead: getComputedStyle(el.querySelector('.qct-ecosystem-head > span')).color }));
+    assert.match(ribbon.image, /linear-gradient.*rgb\(247, 243, 236\)/, `${path}: cream ribbon backdrop`);
+    assert.ok(contrast(ribbon.title, 'rgb(239, 231, 220)') >= 4.5, `${path}: ribbon heading contrast`);
+    assert.ok(contrast(ribbon.lead, 'rgb(239, 231, 220)') >= 4.5, `${path}: ribbon lead contrast`);
     await item.scrollIntoViewIfNeeded();
     const colors = () => item.evaluate(el => ({ background: getComputedStyle(el).backgroundColor, border: getComputedStyle(el).borderTopColor, label: getComputedStyle(el.querySelector('small')).color, name: getComputedStyle(el.querySelector('strong')).color, focus: getComputedStyle(el).outlineStyle }));
     // The previous Titanium hover used blue for both the surface and category text.
     await item.hover();
-    await page.waitForFunction(el => getComputedStyle(el).backgroundColor === 'rgb(68, 38, 51)', await item.elementHandle());
+    await page.waitForFunction(el => getComputedStyle(el).backgroundColor === 'rgb(244, 228, 230)', await item.elementHandle());
     const hover = await colors();
-    assert.equal(hover.border, 'rgb(230, 139, 160)', path);
+    assert.equal(hover.border, 'rgb(180, 35, 60)', path);
     assert.ok(contrast(hover.label, hover.background) >= 4.5, `${path}: category hover contrast`);
     assert.ok(contrast(hover.name, hover.background) >= 4.5, `${path}: name hover contrast`);
     await page.mouse.move(5, 5);
     await page.keyboard.press('Tab');
     await item.focus();
     await page.waitForFunction(el => el.matches(':focus-visible'), await item.elementHandle());
-    await page.waitForFunction(el => getComputedStyle(el).backgroundColor === 'rgb(68, 38, 51)', await item.elementHandle());
+    await page.waitForFunction(el => getComputedStyle(el).backgroundColor === 'rgb(244, 228, 230)', await item.elementHandle());
     const focused = await colors();
     assert.notEqual(focused.focus, 'none', path);
     assert.ok(contrast(focused.label, focused.background) >= 4.5, `${path}: category focus contrast`);

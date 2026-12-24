@@ -330,26 +330,88 @@ html body #primary :is(.qct-close, .qct-system, .qct-image-story, .qct-ecosystem
   outline-color: var(--home-cream) !important;
 }
 
-/* Integration ribbon: retain the dark surface, match the active cherry palette. */
+/* Integration ribbon: an editorial cream strip, warm dividers and restrained cherry interaction. */
+html body #primary .qct-motion-home .qct-ecosystem {
+  background: linear-gradient(90deg, #f7f3ec, #efe7dc 50%, #f7f3ec) !important;
+  color: var(--home-ink) !important;
+  border-block-color: #d7cdbf !important;
+  padding-block: 24px 28px;
+}
+
+html body #primary .qct-motion-home .qct-ecosystem-head .qct-section-label {
+  color: #842439 !important;
+}
+
+html body #primary .qct-motion-home .qct-ecosystem-head > span {
+  color: var(--home-muted) !important;
+}
+
+html body #primary .qct-motion-home .qct-ecosystem .qct-marquee::before {
+  background: linear-gradient(90deg, #f7f3ec, transparent) !important;
+}
+
+html body #primary .qct-motion-home .qct-ecosystem .qct-marquee::after {
+  background: linear-gradient(270deg, #f7f3ec, transparent) !important;
+}
+
+html body #primary .qct-motion-home .qct-ecosystem .qct-marquee-item {
+  background: #faf7f1 !important;
+  border-color: #cfc1b1 !important;
+  color: var(--home-ink) !important;
+  box-shadow: 0 2px 5px #392a1610;
+  filter: none;
+  backdrop-filter: none;
+}
+
 html body #primary .qct-motion-home .qct-ecosystem .qct-marquee-item small {
-  color: #c5c2c0 !important;
+  color: #66584d !important;
   background: transparent !important;
+  border-right: 1px solid #d7cdbf;
+  border-radius: 0;
+  padding-inline: 0 10px;
+}
+
+html body #primary .qct-motion-home .qct-ecosystem .qct-marquee-item strong {
+  color: var(--home-ink) !important;
 }
 
 html body #primary .qct-motion-home .qct-ecosystem .qct-marquee-item:is(:hover, :focus-visible) {
-  background: #442633 !important;
-  border-color: #e68ba0 !important;
-  filter: none;
-  box-shadow: 0 10px 24px -4px #b4233c26, inset 0 1px 0 #e68ba044;
+  background: #f4e4e6 !important;
+  border-color: #b4233c !important;
+  box-shadow: 0 4px 14px #b4233c14;
+  outline-color: var(--home-cherry-hover) !important;
+}
+
+html body #primary .qct-motion-home .qct-ecosystem .qct-marquee-item:is(:hover, :focus-visible) :is(small, strong) {
+  color: #7f1f32 !important;
 }
 
 html body #primary .qct-motion-home .qct-ecosystem .qct-marquee-item:is(:hover, :focus-visible) small {
-  color: #f8c0ca !important;
-  background: transparent !important;
+  border-color: #cc9ca4;
 }
 
-html body #primary .qct-motion-home .qct-ecosystem .qct-marquee-item:is(:hover, :focus-visible) strong {
-  color: #f5f6f8 !important;
+/* Legacy interactive blue accents surfaced by the cross-locale palette audit. */
+html body #masthead .site-title--logo:focus-visible {
+  outline-color: var(--home-cherry-hover) !important;
+}
+
+html body #primary :is(.qct-work-related__links, .qct-founder__expertise) a:is(:hover, :focus-visible),
+html body #primary .qct-svc-brand__content a {
+  color: var(--home-cherry-hover) !important;
+}
+
+html body #primary :is(.qct-svc-faq details summary, .qct-svc-brand__content a, .qct-founder__expertise a):focus-visible {
+  outline-color: var(--home-cherry-hover) !important;
+}
+
+html body #primary .qct-svc-faq details summary::after {
+  color: var(--home-cherry-hover) !important;
+  border-color: #b4233c50 !important;
+}
+
+html body #primary :is(.qct-brief__form, .calc) :is(input, select):focus {
+  border-color: var(--home-cherry-hover) !important;
+  box-shadow: 0 0 0 3px #b4233c1f;
 }
 
 /* Keep the original dark system section, but use warm chrome and cherry accents. */
@@ -507,7 +569,7 @@ html body footer.site-footer--editorial .qcte-desk__button {
 html body footer.site-footer--editorial .qcte-desk__button:hover { background-color: var(--home-cherry-hover) !important; }
 html body footer.site-footer--editorial .qcte-contact__card:hover { border-color: #ee78906b; background-color: #b4233c1f; }
 html body footer.site-footer--editorial :is(.qcte-desk__button, .qcte-col a, .qcte-utility a, .qcte-contact__card, .qcte-bottom__legal a, .qcte-logo):focus-visible {
-  outline-color: var(--qct-berry-highlight);
+  outline-color: var(--qct-berry-highlight) !important;
 }
 html body .qct-cookie-consent { border-color: rgb(var(--qct-berry-rgb), .34) !important; }
 html body .qct-cookie-consent button.is-primary {
@@ -705,7 +767,7 @@ html[lang="en"] body #primary .qct-portfolio-grid .qct-work-card .qct-portfolio-
    Accents, disabled/selected states and visual media are not section backdrops. */
 html body #primary :is(
   .qct-v2 .qct-system, .qct-v2 .qct-edge, .qct-v2 .qct-image-story,
-  .qct-v2 .qct-ecosystem, .qct-v2 .qct-close, .qct-v2 .titanium-end, #qct-project-showcase,
+  .qct-v2 .qct-close, .qct-v2 .titanium-end, #qct-project-showcase,
   .qct-project-band, .qct-project-band__card, .qct-pricing-edge-card,
   .qct-system-console, .qct-system-stage, .qct-system-panel,
   .premium-process, .premium-final, .premium-hero__panel, .premium-launch__plan.is-featured,
