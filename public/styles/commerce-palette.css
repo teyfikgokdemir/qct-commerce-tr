@@ -391,8 +391,12 @@ html body #primary .qct-motion-home .qct-ecosystem .qct-marquee-item:is(:hover, 
 }
 
 /* Legacy interactive blue accents surfaced by the cross-locale palette audit. */
-html body #masthead .site-title--logo:focus-visible {
-  outline-color: var(--home-cherry-hover) !important;
+html body #masthead.site-header[data-site-header] a.site-title--logo {
+  color: var(--home-ink) !important;
+}
+
+html body #masthead.site-header[data-site-header] a.site-title--logo:focus-visible {
+  outline: 2px solid var(--home-cherry-hover) !important;
 }
 
 html body #primary :is(.qct-work-related__links, .qct-founder__expertise) a:is(:hover, :focus-visible),
@@ -412,6 +416,23 @@ html body #primary .qct-svc-faq details summary::after {
 html body #primary :is(.qct-brief__form, .calc) :is(input, select):focus {
   border-color: var(--home-cherry-hover) !important;
   box-shadow: 0 0 0 3px #b4233c1f;
+}
+
+html body footer.site-footer--editorial .qcte-utility__links a:is(:hover, :focus-visible) {
+  border-color: #ee78906b !important;
+}
+
+html body footer.site-footer--editorial .qcte-bottom__legal a:is(:hover, :focus-visible) {
+  color: var(--qct-berry-highlight) !important;
+}
+
+@media (max-width: 760px) {
+  html body #primary .qct-v2 .qct-hero-actions a.qct-text-link {
+    border-color: #cbbcb1 !important;
+  }
+  html body #primary .qct-v2 :is(.qct-platform-hero, .qct-pricing-hero, .qct-close) .qct-hero-actions a.qct-text-link {
+    border-color: #a77b83 !important;
+  }
 }
 
 /* Keep the original dark system section, but use warm chrome and cherry accents. */
