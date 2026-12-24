@@ -520,7 +520,7 @@ const contactHref = isAzerbaijani ? '/az/elaqe/' : isEnglish ? '/en/contact/' : 
     color: rgba(248, 250, 252, .55) !important;
     font-size: .77rem !important; text-decoration: none !important;
   }
-  .qcte-bottom__legal a:hover { color: #60a5fa !important; }
+  .qcte-bottom__legal a:is(:hover, :focus-visible) { color: #ffaab4 !important; }
 
   @media(max-width: 1060px) {
     .qcte-editorial__lead { grid-template-columns: 1fr; gap: 2rem; }

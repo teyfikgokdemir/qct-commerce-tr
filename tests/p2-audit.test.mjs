@@ -88,6 +88,32 @@ test('homepage integration ribbon uses the cream and cherry palette with readabl
   }
 });
 
+test('footer legal and utility links retain the cherry accent on desktop and mobile', async t => {
+  for (const path of ['/', '/en/', '/az/']) {
+    for (const viewport of [{ width: 1536, height: 940 }, { width: 390, height: 844 }]) {
+      const page = await pageFor(t, path, { viewport, reducedMotion: 'reduce' });
+      const reject = page.locator('[data-cookie-reject]');
+      if (await reject.isVisible()) await reject.click();
+      const legal = page.locator('.qcte-bottom__legal a').first();
+      await legal.hover();
+      await page.waitForFunction(el => getComputedStyle(el).color === 'rgb(255, 170, 180)', await legal.elementHandle());
+      await page.mouse.move(3, 3);
+      await page.keyboard.press('Tab');
+      await legal.focus();
+      await page.waitForFunction(el => el.matches(':focus-visible') && getComputedStyle(el).outlineColor === 'rgb(255, 170, 180)', await legal.elementHandle());
+      const utilities = page.locator('.qcte-utility__links a');
+      if (path === '/en/') assert.equal(await utilities.count(), 0, 'English footer has no utility row');
+      else {
+        assert.ok(await utilities.count() > 0, `${path}: utility links`);
+        const utility = utilities.first();
+        await utility.hover();
+        await page.waitForFunction(el => getComputedStyle(el).borderTopColor === 'rgba(238, 120, 144, 0.42)', await utility.elementHandle());
+      }
+      await page.close();
+    }
+  }
+});
+
 async function message(page) {
   return new URL(await page.locator('[data-whatsapp]').getAttribute('href')).searchParams.get('text');
 }
