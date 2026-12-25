@@ -385,7 +385,7 @@ test('Azerbaijani contact actions reach WhatsApp and email instead of reloading 
   assert.equal(await main.locator('a[href="/az/elaqe/"]').count(), 0);
   assert.equal(await main.locator('a[href="mailto:info@qctcommerce.com"]').count(), 1);
   for (const cta of ['.az-page-actions .button--primary', '.az-page-cta .button--primary']) {
-    assert.match(await main.locator(cta).getAttribute('href'), /^https:\/\/wa\.me\/905326226336\?/);
+    assert.match(await main.locator(cta).getAttribute('href'), /^https:\/\/wa\.me\/908502410889\?/);
   }
 });
 

@@ -1,4 +1,4 @@
-export const whatsappBase = 'https://wa.me/905326226336';
+export const whatsappBase = 'https://wa.me/908502410889';
 
 const sourceLabels = {
   tr: 'Kaynak: qctcommerce.com',

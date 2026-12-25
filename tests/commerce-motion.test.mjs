@@ -105,6 +105,6 @@ test('portfolio schema, sitemap and discovery files reflect the localized publis
   for (const doc of [short, full]) {
     assert.match(doc, /Bubivela/);
     assert.match(doc, /Teyfik Gökdemir/);
-    assert.match(doc, /\+90 532 622 63 36/);
+    assert.match(doc, /\+90 850 241 08 89/);
   }
 });
