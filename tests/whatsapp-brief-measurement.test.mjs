@@ -50,7 +50,7 @@ for (const isEnglish of [false, true]) {
     const [target, context, features] = f.windows[0];
     const url = new URL(target);
     assert.equal(url.hostname, 'wa.me');
-    assert.equal(url.pathname, '/905326226336');
+    assert.equal(url.pathname, '/908502410889');
     assert.ok(url.searchParams.get('text').endsWith(isEnglish ? 'Source: qctcommerce.com' : 'Kaynak: qctcommerce.com'));
     assert.match(url.searchParams.get('text'), /Germany/);
     assert.match(url.searchParams.get('text'), isEnglish ? /Business type: Exporter/ : /İşletme türü: İhracatçı/);
