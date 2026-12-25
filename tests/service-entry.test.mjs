@@ -21,7 +21,7 @@ for (const [path, next, pricing, proof, field, market, kind] of routes) {
     assert.equal(entries.length, 1);
     assert.equal(entries[0][1], kind);
     const block = entries[0][2];
-    const cta = block.match(/href="(https:\/\/wa\.me\/905326226336\?[^"]+)"/)?.[1];
+    const cta = block.match(/href="(https:\/\/wa\.me\/908502410889\?[^"]+)"/)?.[1];
     assert.ok(cta);
     const draft = new URL(cta).searchParams.get('text');
     assert.ok(draft.includes(field + ':'), 'brief has a localized first field');
