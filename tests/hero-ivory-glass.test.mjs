@@ -16,8 +16,11 @@ test('ivory glass hero is a decorative layer only on the shared localized homepa
     assert.doesNotMatch(rule, /(?:^|;)\s*(?:display|grid-template-columns|font-size|padding|margin)\s*:/);
   }
   assert.match(layers[0], /pointer-events:none/);
+  assert.match(layers[1], /height:540px/);
+  assert.match(layers[1], /32% top\/auto 540px/);
+  assert.doesNotMatch(layers[1], /rgba\(247,243,236,\.82\)|rgba\(247,243,236,\.92\)/);
   assert.match(css, /@media\(max-width:760px\)\s*\{\s*html body #primary \.qct-motion-home/);
-  assert.match(read('src/layouts/BaseLayout.astro'), /commerce-palette\.css\?v=20261226-ivory-hero/);
+  assert.match(read('src/layouts/BaseLayout.astro'), /commerce-palette\.css\?v=20261226-ivory-hero-mobile/);
 });
 
 test('hero artwork is an optimized real WebP within the 60 KB decoration budget', () => {

@@ -1090,7 +1090,7 @@ html body #primary .qct-motion-home > section.qct-hero > .qct-hero-grid::before 
 }
 @media(max-width:760px){
  html body #primary .qct-motion-home > section.qct-hero > .qct-hero-grid::before {
-  inset:-36px calc((100% - 100vw)/2) auto;height:380px;
-  background:linear-gradient(180deg,rgba(247,243,236,.82),rgba(247,243,236,.92) 68%,#f7f3ec 100%),url('/images/qct-commerce-2026/qct-hero-ivory-glass.webp') 86% top/auto 380px no-repeat;
+  inset:-36px calc((100% - 100vw)/2) auto;height:540px;
+  background:linear-gradient(90deg,rgba(247,243,236,.64) 0%,rgba(247,243,236,.50) 52%,rgba(247,243,236,.09) 100%),linear-gradient(180deg,transparent 66%,#f7f3ec 100%),url('/images/qct-commerce-2026/qct-hero-ivory-glass.webp') 32% top/auto 540px no-repeat;
  }
 }
