@@ -1080,3 +1080,17 @@ html body #primary .qct-brief__form :is(input, select):focus-visible {
     background: #b4233c12;
   }
 }
+
+/* Homepage ivory glass decoration: preserve all existing layout and calculator geometry. */
+html body #primary .qct-motion-home > section.qct-hero > .qct-hero-grid {position:relative;isolation:isolate;}
+html body #primary .qct-motion-home > section.qct-hero > .qct-hero-grid::before {
+ content:"";position:absolute;inset:-64px calc((100% - 100vw)/2) -33px;
+ background:linear-gradient(180deg,transparent 89%,#f7f3ec 100%),url('/images/qct-commerce-2026/qct-hero-ivory-glass.webp') center 54%/cover no-repeat;
+ z-index:-1;pointer-events:none;
+}
+@media(max-width:760px){
+ html body #primary .qct-motion-home > section.qct-hero > .qct-hero-grid::before {
+  inset:-36px calc((100% - 100vw)/2) auto;height:380px;
+  background:linear-gradient(180deg,rgba(247,243,236,.82),rgba(247,243,236,.92) 68%,#f7f3ec 100%),url('/images/qct-commerce-2026/qct-hero-ivory-glass.webp') 86% top/auto 380px no-repeat;
+ }
+}
