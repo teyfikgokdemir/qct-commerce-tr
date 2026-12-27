@@ -856,7 +856,7 @@ test('compact quote builder fits desktop fold and is reachable within one mobile
       assert.ok(await calc.locator('.qct-external-cost-note').isVisible(), path + ': price exclusions preserved');
       assert.match(await page.locator('#masthead .site-title img').getAttribute('src'), /horizontal-light-cherry-v1\.webp$/);
       const style = (selector, property) => page.locator(selector).first().evaluate((element, name) => getComputedStyle(element)[name], property);
-      assert.equal(await style('#masthead', 'backgroundColor'), 'rgb(247, 243, 236)', path + ': cream header');
+      assert.equal(await page.locator('#masthead .site-header__inner').evaluate(e => getComputedStyle(e,'::before').backgroundColor), 'rgba(247, 243, 236, 0.87)', path + ': cream glass header');
       assert.equal(await style('.qct-hero', 'backgroundColor'), 'rgb(247, 243, 236)', path + ': cream hero');
       assert.equal(await style('.qct-hero h1', 'webkitTextFillColor'), 'rgb(33, 31, 28)', path + ': charcoal headline');
       assert.equal(await style('.qct-hero h1 em', 'webkitTextFillColor'), 'rgb(33, 31, 28)', path + ': charcoal emphasis');
@@ -1028,7 +1028,7 @@ test('cream and cherry remain legible on representative shared routes at desktop
     for (const viewport of [{width:1440,height:900}, {width:390,height:844}]) {
       const page = await pageFor(t, path, { viewport, reducedMotion:'reduce' });
       const style = (selector, property) => page.locator(selector).first().evaluate((element, name) => getComputedStyle(element)[name], property);
-      assert.equal(await style('#masthead', 'backgroundColor'), 'rgb(247, 243, 236)', path + ': shared cream header');
+      assert.equal(await page.locator('#masthead .site-header__inner').evaluate(e => getComputedStyle(e,'::before').backgroundColor), 'rgba(247, 243, 236, 0.87)', path + ': shared cream glass header');
       assert.equal(await style(hero, 'backgroundColor'), 'rgb(247, 243, 236)', path + ': cream hero');
       assert.equal(await style(hero + ' h1', 'webkitTextFillColor'), 'rgb(33, 31, 28)', path + ': readable heading');
       if (viewport.width >= 1000) assert.equal(await style('#masthead .qct-header-cta', 'backgroundColor'), 'rgb(180, 35, 60)', path + ': shared cherry action');
@@ -1137,7 +1137,8 @@ test('approved two-surface palette matches the homepage in all three locales', a
     const page = await pageFor(t, home, { viewport: { width, height: 900 }, reducedMotion: 'reduce' });
     const surface = s => page.locator(s).first().evaluate(e => [getComputedStyle(e).backgroundColor, getComputedStyle(e).backgroundImage]);
     for (const selector of ['.qct-system', '.qct-edge', 'footer']) assert.deepEqual(await surface(selector), [dark, 'none'], home + ' ' + selector);
-    for (const selector of ['#masthead', '.qct-hero']) assert.deepEqual(await surface(selector), [light, 'none'], home + ' ' + selector);
+    assert.deepEqual(await surface('.qct-hero'), [light, 'none'], home + ': hero surface');
+    assert.equal(await page.locator('#masthead .site-header__inner').evaluate(e => getComputedStyle(e,'::before').backgroundColor), 'rgba(247, 243, 236, 0.87)', home + ': cream glass header');
     await page.goto(base + edge);
     for (const selector of ['.premium-process', '.premium-final', '.premium-hero__panel', '.qcte-desk', 'footer', ...(edge.startsWith('/az/') ? [] : ['.premium-launch__plan.is-featured'])]) {
       assert.deepEqual(await surface(selector), [dark, 'none'], edge + ' ' + selector);

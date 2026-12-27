@@ -47,8 +47,11 @@
 		if (item) {
 			item.classList.remove('is-submenu-open');
 		}
+		if (header && !header.querySelector('.is-submenu-open')) header.classList.remove('qct-glass-open');
 
 		if (panel) {
+			panel.inert = true;
+			panel.setAttribute('aria-hidden', 'true');
 			panel.style.maxHeight = '0';
 			panel.style.opacity = '0';
 			panel.style.pointerEvents = 'none';
@@ -87,9 +90,12 @@
 		if (item) {
 			item.classList.remove('is-submenu-suppressed');
 			item.classList.add('is-submenu-open');
+			if (header) header.classList.add('qct-glass-open');
 		}
 
 		if (panel) {
+			panel.inert = false;
+			panel.setAttribute('aria-hidden', 'false');
 			panel.style.maxHeight = '680px';
 			panel.style.opacity = '1';
 			panel.style.pointerEvents = 'auto';
@@ -238,8 +244,8 @@
 		});
 
 		if (item) {
-			item.addEventListener('pointerenter', function () {
-				if (desktopNavigation.matches) {
+			item.addEventListener('pointerenter', function (event) {
+				if (desktopNavigation.matches && event.pointerType !== 'touch') {
 					openSubmenu(toggle);
 				}
 			});
@@ -263,10 +269,18 @@
 	document.addEventListener('keydown', function (event) {
 		if (event.key === 'Escape') {
 			submenuToggles.forEach(function (toggle) {
+				var item = toggle.closest('.menu-item-has-children');
+				var restore = toggle.getAttribute('aria-expanded') === 'true' && item && item.contains(document.activeElement);
 				suppressSubmenu(toggle);
+				if (restore) toggle.focus({preventScroll:true});
 			});
 		}
 	});
+
+	document.addEventListener('pointerdown', function (event) {
+		if (header && desktopNavigation.matches && !header.contains(event.target)) submenuToggles.forEach(closeSubmenu);
+	});
+	desktopNavigation.addEventListener('change', function () { submenuToggles.forEach(closeSubmenu); });
 
 	var closeCustomSelect = function (select) {
 		var button = select.querySelector('[data-custom-select-button]');
