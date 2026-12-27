@@ -48,6 +48,13 @@ The blog covers platform conditions, setup, search visibility and operational mi
 [English blog](https://qctcommerce.com/en/blog/)
 [Azerbaijani blog](https://qctcommerce.com/az/bloq/)
 
+### 2027 Commerce and AI Search Guides
+- [Search Console AI Visibility: 2027 Guide](https://qctcommerce.com/blog/search-console-ai-gorunurluk-olcumu-2027/) (EN: /en/blog/search-console-ai-visibility-measurement-2027/ · AZ: /az/bloq/search-console-ai-gorunurluk-olcme-2027/).
+- [AI Shopping Agents: Ecommerce Readiness for 2027](https://qctcommerce.com/blog/ai-alisveris-ajanlarina-hazir-magaza-2027/) (EN: /en/blog/ai-shopping-agents-ecommerce-readiness-2027/ · AZ: /az/bloq/ai-alis-veris-agentlerine-hazir-magaza-2027/).
+- [Google Merchant Center price and stock checklist 2027](https://qctcommerce.com/blog/merchant-center-fiyat-stok-uyumsuzlugu-2027/) (EN: /en/blog/merchant-center-price-stock-mismatch-2027/ · AZ: /az/bloq/merchant-center-qiymet-stok-uygunsuzlugu-2027/).
+- [Türkiye ecommerce outlook 2027: a data-led sales plan](https://qctcommerce.com/blog/turkiye-e-ticaret-2027-pazar-ve-kanal-stratejisi/) (EN: /en/blog/turkiye-ecommerce-outlook-2027-channel-strategy/ · AZ: /az/bloq/turkiye-e-ticaret-2027-bazar-ve-kanal-strategiyasi/).
+
+
 ## Turkish guides and free tools
 - [Decision guide hub](https://qctcommerce.com/rehberler/): offer scope, channel economics, technical ownership and AI search checks.
 - [Free calculator hub](https://qctcommerce.com/tr/araclar/): marketplace commission, website project range and e-commerce cost scenarios. Results depend on user inputs and stated assumptions.

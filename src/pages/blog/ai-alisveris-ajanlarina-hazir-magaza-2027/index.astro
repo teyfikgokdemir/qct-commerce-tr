@@ -1,0 +1,6 @@
+---
+import BlogArticle from '../../../components/BlogArticle.astro';
+import { getArticle } from '../../../data/blog';
+const article = getArticle('ai-alisveris-ajanlarina-hazir-magaza-2027');
+---
+<BlogArticle article={article} />

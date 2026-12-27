@@ -1,0 +1,6 @@
+---
+import BlogArticle from '../../../components/BlogArticle.astro';
+import { getArticle } from '../../../data/blog';
+const article = getArticle('turkiye-e-ticaret-2027-pazar-ve-kanal-stratejisi');
+---
+<BlogArticle article={article} />

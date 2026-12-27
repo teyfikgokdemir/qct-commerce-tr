@@ -23,6 +23,7 @@ const formatDate=(v:string)=>new Intl.DateTimeFormat('az-AZ',{day:'numeric',mont
 <div class="container layout">
 <aside class="summary"><h2>Qısa cavab</h2><ul>{post.summary.map(x=><li>{x}</li>)}</ul></aside>
 <main>{post.sections.map(s=><section><h2>{s.heading}</h2>{s.paragraphs.map(p=><p>{p}</p>)}{s.items&&<ul>{s.items.map(i=><li>{i}</li>)}</ul>}</section>)}
+{(post.sources?.length ?? 0)>0 && <section data-editorial-sources><h2>Rəsmi mənbələr</h2><ul>{post.sources!.map(source=><li><a href={source.href} rel="noopener noreferrer">{source.label}</a></li>)}</ul></section>}
 <div class="related"><p class="qct-section__eyebrow">ƏLAQƏLİ XİDMƏT</p><h2>Bu mövzunu şirkətinizin sisteminə tətbiq edin.</h2><a href={post.relatedHref}>{post.relatedLabel} →</a></div>
 <nav class="more"><a href="/az/bloq/">Bütün bələdçilər</a><a href="/az/elaqe/">Bu mövzu üçün ilk addımı müəyyən edin</a></nav>
 </main></div>
