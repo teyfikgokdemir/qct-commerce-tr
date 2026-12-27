@@ -4,18 +4,18 @@ import Header from './Header.astro';
 import Footer from './Footer.astro';
 
 const faqItems = [
-  { q: 'Kurumsal web sitesi ne kadar?', a: 'Sınırlı kapsamlı başlangıç paketi 8.900 TL’dir. Standart kurumsal projeler çoğunlukla 12.900–16.900 TL bandında kapsamlanır. Başlangıç paketinde en fazla 5 temel sayfa, tek dil, iletişim akışı ve temel teknik SEO bulunur.' },
-  { q: 'E-ticaret sitesi ne kadar?', a: 'Dar kapsamlı e-ticaret başlangıç paketi 9.900 TL’dir ve 10 ürüne kadar standart ürün girişi içerir. Standart projeler 14.900–19.900 TL’den, özel tasarım veya entegrasyon gerektiren kapsamlı projeler 25.000 TL’den başlar.' },
-  { q: 'Aynı e-ticaret sitesinde hem toptan hem perakende satış yapılabilir mi?', a: 'Evet. Perakende alışveriş ile bayi veya toptan sipariş akışları aynı mağazada planlanabilir. Müşteri grubuna göre fiyat gösterimi, minimum sipariş adedi, bayi başvurusu ve teklif talepleri işletmenin modeline göre kapsamlanır. Bu özellikler standart 9.900 TL giriş paketine dahil değildir; ihtiyaçlara göre ayrıca tekliflendirilir.' },
-  { q: 'Dinamik SEO aylık mı?', a: 'Evet. SEO Care 3.990 TL/ay, Dinamik SEO 5.990 TL/ay ve SEO Growth 7.990 TL/ay olarak sunulur. Teknik SEO, Search Console, içerik ve GEO/AEO/AIO geliştirmeleri pakete göre sürekli yürütülür.' },
+  { q: 'Kurumsal web sitesi ne kadar?', a: 'Sınırlı kapsamlı başlangıç paketi 14.900 TL’dir. Standart kapsam dışındaki işler ayrıca tekliflendirilir. Başlangıç paketinde en fazla 5 temel sayfa, tek dil, iletişim akışı ve temel teknik SEO bulunur.' },
+  { q: 'E-ticaret sitesi ne kadar?', a: 'Dar kapsamlı e-ticaret başlangıç paketi 24.900 TL’dir ve 10 ürüne kadar standart ürün girişi içerir. Özel tasarım veya entegrasyon gerektiren kapsamlı projeler 49.900 TL’den başlar.' },
+  { q: 'Aynı e-ticaret sitesinde hem toptan hem perakende satış yapılabilir mi?', a: 'Evet. Perakende alışveriş ile bayi veya toptan sipariş akışları aynı mağazada planlanabilir. Müşteri grubuna göre fiyat gösterimi, minimum sipariş adedi, bayi başvurusu ve teklif talepleri işletmenin modeline göre kapsamlanır. Bu özellikler standart 24.900 TL giriş paketine dahil değildir; ihtiyaçlara göre ayrıca tekliflendirilir.' },
+  { q: 'Dinamik SEO aylık mı?', a: 'Evet. SEO Care 5.900 TL/ay, Dinamik SEO 9.900 TL/ay ve SEO Growth 14.900 TL/ay olarak sunulur. Teknik SEO, Search Console, içerik ve GEO/AEO/AIO geliştirmeleri pakete göre sürekli yürütülür.' },
   { q: 'Ürün girişi e-ticaret paketine dahil mi?', a: 'E-ticaret başlangıç paketinde, metin ve görseller müşteri tarafından hazır sağlanmak şartıyla 10 ürüne kadar standart ürün girişi dahildir. Daha fazla ürün, varyant, veri temizliği, açıklama yazımı ve görsel düzenleme ayrı fiyatlandırılır.' },
   { q: 'Platform, lisans ve üçüncü taraf ücretleri dahil mi?', a: 'Hayır. Aksi açıkça belirtilmedikçe platform aboneliği, ücretli tema/uygulama, ödeme komisyonu, alan adı, harici hosting, reklam bütçesi ve üçüncü taraf servis ücretleri QCT Commerce hizmet bedeline dahil değildir.' },
 ];
 const faqSchema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqItems.map(item=>({'@type':'Question',name:item.q,acceptedAnswer:{'@type':'Answer',text:item.a}}))};
 ---
 <BaseLayout
-  title="Web Sitesi Fiyatları 2026 | E-Ticaret, SEO & Site Yenileme | QCT"
-  description="2026 başlangıç fiyatları: kurumsal web 8.900 TL, e-ticaret 9.900 TL, Dinamik SEO 5.990 TL/ay. Kapsam, ürün adedi ve normal proje aralıklarını inceleyin."
+  title="Web Sitesi Fiyatları 2027 | E-Ticaret, SEO & Site Yenileme | QCT"
+  description="2027 başlangıç fiyatları: kurumsal web 14.900 TL, e-ticaret 24.900 TL, Dinamik SEO 9.900 TL/ay. Kapsam, ürün adedi ve başlangıç fiyatlarını inceleyin."
   lang="tr"
   breadcrumbLabel="Fiyatlar"
 >
@@ -24,7 +24,7 @@ const faqSchema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:
 <link rel="stylesheet" href="/styles/qct-v2.css?v=20261120-kinetic-2027" />
 <div class="qct-v2">
 <section class="qct-pricing-hero"><div class="qct-shell">
-  <p class="qct-eyebrow">ŞEFFAF VE ÖNGÖRÜLEBİLİR YATIRIM · 2026</p>
+  <p class="qct-eyebrow">ŞEFFAF VE ÖNGÖRÜLEBİLİR YATIRIM · 2027</p>
   <h1>Başlangıç fiyatı net.<br/><em>Kapsamı da net.</em></h1>
   <p class="qct-lead">Sürpriz ek maliyetler ve ucu açık teklifler yerine; dahil olan işleri, teslim sınırlarını ve bütçe aralıklarını şeffaf olarak paylaşıyoruz.</p>
   
@@ -35,7 +35,7 @@ const faqSchema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:
   </div>
 
   <div class="qct-pricing-disclaimer-grid">
-    <div class="qct-pricing-disclaimer"><strong>Şeffaf Kapsam:</strong> Başlangıç fiyatları standartlaştırılmış dar kapsam içindir. Özel tasarım, ileri entegrasyon, çok dil ve yüksek ürün hacmi ihtiyaca göre ayrıca fiyatlandırılır.</div>
+    <div class="qct-pricing-disclaimer"><strong>Şeffaf Kapsam:</strong> Türkiye için gösterilen tüm TL hizmet bedellerine KDV dahildir. Başlangıç fiyatları standartlaştırılmış dar kapsam içindir. Özel tasarım, ileri entegrasyon, çok dil ve yüksek ürün hacmi ihtiyaca göre ayrıca fiyatlandırılır.</div>
     <div class="qct-pricing-disclaimer"><strong>Üçüncü Taraf Bedelleri:</strong> Platform aboneliği, alan adı, harici hosting ve reklam bütçesi hizmet bedeline dahil değildir. Tüm detaylar teklifte net olarak belirtilir.</div>
   </div>
 
@@ -70,15 +70,15 @@ const faqSchema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:
     </div>
   </div>
 
-  <div class="qct-price-category"><div><p class="qct-section-label">WEB SİTESİ</p><h2>Giriş paketi ve normal proje aralığı</h2></div><div class="qct-price-rows">
-    <article><div class="qct-price-info"><span>Kişisel / portföy sitesi</span><p>En fazla 4 temel sayfa, tek dil, mobil uyum, iletişim akışı ve temel teknik SEO. Özel içerik üretimi ve özel fonksiyon ayrıca.</p></div><div class="qct-price-tag"><strong>6.900 TL</strong><small>Başlangıç · standart 8.900 TL'den</small></div></article>
-    <article><div class="qct-price-info"><span>Kurumsal web sitesi</span><p>En fazla 5 temel sayfa, tek dil, responsive yapı, form/WhatsApp, temel teknik SEO ve 2 revizyon turu. Özel tasarım ve kapsam genişlemesi ayrıca.</p></div><div class="qct-price-tag"><strong>8.900 TL</strong><small>Başlangıç · standart 12.900–16.900 TL</small></div></article>
-    <article><div class="qct-price-info"><span>Çok dilli kurumsal site</span><p>Dil altyapısı, ayrı URL yapısı ve hreflang kurulumu dahildir. Profesyonel çeviri, kapsamlı yerelleştirme ve ek dil ücretleri ayrıca hesaplanır.</p></div><div class="qct-price-tag"><strong>14.900 TL’den</strong><small>2 dil başlangıç kapsamı</small></div></article>
+  <div class="qct-price-category"><div><p class="qct-section-label">WEB SİTESİ</p><h2>Giriş paketleri ve kapsam</h2></div><div class="qct-price-rows">
+    <article><div class="qct-price-info"><span>Kişisel / portföy sitesi</span><p>En fazla 4 temel sayfa, tek dil, mobil uyum, iletişim akışı ve temel teknik SEO. Özel içerik üretimi ve özel fonksiyon ayrıca.</p></div><div class="qct-price-tag"><strong>9.900 TL</strong><small>Başlangıç fiyatı</small></div></article>
+    <article><div class="qct-price-info"><span>Kurumsal web sitesi</span><p>En fazla 5 temel sayfa, tek dil, responsive yapı, form/WhatsApp, temel teknik SEO ve 2 revizyon turu. Özel tasarım ve kapsam genişlemesi ayrıca.</p></div><div class="qct-price-tag"><strong>14.900 TL</strong><small>Başlangıç · kapsama göre teklif</small></div></article>
+    <article><div class="qct-price-info"><span>Çok dilli kurumsal site</span><p>Dil altyapısı, ayrı URL yapısı ve hreflang kurulumu dahildir. Profesyonel çeviri, kapsamlı yerelleştirme ve ek dil ücretleri ayrıca hesaplanır.</p></div><div class="qct-price-tag"><strong>24.900 TL’den</strong><small>2 dil başlangıç kapsamı</small></div></article>
   </div></div>
 
   <div class="qct-price-category"><div><p class="qct-section-label">E-TİCARET</p><h2>Mağaza kurulumu ve ürün kapsamı</h2></div><div class="qct-price-rows">
-    <article><div class="qct-price-info"><span>E-ticaret — giriş paketi</span><p>Shopify, ikas veya WooCommerce temel kurulum; kategori/menü yapısı; ödeme ve kargoya hazırlık; müşteri verisi hazırsa <strong>10 ürüne kadar standart giriş dahil.</strong></p></div><div class="qct-price-tag"><strong>9.900 TL</strong><small>Standart proje 14.900–19.900 TL</small></div></article>
-    <article><div class="qct-price-info"><span>E-ticaret — kapsamlı</span><p>Özel tasarım, yüksek ürün hacmi, B2B fiyatlandırma, özel checkout, ERP/CRM, pazaryeri veya diğer ileri entegrasyonlar.</p></div><div class="qct-price-tag"><strong>25.000 TL’den</strong><small>Proje bazlı</small></div></article>
+    <article><div class="qct-price-info"><span>E-ticaret — giriş paketi</span><p>Shopify, ikas veya WooCommerce temel kurulum; kategori/menü yapısı; ödeme ve kargoya hazırlık; müşteri verisi hazırsa <strong>10 ürüne kadar standart giriş dahil.</strong></p></div><div class="qct-price-tag"><strong>24.900 TL</strong><small>Başlangıç · kapsama göre teklif</small></div></article>
+    <article><div class="qct-price-info"><span>E-ticaret — kapsamlı</span><p>Özel tasarım, yüksek ürün hacmi, B2B fiyatlandırma, özel checkout, ERP/CRM, pazaryeri veya diğer ileri entegrasyonlar.</p></div><div class="qct-price-tag"><strong>49.900 TL’den</strong><small>Proje bazlı</small></div></article>
     <article><div class="qct-price-info"><span>Platform taşıma</span><p>25 ürüne veya 10 içerik sayfasına kadar temel taşıma, URL eşleme ve yönlendirme planı. Yüksek hacim ve karmaşık veri dönüşümü ayrıca.</p></div><div class="qct-price-tag"><strong>7.900 TL’den</strong><small>Küçük hacimli başlangıç</small></div></article>
   </div>
     <div class="qct-pricing-disclaimer qct-pricing-disclaimer--strip">
@@ -92,15 +92,15 @@ const faqSchema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:
 
   <div class="qct-price-category"><div><p class="qct-section-label">MEVCUT SİTE</p><h2>Analiz, yenileme ve teknik iyileştirme</h2></div><div class="qct-price-rows">
     <article><div class="qct-price-info"><span>Site analizi & iyileştirme planı</span><p>Teknik, mobil, hız, SEO, içerik ve dönüşüm kontrolü; önceliklendirilmiş aksiyon listesi. Kod düzeltmeleri bu pakete dahil değildir.</p></div><div class="qct-price-tag"><strong>1.490 TL</strong><small>Tek seferlik teşhis</small></div></article>
-    <article><div class="qct-price-info"><span>Mevcut site yenileme</span><p>En fazla 5 öncelikli sayfada görsel/mobil düzenleme, CTA, temel performans ve teknik kontrol. Tam yeniden tasarım ayrı projedir.</p></div><div class="qct-price-tag"><strong>6.900 TL’den</strong><small>Standart aralık 6.900–9.900 TL</small></div></article>
+    <article><div class="qct-price-info"><span>Mevcut site yenileme</span><p>En fazla 5 öncelikli sayfada görsel/mobil düzenleme, CTA, temel performans ve teknik kontrol. Tam yeniden tasarım ayrı projedir.</p></div><div class="qct-price-tag"><strong>12.900 TL’den</strong><small>Kapsama göre teklif</small></div></article>
     <article><div class="qct-price-info"><span>Teknik SEO audit</span><p>Tarama, indeks, canonical, sitemap, metadata, performans ve temel yapılandırılmış veri kontrolü. Uygulama ayrı kapsamlanır.</p></div><div class="qct-price-tag"><strong>2.490 TL</strong><small>Teşhis paketi</small></div></article>
     <article><div class="qct-price-info"><span>Teknik SEO uygulama sprinti</span><p>Audit sonrası öncelikli teknik düzeltmelerin uygulanması. Kapsam, sorun adedi ve altyapıya göre netleştirilir.</p></div><div class="qct-price-tag"><strong>4.900 TL’den</strong><small>İş kapsamına göre tekliflendirilir</small></div></article>
   </div></div>
 
   <div class="qct-price-category"><div><p class="qct-section-label">SEO · GEO · AEO · AIO</p><h2>Başlangıç çalışması ve aylık büyüme</h2></div><div class="qct-price-rows">
-    <article><div class="qct-price-info"><span>SEO Care</span><p>Teknik SEO takibi, Search Console kontrolü, sitemap/index ve temel metadata iyileştirmeleri. Küçük siteler için sürdürülebilir bakım paketi.</p></div><div class="qct-price-tag"><strong>3.990 TL/ay</strong><small>Teknik görünürlük bakımı</small></div></article>
-    <article><div class="qct-price-info"><span>Dinamik SEO</span><p>SEO Care + sorgu analizi, schema, iç linkleme, öncelikli sayfa optimizasyonları, GEO/AEO/AIO geliştirmeleri ve ayda 1 özgün SEO içeriği.</p></div><div class="qct-price-tag"><strong>5.990 TL/ay</strong><small>Önerilen · sürekli büyüme</small></div></article>
-    <article><div class="qct-price-info"><span>SEO Growth</span><p>Dinamik SEO + ayda 2 özgün içerik, landing page geliştirmeleri, rakip/sorgu analizi ve daha geniş teknik-içerik optimizasyonu.</p></div><div class="qct-price-tag"><strong>7.990 TL/ay</strong><small>İçerik + büyüme sprinti</small></div></article>
+    <article><div class="qct-price-info"><span>SEO Care</span><p>Teknik SEO takibi, Search Console kontrolü, sitemap/index ve temel metadata iyileştirmeleri. Küçük siteler için sürdürülebilir bakım paketi.</p></div><div class="qct-price-tag"><strong>5.900 TL/ay</strong><small>Teknik görünürlük bakımı</small></div></article>
+    <article><div class="qct-price-info"><span>Dinamik SEO</span><p>SEO Care + sorgu analizi, schema, iç linkleme, öncelikli sayfa optimizasyonları, GEO/AEO/AIO geliştirmeleri ve ayda 1 özgün SEO içeriği.</p></div><div class="qct-price-tag"><strong>9.900 TL/ay</strong><small>Önerilen · sürekli büyüme</small></div></article>
+    <article><div class="qct-price-info"><span>SEO Growth</span><p>Dinamik SEO + ayda 2 özgün içerik, landing page geliştirmeleri, rakip/sorgu analizi ve daha geniş teknik-içerik optimizasyonu.</p></div><div class="qct-price-tag"><strong>14.900 TL/ay</strong><small>İçerik + büyüme sprinti</small></div></article>
     <article><div class="qct-price-info"><span>GA4 + Search Console</span><p>Temel kurulum, doğrulama ve ana dönüşüm olaylarının kontrolü. Gelişmiş e-ticaret ölçümü ayrıca.</p></div><div class="qct-price-tag"><strong>990 TL</strong><small>Projeye ek · bağımsız 1.490 TL</small></div></article>
   </div></div>
 

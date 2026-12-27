@@ -231,8 +231,8 @@ test('QCT EDGE is accessible from primary top-level navigation and mobile menu a
 
 test('QCT EDGE home, pricing and service agree on the Türkiye campaign in TR and EN', async t => {
   const cases = [
-    {home:'/',pricing:'/fiyatlar/',detail:'/yeni-nesil-web-altyapisi/',gift:'3 AY DİNAMİK SEO HEDİYE',prices:['24.900 TL','39.900 TL','59.900 TL'],scope:/onaylanan Türkiye QCT EDGE projelerinde/},
-    {home:'/en/',pricing:'/en/pricing/',detail:'/en/next-generation-web-foundation/',gift:'3 MONTHS OF DYNAMIC SEO INCLUDED',prices:['24,900 TL','39,900 TL','59,900 TL'],scope:/projects in Türkiye approved in writing/},
+    {home:'/',pricing:'/fiyatlar/',detail:'/yeni-nesil-web-altyapisi/',gift:'3 AY DİNAMİK SEO HEDİYE',prices:['24.900 TL','49.900 TL','74.900 TL'],scope:/onaylanan Türkiye QCT EDGE projelerinde/},
+    {home:'/en/',pricing:'/en/pricing/',detail:'/en/next-generation-web-foundation/',gift:'3 MONTHS OF DYNAMIC SEO INCLUDED',prices:['24,900 TL','49,900 TL','74,900 TL'],scope:/projects in Türkiye approved in writing/},
   ];
   for (const item of cases) {
     const home = await pageFor(t, item.home);
@@ -319,7 +319,7 @@ test('EN and AZ quote drafts carry the selected scope without sending', async t 
   const enDraft=await message(en);
   assert.match(enDraft,/Platform: Shopify/);
   assert.match(enDraft,/Add-ons: Merchant Center/);
-  assert.match(enDraft,/11\.390 TL/);
+  assert.match(enDraft,/26\.390 TL/);
 
   const az = await pageFor(t, '/az/');
   await az.locator('[data-az-service]').selectOption('ecommerce');
@@ -343,14 +343,14 @@ test('EN quote calculator never stacks the two overlapping visibility add-ons', 
   const technical = page.getByLabel(/Technical SEO — standalone/);
   const broader = page.getByLabel(/includes basic technical SEO/);
   await technical.check();
-  assert.match(await page.locator('[data-total]').textContent(), /11\.390 TL/);
+  assert.match(await page.locator('[data-total]').textContent(), /17\.390 TL/);
   await broader.check();
   assert.equal(await technical.isChecked(), false);
-  assert.match(await page.locator('[data-total]').textContent(), /12\.800 TL/);
-  assert.doesNotMatch(await message(page), /Technical SEO — standalone|15\.290/);
+  assert.match(await page.locator('[data-total]').textContent(), /18\.800 TL/);
+  assert.doesNotMatch(await message(page), /Technical SEO — standalone|21\.290/);
   await technical.check();
   assert.equal(await broader.isChecked(), false);
-  assert.match(await message(page), /11\.390 TL/);
+  assert.match(await message(page), /17\.390 TL/);
 });
 
 test('AZ quote calculator clears and disables only the add-on matching the base service', async t => {
@@ -618,9 +618,9 @@ test('quote includes platform, product scope, every selected addon and unchanged
   for (const label of ['SEO + GEO', 'Merchant Center', 'GA4 + Search Console', 'Ek dil', 'Hız optimizasyonu']) {
     await page.getByRole('checkbox', { name: label, exact: false }).check();
   }
-  assert.equal(await page.locator('[data-total]').textContent(), '20.760 TL’den');
+  assert.equal(await page.locator('[data-total]').textContent(), '35.760 TL’den');
   const text = await message(page);
-  for (const expected of ['Yeni e-ticaret sitesi', 'Shopify', '1–10 ürün', 'SEO + GEO', 'Merchant Center', 'GA4 + Search Console', 'Ek dil', 'Hız optimizasyonu', '20.760 TL']) {
+  for (const expected of ['Yeni e-ticaret sitesi', 'Shopify', '1–10 ürün', 'SEO + GEO', 'Merchant Center', 'GA4 + Search Console', 'Ek dil', 'Hız optimizasyonu', '35.760 TL']) {
     assert.ok(text.includes(expected), `Missing quote detail: ${expected}`);
   }
   await page.getByRole('checkbox', { name: 'Teknik SEO — bağımsız', exact: false }).check();
@@ -629,7 +629,7 @@ test('quote includes platform, product scope, every selected addon and unchanged
   assert.ok(changed.includes('Teknik SEO — bağımsız çalışma'));
   assert.ok(!changed.includes('SEO + GEO'));
   assert.ok(!changed.includes('Ek dil'));
-  assert.equal(await page.locator('[data-total]').textContent(), '16.860 TL’den');
+  assert.equal(await page.locator('[data-total]').textContent(), '31.860 TL’den');
 });
 
 for (const path of ['/', '/en/']) {
