@@ -74,6 +74,12 @@ html body #masthead.site-header[data-site-header].qct-glass-navbar .qct-reading-
   inset: auto 20px 0 !important;
   z-index: 1;
 }
+/* A stale desktop transform must never contribute to viewport scroll width
+   when crossing a breakpoint or during the indicator's interpolation. */
+html body #masthead.site-header[data-site-header].qct-glass-navbar .qct-glass-indicator-clip {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  overflow: hidden; contain: paint; border-radius: inherit;
+}
 html body #masthead.site-header[data-site-header].qct-glass-navbar .qct-glass-indicator {
   position: absolute; pointer-events: none; z-index: -1;
   left: 0; top: 0; border-radius: 11px;
@@ -217,6 +223,7 @@ html body #masthead.site-header[data-site-header].qct-glass-navbar .qct-glass-in
   html body #masthead.site-header[data-site-header].qct-glass-navbar.qct-glass-compact .primary-menu>li>:is(a,.submenu-toggle) { min-height:25px !important; padding-block:3px !important; }
 }
 @media (max-width:999px) {
+  html body #masthead.site-header[data-site-header].qct-glass-navbar .qct-glass-indicator-clip { display:none !important; }
   html body #masthead.site-header[data-site-header].qct-glass-navbar { height: 66px !important; min-height: 66px !important; }
   html body #masthead.site-header[data-site-header].qct-glass-navbar .site-header__inner.container { width: calc(100% - 16px) !important; height: 58px !important; min-height: 58px !important; top: 6px !important; }
   html body #masthead.site-header[data-site-header].qct-glass-navbar.qct-glass-compact .site-header__inner.container { height: 52px !important; min-height: 52px !important; }

@@ -42,16 +42,18 @@ for (const path of ['/', '/en/', '/az/', '/web-tasarim/']) {
     const shell = page.locator('#masthead .site-header__inner');
     const first = await shell.boundingBox();
     const initial = await page.locator('#primary').evaluate(el => el.getBoundingClientRect().top + scrollY);
-    await page.evaluate(() => scrollTo({top:800,behavior:'instant'}));
+    await page.evaluate(() => scrollTo({top:1800,behavior:'instant'}));
     const readShell = () => shell.evaluate(el => ({ top: el.getBoundingClientRect().top, height: el.getBoundingClientRect().height }));
     await page.waitForFunction((height) => {
       const r = document.querySelector('#masthead .site-header__inner').getBoundingClientRect();
       return r.top >= 4 && r.top <= 8 && r.height < height - 4;
     }, first.height, {timeout:6000});
     const down = await readShell();
+    assert.ok(await page.evaluate(()=>scrollY>innerHeight), path + ': actual scroll beyond initial hero');
+    assert.equal(await page.locator('#masthead').evaluate(el => getComputedStyle(el).position), 'sticky');
     assert.ok(down.top >= 4 && down.top <= 8, path + ': scrolled gap is 4–8 px');
     assert.ok(down.height < first.height - 4, path + ': compact on down');
-    await page.evaluate(() => scrollTo({top:600,behavior:'instant'}));
+    await page.evaluate(() => scrollTo({top:1200,behavior:'instant'}));
     await page.waitForFunction((height) => {
       const r = document.querySelector('#masthead .site-header__inner').getBoundingClientRect();
       return r.top >= 4 && r.top <= 8 && r.height >= height - 2;
@@ -106,3 +108,16 @@ for (const path of ['/', '/en/', '/az/']) {
     await page.close();
   });
 }
+
+test('the moving indicator cannot expand the document when desktop navigation becomes mobile', async t => {
+  for (const path of ['/calismalar/', '/en/location/azerbaijan/', '/az/isler/']) {
+    const page = await pageFor(t, path, {width:1536,height:940}, 'reduce');
+    assert.equal(await page.locator('[data-glass-indicator]').evaluate(el=>el.classList.contains('is-visible')),true);
+    for (const width of [390,1024,320,1536]) {
+      await page.setViewportSize({width,height:800});
+      const dimensions=await page.evaluate(()=>({viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,indicator:document.querySelector('[data-glass-indicator]').getBoundingClientRect().toJSON()}));
+      assert.ok(dimensions.scrollWidth<=width+1, path+' resize '+width+': '+JSON.stringify(dimensions));
+    }
+    await page.close();
+  }
+});
