@@ -1,0 +1,21 @@
+---
+const {lang='tr'}=Astro.props;
+const translations={
+tr:{label:'HİZMETLER',heading:['Dijitalin tüm','katmanları.'],description:'Tasarım, e-ticaret ve pazaryerleri. Büyüme çalışmaları markanıza özel.',portfolio:'SEÇİLİ PROJELER',portfolioTitle:['Her marka,','kendi dünyası.'],portfolioLead:'Farklı sektörlere ait projelerimizden tasarım ve görseller.',all:'Tüm çalışmaları inceleyin',work:'/calismalar/',desktop:'Masaüstü',mobile:'Mobil',services:[
+['Web tasarım','Markaya özel web deneyimi','/web-tasarim/'],['E-ticaret','Mağazanız, kendi ekosisteminiz','/e-ticaret/'],['Pazaryerleri','Pazaryeri operasyonunu planlayın','/pazaryeri-kurulumu/'],['Dijital büyüme','Görünürlükten ticari sonuca','/seo-geo/'],['QCT EDGE','Yeni nesil premium altyapı','/yeni-nesil-web-altyapisi/']]},
+en:{label:'SERVICES',heading:['Every layer','of digital.'],description:'Web design, ecommerce, marketplaces and growth built around your brand.',portfolio:'SELECTED WORK',portfolioTitle:['Every brand,','its own world.'],portfolioLead:'Design and visuals from projects across industries.',all:'Explore all projects',work:'/en/work/',desktop:'Desktop',mobile:'Mobile',services:[
+['Web design','Tailored digital experiences','/en/web-design/'],['Ecommerce','Your own store ecosystem','/en/ecommerce/'],['Marketplaces','Plan marketplace operations','/en/marketplace-setup/'],['Digital growth','From visibility to business','/en/search-visibility/'],['QCT EDGE','Next-generation infrastructure','/en/next-generation-web-foundation/']]},
+az:{label:'XİDMƏTLƏR',heading:['Rəqəmsalın bütün','qatları.'],description:'Veb dizayn, e-ticarət, pazaryeri və brendinizə özəl inkişaf.',portfolio:'SEÇİLMİŞ İŞLƏR',portfolioTitle:['Hər brend,','öz dünyası.'],portfolioLead:'Fərqli sektorlardakı layihələrimizdən dizayn və görüntülər.',all:'Bütün işlərə baxın',work:'/az/isler/',desktop:'Masaüstü',mobile:'Mobil',services:[
+['Veb dizayn','Brendə özəl veb təcrübəsi','/az/veb-dizayn/'],['E-ticarət','Öz mağaza ekosisteminiz','/az/e-ticaret/'],['Pazaryerləri','Satış kanallarını planlaşdırın','/az/pazaryeri-qurulmasi/'],['Rəqəmsal inkişaf','Görünürlükdən ticari nəticəyə','/az/seo-geo/'],['QCT EDGE','Yeni nəsil veb infrastrukturu','/az/yeni-nesil-veb-infrastrukturu/']]}
+};
+const t=translations[lang]||translations.tr;
+const icons=['web','commerce','marketplace','search','edge'];
+const tags=[['WordPress','Mobile UX','Responsive'],['Shopify','ikas','WooCommerce','Ticimax'],['Trendyol','Amazon','Hepsiburada','n11'],['SEO','GEO / AEO / AIO','GA4 & GSC'],['Astro','Cloudflare','SEO']];
+const works=[['ctseg','CTSEG'],['qctstudio','QCT Studio'],['bubivela','Bubivela'],['mythborn','Mythborn']];
+---
+<section class="qct-u-services"><div class="qct-u-wrap"><div class="qct-u-section-intro"><p>{t.label}</p><h2>{t.heading[0]}<br/><em>{t.heading[1]}</em></h2><p>{t.description}</p></div><div class="qct-u-service-list">
+{t.services.map((s,i)=><a class="qct-u-service-row" href={s[2]}><div class="qct-u-service-name"><img src={`/images/ultra3d/drop-${icons[i]}.webp`} width="80" height="70" alt="" loading="lazy"/><div><h3>{s[0]}</h3><p>{s[1]}</p></div></div><div class="qct-u-tags">{tags[i].map(tag=><span>{tag}</span>)}</div><span class="qct-u-row-plus" aria-hidden="true">+</span></a>)}
+</div></div></section>
+<section class="qct-u-portfolio"><div class="qct-u-wrap"><div class="qct-u-section-intro"><p>{t.portfolio}</p><h2>{t.portfolioTitle[0]}<br/><em>{t.portfolioTitle[1]}</em></h2><p>{t.portfolioLead}</p></div><div class="qct-u-work-grid">
+{works.map(([key,name])=><figure class="qct-u-work"><div class="qct-u-pair"><div class="qct-u-pc"><div class="qct-u-screen"><img loading="lazy" src={`/images/work/portfolio-previews/${key}.webp`} width="760" height="430" alt={name+' '+t.desktop}/></div><div class="qct-u-stand" aria-hidden="true"></div><span>{t.desktop}</span></div><div class="qct-u-phone"><img loading="lazy" src={`/images/work/portfolio-mobile/${key}.webp`} width="390" height="720" alt={name+' '+t.mobile}/><span>{t.mobile}</span></div></div><figcaption>{name}</figcaption></figure>)}
+</div><div class="qct-u-center"><a class="qct-u-work-link" href={t.work}>{t.all}</a></div></div></section>
