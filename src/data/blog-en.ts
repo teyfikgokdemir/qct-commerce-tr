@@ -414,7 +414,7 @@ export const articlesEn:BlogArticleEn[]=[
       {
         "heading": "Professional ikas store setup",
         "paragraphs": [
-          "QCT Commerce standard ikas setup starts at 9,900 TL and covers core store configuration, mobile layout, launch preparation and basic technical SEO checks."
+          "QCT Commerce standard ikas setup starts at 24,900 TL and covers core store configuration, mobile layout, launch preparation and basic technical SEO checks."
         ]
       },
       {

@@ -7,12 +7,12 @@ import { whatsappBase, whatsappHref, whatsappSource } from '../lib/whatsapp-sour
 const sourceLabel = whatsappSource('tr');
 const defaultWhatsAppLink = whatsappHref('tr');
 const services = [
-  { value: 'corporate', label: 'Kurumsal web sitesi', base: 8900 },
-  { value: 'ecommerce', label: 'Yeni e-ticaret sitesi', base: 9900 },
-  { value: 'personal', label: 'Kişisel / portföy sitesi', base: 6900 },
-  { value: 'refresh', label: 'Mevcut site yenileme', base: 6900 },
+  { value: 'corporate', label: 'Kurumsal web sitesi', base: 14900 },
+  { value: 'ecommerce', label: 'Yeni e-ticaret sitesi', base: 24900 },
+  { value: 'personal', label: 'Kişisel / portföy sitesi', base: 9900 },
+  { value: 'refresh', label: 'Mevcut site yenileme', base: 12900 },
   { value: 'audit', label: 'Site analizi & iyileştirme planı', base: 1490 },
-  { value: 'visibility', label: 'SEO Care (aylık)', base: 3990 },
+  { value: 'visibility', label: 'SEO Care (aylık)', base: 5900 },
   { value: 'premium-infrastructure', label: 'QCT EDGE — özel teklif', base: 0 },
   { value: 'migration', label: 'Platform taşıma', base: 7900 },
   { value: 'products', label: 'Sadece ürün ekleme', base: 0 },
@@ -125,7 +125,7 @@ const platforms = [
               <span class="qct-price-label" data-price-label>PROJENİZİN BAŞLANGIÇ FİYATI</span>
               <strong data-total>Seçiminizi yapın</strong>
               <small data-result-note>İhtiyacınızı seçtiğinizde başlangıç fiyatı anında hesaplanır.</small>
-              <small class="qct-external-cost-note">QCT hizmet bedelidir; platform/lisans, ücretli tema veya uygulama, ödeme komisyonu ve reklam bütçesi dahil değildir.</small>
+              <small class="qct-external-cost-note">Türkiye fiyatlarına KDV dahildir. QCT hizmet bedelidir; platform/lisans, ücretli tema veya uygulama, ödeme komisyonu ve reklam bütçesi dahil değildir.</small>
             </div>
             <a class="qct-btn qct-btn-primary qct-result-btn is-disabled" data-whatsapp aria-disabled="true" href={defaultWhatsAppLink} target="_blank" rel="noopener">Detaylandır <span>→</span></a>
           </div>
@@ -306,10 +306,10 @@ const platforms = [
         <p>Yeni site kurulumundan mevcut sitenin analizi, görünürlük çalışmaları ve teknik iyileştirmelere kadar standart hizmetleri açık başlangıç fiyatlarıyla sunuyoruz.</p>
       </div>
       <div class="qct-offer-grid">
-        <a href="#fiyat-hesapla"><span>Site yenileme</span><div class="qct-offer-price"><strong>6.900 TL</strong><small>Başlangıç fiyatı</small></div><small class="offer-detail">En fazla 5 öncelikli sayfada mobil, görsel ve temel teknik iyileştirmeler</small></a>
-        <a href="#fiyat-hesapla"><span>Kurumsal web</span><div class="qct-offer-price"><strong>8.900 TL</strong><small>Başlangıç fiyatı</small></div><small class="offer-detail">5 temel sayfaya kadar<span class="offer-divider"> · </span><span class="offer-extra">Standart proje 12.900–16.900 TL</span></small></a>
-        <a href="#fiyat-hesapla"><span>E-ticaret kurulumu</span><div class="qct-offer-price"><strong>9.900 TL</strong><small>Başlangıç fiyatı</small></div><small class="offer-detail">En fazla 10 ürünün girişi dahil<span class="offer-divider"> · </span><span class="offer-extra">Standart proje 14.900–19.900 TL</span></small></a>
-        <a href="/seo-geo/"><span>Dinamik SEO + GEO + AEO + AIO</span><div class="qct-offer-price"><strong>3.990 TL/ay</strong><small>SEO Care başlangıç</small></div><small class="offer-detail">Dinamik SEO 5.990 TL/ay<span class="offer-divider"> · </span><span class="offer-extra">Growth 7.990 TL/ay</span></small></a>
+        <a href="#fiyat-hesapla"><span>Site yenileme</span><div class="qct-offer-price"><strong>12.900 TL</strong><small>Başlangıç fiyatı</small></div><small class="offer-detail">En fazla 5 öncelikli sayfada mobil, görsel ve temel teknik iyileştirmeler</small></a>
+        <a href="#fiyat-hesapla"><span>Kurumsal web</span><div class="qct-offer-price"><strong>14.900 TL</strong><small>Başlangıç fiyatı</small></div><small class="offer-detail">5 temel sayfaya kadar<span class="offer-divider"> · </span><span class="offer-extra">Kapsama göre teklif</span></small></a>
+        <a href="#fiyat-hesapla"><span>E-ticaret kurulumu</span><div class="qct-offer-price"><strong>24.900 TL</strong><small>Başlangıç fiyatı</small></div><small class="offer-detail">En fazla 10 ürünün girişi dahil<span class="offer-divider"> · </span><span class="offer-extra">Kapsama göre teklif</span></small></a>
+        <a href="/seo-geo/"><span>Dinamik SEO + GEO + AEO + AIO</span><div class="qct-offer-price"><strong>5.900 TL/ay</strong><small>SEO Care başlangıç</small></div><small class="offer-detail">Dinamik SEO 9.900 TL/ay<span class="offer-divider"> · </span><span class="offer-extra">Growth 14.900 TL/ay</span></small></a>
         <a href="#fiyat-hesapla"><span>Site analizi</span><div class="qct-offer-price"><strong>1.490 TL</strong><small>Başlangıç fiyatı</small></div><small class="offer-detail">Teknik, mobil, hız, görünürlük ve dönüşüm kontrolü</small></a>
         <a href="#fiyat-hesapla"><span>Platform taşıma</span><div class="qct-offer-price"><strong>7.900 TL</strong><small>Başlangıç fiyatı</small></div><small class="offer-detail">Ürün, kategori ve temel yönlendirme planı</small></a>
       </div>

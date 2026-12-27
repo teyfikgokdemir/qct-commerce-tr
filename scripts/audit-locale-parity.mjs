@@ -81,7 +81,7 @@ for(const [lang,source] of Object.entries(homeSources)){
   if(!hasPriceCalculator) errors.push(`${lang} homepage structural parity: missing price calculator`);
   if(!source.includes('qct-brand-film')) errors.push(`${lang} homepage structural parity: missing brand film`);
 }
-if(!homeSources.en.includes("base: 6900")||homeSources.en.includes("base: 4900")) errors.push('EN homepage pricing parity: redesign must use 6900 TL');
+if(!homeSources.en.includes("base: 12900")||!homeSources.tr.includes("base: 12900")) errors.push('Homepage pricing parity: redesign must use 12900 TL');
 if(!homeSources.en.includes('data-ecommerce-price="0"')) errors.push('EN homepage pricing parity: 1–10 ecommerce product entry must be included');
 if(!homeSources.az.includes('1.190 AZN-dən başlayır')) errors.push('AZ homepage pricing parity: ecommerce FAQ must match 1.190 AZN entry price');
 const blogIndexTr=fs.readFileSync(path.join('src','components','BlogIndex.astro'),'utf8');

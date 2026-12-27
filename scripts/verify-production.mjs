@@ -67,8 +67,8 @@ const checks = [
     url: 'https://qctcommerce.com/en/pricing/',
     verify: async (response, body) =>
       response.ok &&
-      hasServicePrice(body, 'Website redesign', '6.900 TL') &&
-      hasServicePrice(body, 'Dynamic SEO', '5.990 TL / month') &&
+      hasServicePrice(body, 'Website redesign', '12.900 TL') &&
+      hasServicePrice(body, 'Dynamic SEO', '9.900 TL / month') &&
       !hasServicePrice(body, 'Website redesign', '4.900 TL'),
     label: 'English pricing stays aligned with current redesign and Dynamic SEO prices',
   },
