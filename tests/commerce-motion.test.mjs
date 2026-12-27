@@ -59,7 +59,9 @@ test('homepage commerce model is static, localized and within its transfer budge
     assert.ok(bytes <= 390000, locale + ': total unique preview transfer budget');
     assert.doesNotMatch(comparison, /<button|type="radio"|data-motion-toggle/);
     assert.doesNotMatch(model, /data-motion-toggle/);
-    assert.equal((model.match(/<svg\b/g) || []).length,9);
+    assert.equal((model.match(/<svg\b/g) || []).length,0);
+    assert.equal((model.match(/class="qct-system-diagram qct-system-real-scene"/g) || []).length,3);
+    for (const scene of ['web-luxury','search-luxury','marketplace-luxury']) assert.ok(model.includes('/images/ultra3d/'+scene+'.webp'), locale+': unique scene');
     assert.ok(gzipSync(comparison).length <= 2800, locale + ': showcase HTML budget');
   }
 });

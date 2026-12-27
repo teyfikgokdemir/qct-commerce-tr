@@ -1,0 +1,49 @@
+/* Only the existing homepage hero gains a compact, cinematic 3D preview. */
+#primary .qct-refined-visual{position:relative;isolation:isolate;overflow:hidden;min-width:0;width:100%;max-width:100%;height:clamp(142px,15vw,214px);border-radius:12px;background:#191518;margin-top:16px;box-shadow:0 8px 22px #28151c1e;border:1px solid #50343e}
+#primary .qct-refined-scenes,#primary .qct-refined-scene{position:absolute;inset:0;pointer-events:none}
+#primary .qct-refined-scene{opacity:0;background-image:linear-gradient(180deg,transparent 55%,#100e12ad),var(--scene-image);background-size:cover;background-position:center 51%;transition:opacity .76s cubic-bezier(.22,.61,.36,1)}
+#primary .qct-refined-scene.is-active{opacity:1}
+#primary .qct-refined-controls{position:absolute;bottom:10px;left:10px;right:10px;display:flex;gap:5px;align-items:center;justify-content:center;z-index:2}
+#primary .qct-refined-controls button{flex:1;min-width:0;cursor:pointer;border:1px solid #ffffff40;background:#211b20de;color:#f9f3ed;border-radius:8px;font-family:inherit;font-size:12px;font-weight:600;line-height:1.2;min-height:38px;padding:6px;white-space:normal;transition:background .24s ease,border-color .24s ease}
+#primary .qct-refined-controls button[aria-pressed=true]{background:#a91c39;border-color:#f3a0b4;color:white}
+#primary .qct-refined-controls button:focus-visible{outline:2px solid white;outline-offset:2px}
+@media(max-width:760px){#primary .qct-refined-visual{height:148px;margin-top:12px}#primary .qct-refined-scene{background-position:center 58%}#primary .qct-refined-controls{bottom:8px;left:8px;right:8px}}
+@media(prefers-reduced-motion:reduce){#primary .qct-refined-scene,#primary .qct-refined-controls button{transition:none!important}}
+/* Scoped enhancement on existing illustrations: no geometry, content or colors change. */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #primary :is(.qct-svc-card,.az-page-card) img{transition:transform .65s cubic-bezier(.22,.61,.36,1)}
+ #primary :is(.qct-svc-card,.az-page-card):hover img{transform:perspective(650px) rotateY(-7deg) translateY(-3px)}
+}
+/* Keep the calculator immediately after the native hero copy on phones. */
+@media(min-width:961px){
+ #primary .qct-hero-grid:has(>.qct-refined-visual){grid-template-areas:"copy calc" "visual calc";grid-template-rows:min-content auto;row-gap:0;align-items:start}
+ #primary .qct-hero-grid:has(>.qct-refined-visual)>.qct-hero-copy{grid-area:copy}
+ #primary .qct-hero-grid:has(>.qct-refined-visual)>.qct-calculator{grid-area:calc}
+ #primary .qct-hero-grid>.qct-refined-visual{grid-area:visual}
+}
+@media(max-width:960px){#primary .qct-hero-grid>.qct-refined-visual{margin-top:0}}
+/* The existing accessible layer selectors and text are retained. Only the illustrations change. */
+html body #primary .qct-v2 .qct-system-real-scene{display:block;position:relative;min-height:0;min-width:0;margin:0;padding:0!important;aspect-ratio:16/10;overflow:hidden;border:1px solid #78525a!important;border-radius:16px;background:#171317!important;perspective:none!important}
+#primary .qct-system-real-scene::before{display:none!important}
+#primary .qct-system-real-scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center;display:block}
+#primary .qct-system-real-scene .qct-system-scene-labels{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:26px 7px 8px;gap:5px;background:linear-gradient(transparent,#151014ef);text-align:center}
+#primary .qct-system-scene-labels span{font-size:12px;font-weight:650;color:#f6e9e7;background:#19151acc;border:1px solid #d49da847;border-radius:8px;padding:8px 3px;display:grid;place-items:center;min-width:0;line-height:1.25;overflow-wrap:anywhere}
+#primary .qct-layer-symbol-real{background:none!important;border:none!important;box-shadow:none!important;overflow:hidden}
+#primary .qct-layer-symbol-real img{width:100%;height:100%;object-fit:contain;display:block}
+#primary .qct-system-panel:has(.qct-system-real-scene){animation:qctSceneFade .4s ease both}
+@keyframes qctSceneFade{from{opacity:.35}to{opacity:1}}
+@media(max-width:760px){html body #primary .qct-v2 .qct-system-real-scene{aspect-ratio:16/10;border-radius:12px}#primary .qct-system-scene-labels span{font-size:10px;padding:6px 2px}}
+@media(prefers-reduced-motion:reduce){#primary .qct-system-panel:has(.qct-system-real-scene){animation:none!important}}
+/* One compact, neutral feature strip instead of three burgundy/purple cards. */
+@media(max-width:760px){
+ html body #primary .qct-v2 .qct-edge .qct-edge-benefits{background:#1d1b1e!important;border:1px solid #413c41!important;border-radius:16px!important;gap:0!important;padding:3px 15px!important;overflow:hidden}
+ html body #primary .qct-v2 .qct-edge .qct-edge-benefits article,
+ html body #primary .qct-v2 .qct-edge .qct-edge-benefits article:first-child{display:grid!important;grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto auto;align-items:center!important;justify-items:start!important;column-gap:13px!important;row-gap:3px!important;padding:14px 0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;min-width:0!important;width:100%;margin:0!important}
+ html body #primary .qct-v2 .qct-edge .qct-edge-benefits article+article{border-top:1px solid #443e44!important}
+ html body #primary .qct-v2 .qct-edge .qct-edge-benefits article::before{position:static!important;grid-row:1/3;grid-column:1;width:52px;height:48px;display:block;background:var(--edge-icon) center/contain no-repeat!important;border-radius:0!important;box-shadow:none!important}
+ html body #primary .qct-v2 .qct-edge .qct-edge-benefits article:nth-child(1){--edge-icon:url('/images/ultra3d/drop-edge.webp')}
+ html body #primary .qct-v2 .qct-edge .qct-edge-benefits article:nth-child(2){--edge-icon:url('/images/ultra3d/drop-search.webp')}
+ html body #primary .qct-v2 .qct-edge .qct-edge-benefits article:nth-child(3){--edge-icon:url('/images/ultra3d/drop-commerce.webp')}
+ html body #primary .qct-v2 .qct-edge .qct-edge-benefits article b{grid-column:2;grid-row:1;color:#f7eee8!important;font-size:14px;letter-spacing:.04em;line-height:1.3;text-align:center!important;margin:0!important}
+ html body #primary .qct-v2 .qct-edge .qct-edge-benefits article span{grid-column:2;grid-row:2;color:#d6cbd0!important;font-size:12px;line-height:1.4;text-align:center!important;margin:0!important;text-wrap:pretty;overflow-wrap:anywhere}
+}
