@@ -25,7 +25,21 @@
 /* Use a single GPU-friendly translation, not 3D nested rotations or live filters.
    The pre-rendered artwork itself has realistic depth. Freeze travel at selection. */
 .qct-u-drop-layer{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none;contain:layout paint}
-.qct-u-drop-piece{position:absolute;left:50%;top:0;width:min(320px,78vw);display:flex;flex-direction:column;align-items:center;pointer-events:none;animation:qctUltraFall 2.75s linear both;will-change:transform,opacity;backface-visibility:hidden}
+.qct-u-drop-piece{position:absolute;left:50%;top:0;width:min(320px,78vw);display:flex;flex-direction:column;align-items:center;pointer-events:none;animation:qctUltraFall 2.85s cubic-bezier(.35,.05,.65,.85) both;will-change:transform,opacity;backface-visibility:hidden}
 .qct-u-drop-piece img{width:clamp(140px,19vw,220px);height:clamp(115px,17vw,190px);object-fit:contain;display:block}
 .qct-u-drop-piece span{max-width:100%;text-align:center;color:#fcf3eb;font-family:inherit;font-size:clamp(20px,2.8vw,32px);font-weight:700;line-height:1.15;border:1px solid #f0b6bf64;padding:10px 20px;border-radius:10px;background:linear-gradient(135deg,#351c26,#151116)}
 @keyframes qctUltraFall{0%{transform:translate3d(-50%,-260px,0);opacity:0}12%{opacity:1}83%{opacity:1}100%{transform:translate3d(-50%,var(--fall-distance),0);opacity:0}}
+
+/* One compact, neutral feature strip instead of three burgundy/purple cards. */
+@media(max-width:760px){
+ html body #primary .qct-v2 .qct-edge .qct-edge-benefits{background:#1d1b1e!important;border:1px solid #413c41!important;border-radius:16px!important;gap:0!important;padding:3px 15px!important;overflow:hidden}
+ html body #primary .qct-v2 .qct-edge .qct-edge-benefits article,
+ html body #primary .qct-v2 .qct-edge .qct-edge-benefits article:first-child{display:grid!important;grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto auto;align-items:center!important;justify-items:start!important;column-gap:13px!important;row-gap:3px!important;padding:14px 0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;min-width:0!important;width:100%;margin:0!important}
+ html body #primary .qct-v2 .qct-edge .qct-edge-benefits article+article{border-top:1px solid #443e44!important}
+ html body #primary .qct-v2 .qct-edge .qct-edge-benefits article::before{position:static!important;grid-row:1/3;grid-column:1;width:52px;height:48px;display:block;background:var(--edge-icon) center/contain no-repeat!important;border-radius:0!important;box-shadow:none!important}
+ html body #primary .qct-v2 .qct-edge .qct-edge-benefits article:nth-child(1){--edge-icon:url('/images/ultra3d/drop-edge.webp')}
+ html body #primary .qct-v2 .qct-edge .qct-edge-benefits article:nth-child(2){--edge-icon:url('/images/ultra3d/drop-search.webp')}
+ html body #primary .qct-v2 .qct-edge .qct-edge-benefits article:nth-child(3){--edge-icon:url('/images/ultra3d/drop-commerce.webp')}
+ html body #primary .qct-v2 .qct-edge .qct-edge-benefits article b{grid-column:2;grid-row:1;color:#f7eee8!important;font-size:14px;letter-spacing:.04em;line-height:1.3;text-align:center!important;margin:0!important}
+ html body #primary .qct-v2 .qct-edge .qct-edge-benefits article span{grid-column:2;grid-row:2;color:#d6cbd0!important;font-size:12px;line-height:1.4;text-align:center!important;margin:0!important;text-wrap:pretty;overflow-wrap:anywhere}
+}

@@ -20,3 +20,11 @@ test('falling visual uses one composited movement with fixed travel and a single
  assert.ok(js.includes('layer.replaceChildren(item)'));
  assert.ok(js.includes("style.setProperty('--fall-distance'"));
 });
+test('mobile feature strip is unified and native pickers settle before motion starts',()=>{
+ const css=readFileSync('public/styles/refined-hero.css','utf8');
+ const js=readFileSync('public/scripts/ultra-drop.js','utf8');
+ assert.ok(css.includes('qct-edge-benefits article+article'));
+ assert.ok(css.includes('cubic-bezier(.35,.05,.65,.85)'));
+ assert.ok(js.includes('await settlePicker()'));
+ assert.ok(js.includes('requestAnimationFrame'));
+});

@@ -1048,6 +1048,8 @@ test('QCT EDGE and pathways use cherry accents while preserving dark and cream s
         title: c('.qct-edge h2 em', 'color'),
         pill: c('.qct-edge-topline .qct-section-label', 'color'),
         strip: c('.qct-edge-benefits article', 'backgroundImage'),
+        panel: c('.qct-edge-benefits', 'backgroundColor'),
+        icons: Array.from(document.querySelectorAll('.qct-edge-benefits article'), el=>getComputedStyle(el,'::before').backgroundImage),
         rail: c('.qct-edge-benefits article', 'backgroundImage', '::before'),
         frame: c('.qct-edge-launch__list li > span', 'borderTopColor'),
         pathways: c('.qct-pathways', 'backgroundColor'),
@@ -1059,8 +1061,10 @@ test('QCT EDGE and pathways use cherry accents while preserving dark and cream s
     assert.equal(colors.pathways, 'rgb(247, 243, 236)', path);
     assert.equal(colors.title, 'rgb(255, 170, 180)', path);
     assert.equal(colors.pill, 'rgb(255, 170, 180)', path);
-    assert.match(colors.strip, /rgba\(60, 24, 36, 0.78\)/, path);
-    assert.match(colors.rail, /rgb\(180, 35, 60\)/, path);
+    assert.equal(colors.strip, 'none', path + ': neutral feature rows');
+    assert.equal(colors.panel, 'rgb(29, 27, 30)', path + ': single charcoal panel');
+    assert.match(colors.rail, /drop-edge\.webp/, path);
+    assert.equal(new Set(colors.icons).size, 3, path + ': three distinct 3D icons');
     assert.equal(colors.frame, 'rgba(238, 120, 144, 0.26)', path);
     assert.match(colors.pathRail, /rgb\(180, 35, 60\)/, path);
     assert.equal(colors.pathPill, 'rgb(180, 35, 60)', path);
