@@ -1,0 +1,33 @@
+---
+const {lang='tr'}=Astro.props;
+const data={
+ tr:{labels:['Marka','Mağaza','Altyapı'],aria:'Görsel deneyim sahneleri',start:'Projenizi başlatın',estimate:'Fiyatınızı hesaplayın',more:'Hizmetleri keşfedin',contact:'/iletisim/',calc:'#fiyat-hesapla',services:'/hizmetler/',chapters:[
+ ['DİJİTAL MİMARLIK','Markanız.','Yeni bir boyut.','Kurumsal web, e-ticaret ve görünürlük.','Markanıza özel, mobil öncelikli sistemler.'],
+ ['E-TİCARET · MAĞAZA','Vitrinden','ticarete.','Shopify, ikas, WooCommerce altyapıları.','Markanıza özel e-ticaret mağazanız.'],
+ ['QCT EDGE · 2027','Görünenin','ötesinde.','Performans, görünürlük ve ticari büyüme.','Yeni nesil web altyapısı.']]},
+ en:{labels:['Brand','Store','Foundation'],aria:'Visual experience scenes',start:'Start your project',estimate:'Calculate your price',more:'Explore services',contact:'/en/contact/',calc:'#fiyat-hesapla',services:'/en/services/',chapters:[
+ ['DIGITAL ARCHITECTURE','Your brand.','A new dimension.','Business websites, ecommerce, visibility.','Mobile-first systems built for your brand.'],
+ ['ECOMMERCE · STORE','From storefront','to commerce.','Shopify, ikas and WooCommerce.','Your own branded online store.'],
+ ['QCT EDGE · 2027','Beyond','the visible.','Performance, visibility and business growth.','Next-generation web infrastructure.']]},
+ az:{labels:['Brend','Mağaza','İnfrastruktur'],aria:'Vizual təcrübə səhnələri',start:'Layihəyə başlayın',estimate:'Qiyməti hesablayın',more:'Xidmətləri kəşf edin',contact:'/az/elaqe/',calc:'#qiymet-hesabla',services:'/az/xidmetler/',chapters:[
+ ['RƏQƏMSAL MİMARİ','Brendiniz.','Yeni bir ölçü.','Korporativ veb, e-ticarət və görünürlük.','Brendinizə özəl mobil sistemlər.'],
+ ['E-TİCARƏT · MAĞAZA','Vitrindən','ticarətə.','Shopify, ikas və WooCommerce.','Brendinizə özəl onlayn mağaza.'],
+ ['QCT EDGE · 2027','Görünənin','ötəsində.','Performans, görünürlük və ticari inkişaf.','Yeni nəsil veb infrastrukturu.']]}
+};
+const t=data[lang]||data.tr;
+---
+<section class="qct-u-hero-scroll" data-ultra-hero data-chapters={JSON.stringify(t.chapters)} aria-label={t.aria}>
+ <div class="qct-u-hero-pin">
+  {['hero','commerce','edge'].map((key,i)=><div class:list={['qct-u-hero-art','qct-u-art-'+i,i===0&&'active']} style={`--art:url('/images/ultra3d/${key}-luxury.webp')`} aria-hidden="true"></div>)}
+  <div class="qct-u-hero-shade" aria-hidden="true"></div>
+  <div class="qct-u-wrap qct-u-hero-content"><div class="qct-u-hero-copy">
+   <p class="qct-u-eyebrow"><i></i><span data-u-kicker>{t.chapters[0][0]}</span></p>
+   <h2 data-u-heading>{t.chapters[0][1]}<br/><em>{t.chapters[0][2]}</em></h2>
+   <p class="qct-u-lead" data-u-lead><span>{t.chapters[0][3]}</span><span>{t.chapters[0][4]}</span></p>
+   <div class="qct-u-actions"><a class="qct-u-button" href={t.contact}>{t.start}<span aria-hidden="true">+</span></a><a class="qct-u-button qct-u-outline" href={t.calc}>{t.estimate}<span aria-hidden="true">+</span></a></div>
+  </div></div>
+  <div class="qct-u-wrap qct-u-hero-bottom"><div class="qct-u-controls" aria-label={t.aria}>{t.labels.map((label,i)=><button type="button" data-u-chapter={i} aria-pressed={i===0?'true':'false'}><i></i>{label}</button>)}</div><a class="qct-u-more" href={t.services}>{t.more}</a></div>
+ </div>
+</section>
+<script src="/scripts/ultra-hero.js" is:inline defer></script>
+<script src="/scripts/ultra-drop.js" is:inline defer></script>

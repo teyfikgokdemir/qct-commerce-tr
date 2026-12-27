@@ -1,4 +1,6 @@
 ---
+import UltraHero from "./UltraHero.astro";
+import UltraHighlights from "./UltraHighlights.astro";
 import HeroBenefits from "./HeroBenefits.astro";
 import { edgeAzOffer } from '../lib/edge-az-offer';
 import CommerceExperience from "./CommerceExperience.astro";
@@ -61,6 +63,7 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:fa
 /* Azerbaijani closing headline: prevent its long final word from widening the mobile grid. */
 @media(max-width:760px){[data-qct-az] .qct-close-grid{grid-template-columns:minmax(0,1fr)!important}[data-qct-az] .qct-close h2{font-size:clamp(2.2rem,9.7vw,3.5rem)!important;overflow-wrap:anywhere}}
 </style>
+<UltraHero lang="az" />
 <section class="qct-hero" aria-labelledby="az-hero-title"><div class="qct-shell qct-hero-grid">
 <div class="qct-hero-copy"><p class="qct-eyebrow">AZƏRBAYCAN ÜÇÜN RƏQƏMSAL TİCARƏT SİSTEMLƏRİ</p><h1 id="az-hero-title">Rəqəmsal böyümə üçün <em>vahid sistem.</em></h1><p class="qct-lead">Biznesiniz üçün sayt və ya onlayn mağaza hazırlayırıq. Müştərilərin sizi axtarışda tapmasına və sifarişlərini rahat tamamlamasına kömək edirik.</p><div class="qct-hero-actions"><a class="qct-btn qct-btn-primary" href="/az/elaqe/">Layihəyə başlayın <span>→</span></a><a class="qct-text-link" href="#qiymet-hesabla">Qiyməti hesablayın</a></div><HeroBenefits items={["Şəffaf AZN qiymətləri","Yerli dildə xidmət","Axtarış + AI görünürlüyü"]} /><CommerceExperience lang="az" mode="hero" /></div>
 <aside class="qct-calculator" id="qiymet-hesabla" aria-labelledby="az-calc-title"><div class="qct-calculator-head"><div><div class="qct-builder-status"><span class="qct-live-dot"></span> CANLI LAYİHƏ HESABLAYICISI</div><h2 id="az-calc-title">Layihənizi seçin</h2><p class="qct-builder-sub">Seçim etdikcə başlanğıc qiyməti dərhal görün.</p></div><div class="qct-builder-progress" aria-hidden="true"><span class="is-active"></span><span></span><span></span></div></div>
@@ -80,6 +83,7 @@ const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:fa
   </div>
 </div>
 </section>
+<UltraHighlights lang="az" />
 <section class="qct-platforms qct-ecosystem" aria-label="Dəstəklənən platformalar və inteqrasiyalar">
   <div class="qct-shell qct-ecosystem-head"><p class="qct-section-label">PLATFORMALAR & İNTEQRASİYALAR</p><span>Qurulumdan satışa, vahid ekosistem.</span></div>
   <div class="qct-marquee" data-marquee><div class="qct-marquee-track">
