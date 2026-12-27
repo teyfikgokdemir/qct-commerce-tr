@@ -1,0 +1,22 @@
+/* Only the existing homepage hero gains a compact, cinematic 3D preview. */
+#primary .qct-refined-visual{position:relative;isolation:isolate;overflow:hidden;min-width:0;width:100%;max-width:100%;height:clamp(142px,15vw,214px);border-radius:12px;background:#191518;margin-top:16px;box-shadow:0 8px 22px #28151c1e;border:1px solid #50343e}
+#primary .qct-refined-scenes,#primary .qct-refined-scene{position:absolute;inset:0;pointer-events:none}
+#primary .qct-refined-scene{opacity:0;background-image:linear-gradient(180deg,transparent 55%,#100e12ad),var(--scene-image);background-size:cover;background-position:center 51%;transition:opacity .76s cubic-bezier(.22,.61,.36,1)}
+#primary .qct-refined-scene.is-active{opacity:1}
+#primary .qct-refined-controls{position:absolute;bottom:10px;left:10px;right:10px;display:flex;gap:5px;align-items:center;justify-content:center;z-index:2}
+#primary .qct-refined-controls button{flex:1;min-width:0;cursor:pointer;border:1px solid #ffffff40;background:#211b20de;color:#f9f3ed;border-radius:8px;font-family:inherit;font-size:12px;font-weight:600;line-height:1.2;min-height:38px;padding:6px;white-space:normal;transition:background .24s ease,border-color .24s ease}
+#primary .qct-refined-controls button[aria-pressed=true]{background:#a91c39;border-color:#f3a0b4;color:white}
+#primary .qct-refined-controls button:focus-visible{outline:2px solid white;outline-offset:2px}
+@media(max-width:760px){#primary .qct-refined-visual{height:148px;margin-top:12px}#primary .qct-refined-scene{background-position:center 58%}#primary .qct-refined-controls{bottom:8px;left:8px;right:8px}}
+@media(prefers-reduced-motion:reduce){#primary .qct-refined-scene,#primary .qct-refined-controls button{transition:none!important}.qct-u-drop-layer{display:none!important}}
+/* Scoped enhancement on existing illustrations: no geometry, content or colors change. */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #primary :is(.qct-svc-card,.az-page-card) img{transition:transform .65s cubic-bezier(.22,.61,.36,1)}
+ #primary :is(.qct-svc-card,.az-page-card):hover img{transform:perspective(650px) rotateY(-7deg) translateY(-3px)}
+}
+.qct-u-drop-layer{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none;perspective:1000px}
+.qct-u-drop-piece{position:absolute;left:50%;top:0;width:min(320px,78vw);display:flex;flex-direction:column;align-items:center;transform-style:preserve-3d;pointer-events:none;animation:qctUltraFall 2.55s cubic-bezier(.35,.08,.66,.92) both,qctUltraFade 2.55s linear both;will-change:transform,opacity}
+.qct-u-drop-piece img{width:clamp(140px,19vw,220px);height:clamp(115px,17vw,190px);object-fit:contain;display:block;filter:drop-shadow(0 12px 15px #0b030896);transform:translateZ(28px)}
+.qct-u-drop-piece span{max-width:100%;text-align:center;color:#fcf3eb;font-family:inherit;font-size:clamp(20px,2.8vw,32px);font-weight:700;line-height:1.15;border:1px solid #f0b6bf64;padding:10px 20px;border-radius:10px;background:linear-gradient(135deg,#351c26,#151116);box-shadow:0 15px 30px #0005}
+@keyframes qctUltraFall{from{transform:translate3d(-50%,-260px,0) rotateY(-22deg) rotateX(-10deg) rotateZ(-7deg) scale(.86)}to{transform:translate3d(-50%,calc(100svh + 125px),0) rotateY(30deg) rotateX(14deg) rotateZ(8deg) scale(.95)}}
+@keyframes qctUltraFade{0%{opacity:0}15%{opacity:1}78%{opacity:1}100%{opacity:0}}

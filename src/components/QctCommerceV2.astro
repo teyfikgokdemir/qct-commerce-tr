@@ -1,5 +1,6 @@
 ---
 const { faqItems } = Astro.props;
+import HeroVisual from "./HeroVisual.astro";
 import HeroBenefits from "./HeroBenefits.astro";
 import CommerceExperience from "./CommerceExperience.astro";
 import CommerceComparison from "./CommerceComparison.astro";
@@ -49,6 +50,7 @@ const platforms = [
         </div>
         <HeroBenefits items={["Şeffaf fiyatlandırma","Kurulum + geliştirme","Mobil uyumlu web tasarım"]} />
         <CommerceExperience lang="tr" mode="hero" />
+        <HeroVisual lang="tr" />
       </div>
 
       <aside class="qct-calculator" id="fiyat-hesapla" aria-labelledby="calculator-title">
