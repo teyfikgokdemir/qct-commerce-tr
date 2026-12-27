@@ -319,7 +319,7 @@ test('EN and AZ quote drafts carry the selected scope without sending', async t 
   const enDraft=await message(en);
   assert.match(enDraft,/Platform: Shopify/);
   assert.match(enDraft,/Add-ons: Merchant Center/);
-  assert.match(enDraft,/26\.390 TL/);
+  assert.match(enDraft,/28\.800 TL/);
 
   const az = await pageFor(t, '/az/');
   await az.locator('[data-az-service]').selectOption('ecommerce');
@@ -343,14 +343,14 @@ test('EN quote calculator never stacks the two overlapping visibility add-ons', 
   const technical = page.getByLabel(/Technical SEO — standalone/);
   const broader = page.getByLabel(/includes basic technical SEO/);
   await technical.check();
-  assert.match(await page.locator('[data-total]').textContent(), /17\.390 TL/);
+  assert.match(await page.locator('[data-total]').textContent(), /18\.800 TL/);
   await broader.check();
   assert.equal(await technical.isChecked(), false);
-  assert.match(await page.locator('[data-total]').textContent(), /18\.800 TL/);
-  assert.doesNotMatch(await message(page), /Technical SEO — standalone|21\.290/);
+  assert.match(await page.locator('[data-total]').textContent(), /20\.800 TL/);
+  assert.doesNotMatch(await message(page), /Technical SEO — standalone|24\.700/);
   await technical.check();
   assert.equal(await broader.isChecked(), false);
-  assert.match(await message(page), /17\.390 TL/);
+  assert.match(await message(page), /18\.800 TL/);
 });
 
 test('AZ quote calculator clears and disables only the add-on matching the base service', async t => {
@@ -610,7 +610,7 @@ test('platform comparison offers direct quote and service routes', async t => {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
 });
 
-test('quote includes platform, product scope, every selected addon and unchanged price', async t => {
+test('quote includes platform, product scope, every selected addon and current price', async t => {
   const page = await pageFor(t);
   await page.locator('[data-service]').selectOption('ecommerce');
   await page.locator('[data-platform]').selectOption('shopify');
@@ -618,9 +618,9 @@ test('quote includes platform, product scope, every selected addon and unchanged
   for (const label of ['SEO + GEO', 'Merchant Center', 'GA4 + Search Console', 'Ek dil', 'Hız optimizasyonu']) {
     await page.getByRole('checkbox', { name: label, exact: false }).check();
   }
-  assert.equal(await page.locator('[data-total]').textContent(), '35.760 TL’den');
+  assert.equal(await page.locator('[data-total]').textContent(), '44.080 TL’den');
   const text = await message(page);
-  for (const expected of ['Yeni e-ticaret sitesi', 'Shopify', '1–10 ürün', 'SEO + GEO', 'Merchant Center', 'GA4 + Search Console', 'Ek dil', 'Hız optimizasyonu', '35.760 TL']) {
+  for (const expected of ['Yeni e-ticaret sitesi', 'Shopify', '1–10 ürün', 'SEO + GEO', 'Merchant Center', 'GA4 + Search Console', 'Ek dil', 'Hız optimizasyonu', '44.080 TL']) {
     assert.ok(text.includes(expected), `Missing quote detail: ${expected}`);
   }
   await page.getByRole('checkbox', { name: 'Teknik SEO — bağımsız', exact: false }).check();
@@ -629,7 +629,7 @@ test('quote includes platform, product scope, every selected addon and unchanged
   assert.ok(changed.includes('Teknik SEO — bağımsız çalışma'));
   assert.ok(!changed.includes('SEO + GEO'));
   assert.ok(!changed.includes('Ek dil'));
-  assert.equal(await page.locator('[data-total]').textContent(), '31.860 TL’den');
+  assert.equal(await page.locator('[data-total]').textContent(), '37.180 TL’den');
 });
 
 for (const path of ['/', '/en/']) {
@@ -1441,4 +1441,39 @@ test('header motion follows scrolling and respects reduced motion',async t=>{
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(()=>matchMedia('(prefers-reduced-motion:reduce)').matches && new DOMMatrix(getComputedStyle(document.querySelector('.qct-reading-rail'),'::before').transform).a===0,null,{timeout:3000});
   }
+});
+
+test('one-time project add-on fees agree across Turkish and English quote calculators', async t => {
+  const expected=[3900,5900,3900,1490,4900,2990];
+  for (const path of ['/','/en/']) {
+    const page=await pageFor(t,path);
+    await page.locator('[data-service]').selectOption('corporate');
+    const boxes=page.locator('[data-addon]');
+    assert.deepEqual(await boxes.evaluateAll(els=>els.map(el=>Number(el.value))),expected,path);
+    for(let i=0;i<expected.length;i++){
+      await boxes.nth(i).check();
+      const total=new Intl.NumberFormat('tr-TR').format(14900+expected[i]);
+      assert.match(await page.locator('[data-total]').textContent(),new RegExp(total.replaceAll('.','\\.')+' TL'),path);
+      assert.ok((await message(page)).includes(total+' TL'),path);
+      await boxes.nth(i).uncheck();
+    }
+    await page.close();
+  }
+});
+
+test('standalone website estimate uses the same scope-based price catalog and never stacks visibility modules', async t=>{
+  const page=await pageFor(t,'/tr/araclar/web-sitesi-fiyat-hesaplama/');
+  await page.locator('[name="pages"]').fill('5');
+  await page.locator('[name="products"]').fill('0');
+  const opts=page.locator('.calc__checks input');
+  assert.equal(await opts.nth(0).getAttribute('data-cost'),'4900');
+  await opts.nth(7).check();
+  assert.equal(await opts.nth(7).getAttribute('data-cost'),'3900');
+  const money=n=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:0}).format(n);
+  const expectRange=n=>money(Math.max(14900,Math.round(n*.95)))+' – '+money(Math.round(n*1.1));
+  assert.equal(await page.locator('[data-out="range"]').textContent(),expectRange(18800));
+  await opts.nth(8).check();
+  assert.equal(await opts.nth(8).getAttribute('data-cost'),'5900');
+  assert.equal(await opts.nth(7).isChecked(),false);
+  assert.equal(await page.locator('[data-out="range"]').textContent(),expectRange(20800));
 });

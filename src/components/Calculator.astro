@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
+import { tryAddons, tryPrice } from '../lib/try-addons.mjs';
 
 const { kind } = Astro.props as { kind: 'marketplace' | 'website' | 'ecommerce' };
 
@@ -36,16 +37,16 @@ const breadcrumbs = [
 ];
 
 const webOptions = [
-  { label: 'Çok dil altyapısı', desc: 'İngilizce / ek diller, URL yapısı ve hreflang' },
-  { label: 'İleri düzey e-ticaret / B2B', desc: 'Özel fiyatlandırma, bayi portalı veya ERP' },
-  { label: 'Özel ödeme & POS entegrasyonu', desc: 'Banka sanal POS veya özel gateway' },
-  { label: 'Rezervasyon & randevu sistemi', desc: 'Takvim, zaman aralığı ve bildirimler' },
-  { label: 'CRM & veri entegrasyonu', desc: 'HubSpot, Zoho veya özel müşteri akışı' },
-  { label: 'WhatsApp satış akışları', desc: 'Doğrudan sipariş ve bağlamlı mesajlaşma' },
-  { label: 'Özel UI/UX tasarım sprinti', desc: 'Sıfırdan Figma tasarım ve özel mikroyapı' },
-  { label: 'SEO Care (Teknik SEO)', desc: 'Arama motoru indeks ve metadata optimizasyonu' },
-  { label: 'GEO, AEO & AI görünürlüğü', desc: 'ChatGPT, Perplexity ve Google AI uyumu' },
-  { label: 'Blog & içerik altyapısı', desc: 'Dinamik makale ve rehber içerik sistemi' }
+  { label: 'Ek dil altyapısı', desc: 'Bir ek dil, URL yapısı ve hreflang (çeviri ayrıca)', cost: tryAddons.language },
+  { label: 'İleri düzey e-ticaret / B2B', desc: 'Özel fiyatlandırma, bayi portalı veya ERP', cost: 5000 },
+  { label: 'Özel ödeme & POS entegrasyonu', desc: 'Banka sanal POS veya özel gateway', cost: 2500 },
+  { label: 'Rezervasyon & randevu sistemi', desc: 'Takvim, zaman aralığı ve bildirimler', cost: 2500 },
+  { label: 'CRM & veri entegrasyonu', desc: 'HubSpot, Zoho veya özel müşteri akışı', cost: 3500 },
+  { label: 'WhatsApp satış akışları', desc: 'Doğrudan sipariş ve bağlamlı mesajlaşma', cost: 1000 },
+  { label: 'Özel UI/UX tasarım sprinti', desc: 'Sıfırdan Figma tasarım ve özel mikroyapı', cost: 5000 },
+  { label: 'Teknik SEO — bağımsız audit', desc: 'Tek seferlik tarama, indeks ve metadata kontrolü', cost: tryAddons.technicalSeo, group: 'visibility' },
+  { label: 'SEO + GEO + AEO + AI görünürlük', desc: 'Tek seferlik başlangıç çalışması, temel teknik SEO dahil', cost: tryAddons.visibility, group: 'visibility' },
+  { label: 'Blog & içerik altyapısı', desc: 'Dinamik makale ve rehber içerik sistemi', cost: 2500 }
 ];
 ---
 
@@ -206,10 +207,10 @@ const webOptions = [
             <div class="calc__checks">
               {webOptions.map((opt, i) => (
                 <label class="check">
-                  <input name={`opt${i}`} type="checkbox" />
+                  <input name={`opt${i}`} type="checkbox" data-cost={opt.cost} data-addon-group={opt.group} />
                   <span class="check__text">
                     <strong>{opt.label}</strong>
-                    <small>{opt.desc}</small>
+                    <small>{opt.desc} · +{tryPrice(opt.cost)}</small>
                   </span>
                 </label>
               ))}
@@ -456,10 +457,8 @@ const webOptions = [
         total += Math.max(0, products - 10) * 100;
 
         // Ek modül maliyetleri
-        const optionCosts = [6000, 5000, 2500, 2500, 3500, 1000, 5000, 3900, 3900, 2500];
         root.querySelectorAll('.check input:checked').forEach((input) => {
-          const idx = Number(input.name.replace('opt', ''));
-          total += optionCosts[idx] || 0;
+          total += Number(input.dataset.cost) || 0;
         });
 
         const minRange = Math.max(base, Math.round(total * 0.95));
@@ -507,7 +506,14 @@ const webOptions = [
       }
     };
 
-    root.addEventListener('input', update);
+    root.addEventListener('input', (event) => {
+      if (event.target instanceof HTMLInputElement && event.target.checked && event.target.dataset.addonGroup === 'visibility') {
+        root.querySelectorAll('[data-addon-group="visibility"]').forEach((input) => {
+          if (input !== event.target) input.checked = false;
+        });
+      }
+      update();
+    });
     root.addEventListener('change', update);
     update();
   })();
