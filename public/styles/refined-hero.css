@@ -14,9 +14,18 @@
  #primary :is(.qct-svc-card,.az-page-card) img{transition:transform .65s cubic-bezier(.22,.61,.36,1)}
  #primary :is(.qct-svc-card,.az-page-card):hover img{transform:perspective(650px) rotateY(-7deg) translateY(-3px)}
 }
-.qct-u-drop-layer{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none;perspective:1000px}
-.qct-u-drop-piece{position:absolute;left:50%;top:0;width:min(320px,78vw);display:flex;flex-direction:column;align-items:center;transform-style:preserve-3d;pointer-events:none;animation:qctUltraFall 2.55s cubic-bezier(.35,.08,.66,.92) both,qctUltraFade 2.55s linear both;will-change:transform,opacity}
-.qct-u-drop-piece img{width:clamp(140px,19vw,220px);height:clamp(115px,17vw,190px);object-fit:contain;display:block;filter:drop-shadow(0 12px 15px #0b030896);transform:translateZ(28px)}
-.qct-u-drop-piece span{max-width:100%;text-align:center;color:#fcf3eb;font-family:inherit;font-size:clamp(20px,2.8vw,32px);font-weight:700;line-height:1.15;border:1px solid #f0b6bf64;padding:10px 20px;border-radius:10px;background:linear-gradient(135deg,#351c26,#151116);box-shadow:0 15px 30px #0005}
-@keyframes qctUltraFall{from{transform:translate3d(-50%,-260px,0) rotateY(-22deg) rotateX(-10deg) rotateZ(-7deg) scale(.86)}to{transform:translate3d(-50%,calc(100svh + 125px),0) rotateY(30deg) rotateX(14deg) rotateZ(8deg) scale(.95)}}
-@keyframes qctUltraFade{0%{opacity:0}15%{opacity:1}78%{opacity:1}100%{opacity:0}}
+/* Keep the calculator immediately after the native hero copy on phones. */
+@media(min-width:961px){
+ #primary .qct-hero-grid:has(>.qct-refined-visual){grid-template-areas:"copy calc" "visual calc";grid-template-rows:min-content auto;row-gap:0;align-items:start}
+ #primary .qct-hero-grid:has(>.qct-refined-visual)>.qct-hero-copy{grid-area:copy}
+ #primary .qct-hero-grid:has(>.qct-refined-visual)>.qct-calculator{grid-area:calc}
+ #primary .qct-hero-grid>.qct-refined-visual{grid-area:visual}
+}
+@media(max-width:960px){#primary .qct-hero-grid>.qct-refined-visual{margin-top:0}}
+/* Use a single GPU-friendly translation, not 3D nested rotations or live filters.
+   The pre-rendered artwork itself has realistic depth. Freeze travel at selection. */
+.qct-u-drop-layer{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none;contain:layout paint}
+.qct-u-drop-piece{position:absolute;left:50%;top:0;width:min(320px,78vw);display:flex;flex-direction:column;align-items:center;pointer-events:none;animation:qctUltraFall 2.75s linear both;will-change:transform,opacity;backface-visibility:hidden}
+.qct-u-drop-piece img{width:clamp(140px,19vw,220px);height:clamp(115px,17vw,190px);object-fit:contain;display:block}
+.qct-u-drop-piece span{max-width:100%;text-align:center;color:#fcf3eb;font-family:inherit;font-size:clamp(20px,2.8vw,32px);font-weight:700;line-height:1.15;border:1px solid #f0b6bf64;padding:10px 20px;border-radius:10px;background:linear-gradient(135deg,#351c26,#151116)}
+@keyframes qctUltraFall{0%{transform:translate3d(-50%,-260px,0);opacity:0}12%{opacity:1}83%{opacity:1}100%{transform:translate3d(-50%,var(--fall-distance),0);opacity:0}}

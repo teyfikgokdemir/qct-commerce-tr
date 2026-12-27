@@ -7,6 +7,16 @@ for (const f of files) test(`${f} retains the native hero and calculator with on
  assert.equal((code.match(/<section class="qct-hero"/g)||[]).length,1);
  assert.equal((code.match(/<HeroVisual /g)||[]).length,1);
  assert.ok(code.indexOf('<HeroVisual ')>code.indexOf('<section class="qct-hero"'));
- assert.ok(code.indexOf('<HeroVisual ')<code.indexOf('<aside class="qct-calculator"'));
+ assert.ok(code.indexOf('<HeroVisual ')>code.indexOf('</aside>'), 'visual follows calculator in document order');
  assert.ok(!code.includes('<UltraHighlights'));
+});
+
+test('falling visual uses one composited movement with fixed travel and a single live object',()=>{
+ const css=readFileSync('public/styles/refined-hero.css','utf8');
+ const fall=css.slice(css.indexOf('.qct-u-drop-layer{position:fixed'));
+ assert.ok(!/perspective:|preserve-3d|rotate[XY]\(|translateZ\(|filter:drop-shadow/.test(fall));
+ assert.ok(fall.includes('var(--fall-distance)'));
+ const js=readFileSync('public/scripts/ultra-drop.js','utf8');
+ assert.ok(js.includes('layer.replaceChildren(item)'));
+ assert.ok(js.includes("style.setProperty('--fall-distance'"));
 });
