@@ -12,15 +12,16 @@ for (const f of files) test(`${f} retains the native hero and calculator with on
 });
 
 
-test('calculator uses a fixed in-place 3D visual for service changes, not a falling overlay',()=>{
+test('calculator retains the original clean form with no extra 3D overlay or visual',()=>{
+ for(const f of files){
+  const code=readFileSync('src/components/'+f+'.astro','utf8');
+  assert.ok(!code.includes('QuoteVisual'));
+ }
  const css=readFileSync('public/styles/refined-hero.css','utf8');
- assert.ok(css.includes('.qct-quote-visual'));
+ assert.ok(!css.includes('qct-quote-visual'));
  assert.ok(!css.includes('qctUltraFall'));
  const hero=readFileSync('src/components/HeroVisual.astro','utf8');
- assert.ok(!hero.includes('ultra-drop.js'));
- const js=readFileSync('public/scripts/quote-visual.js','utf8');
- assert.ok(js.includes('[data-quote-visual]'));
- assert.ok(!js.includes('document.body.append'));
+ assert.ok(!hero.includes('ultra-drop.js')&&!hero.includes('quote-visual.js'));
 });
 test('system switches among three unique realistic scenes without vector diagrams',()=>{
  const code=readFileSync('src/components/CommerceExperience.astro','utf8');
