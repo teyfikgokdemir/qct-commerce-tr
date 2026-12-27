@@ -11,20 +11,20 @@ for (const f of files) test(`${f} retains the native hero and calculator with on
  assert.ok(!code.includes('<UltraHighlights'));
 });
 
-test('falling visual uses one composited movement with fixed travel and a single live object',()=>{
+
+test('calculator uses a fixed in-place 3D visual for service changes, not a falling overlay',()=>{
  const css=readFileSync('public/styles/refined-hero.css','utf8');
- const fall=css.slice(css.indexOf('.qct-u-drop-layer{position:fixed'));
- assert.ok(!/perspective:|preserve-3d|rotate[XY]\(|translateZ\(|filter:drop-shadow/.test(fall));
- assert.ok(fall.includes('var(--fall-distance)'));
- const js=readFileSync('public/scripts/ultra-drop.js','utf8');
- assert.ok(js.includes('layer.replaceChildren(item)'));
- assert.ok(js.includes("style.setProperty('--fall-distance'"));
+ assert.ok(css.includes('.qct-quote-visual'));
+ assert.ok(!css.includes('qctUltraFall'));
+ const hero=readFileSync('src/components/HeroVisual.astro','utf8');
+ assert.ok(!hero.includes('ultra-drop.js'));
+ const js=readFileSync('public/scripts/quote-visual.js','utf8');
+ assert.ok(js.includes('[data-quote-visual]'));
+ assert.ok(!js.includes('document.body.append'));
 });
-test('mobile feature strip is unified and native pickers settle before motion starts',()=>{
- const css=readFileSync('public/styles/refined-hero.css','utf8');
- const js=readFileSync('public/scripts/ultra-drop.js','utf8');
- assert.ok(css.includes('qct-edge-benefits article+article'));
- assert.ok(css.includes('cubic-bezier(.35,.05,.65,.85)'));
- assert.ok(js.includes('await settlePicker()'));
- assert.ok(js.includes('requestAnimationFrame'));
+test('system switches among three unique realistic scenes without vector diagrams',()=>{
+ const code=readFileSync('src/components/CommerceExperience.astro','utf8');
+ assert.ok(code.includes('qct-system-real-scene'));
+ assert.ok(!code.includes('qct-node-drawing'));
+ assert.ok(code.includes('web-luxury.webp')&&code.includes('search-luxury.webp')&&code.includes('marketplace-luxury.webp'));
 });

@@ -880,7 +880,8 @@ test('portfolio ribbon loops, pauses on hover and out of view, and respects redu
     const flow = page.locator('#qct-system-model');
     await flow.locator('.qct-system-stage').scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelector('#qct-system-model').hasAttribute('data-qct-flow-active'));
-    assert.equal(await flow.locator('.qct-system-panel--0 .qct-system-rail i').first().evaluate(el => getComputedStyle(el).animationName), 'qct-signal-pass');
+    assert.equal(await flow.locator('.qct-system-panel--0 .qct-system-real-scene img').count(), 1);
+    assert.equal(await flow.locator('.qct-system-panel--0').evaluate(el => getComputedStyle(el).animationName), 'qctSceneFade');
 
     await viewport.scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelector('[data-project-showcase]').hasAttribute('data-showcase-running'));

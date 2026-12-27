@@ -1,0 +1,6 @@
+---
+const kinds=['web','commerce','marketplace','search','edge'];
+---
+<div class="qct-quote-visual" data-quote-visual aria-hidden="true">
+ {kinds.map((kind,index)=><img class:list={['qct-quote-visual__image',index===0&&'is-active']} data-quote-kind={kind} src={`/images/ultra3d/drop-${kind}.webp`} alt="" width="72" height="56" decoding="async"/>)}
+</div>

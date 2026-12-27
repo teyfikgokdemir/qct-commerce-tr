@@ -8,7 +8,7 @@
 #primary .qct-refined-controls button[aria-pressed=true]{background:#a91c39;border-color:#f3a0b4;color:white}
 #primary .qct-refined-controls button:focus-visible{outline:2px solid white;outline-offset:2px}
 @media(max-width:760px){#primary .qct-refined-visual{height:148px;margin-top:12px}#primary .qct-refined-scene{background-position:center 58%}#primary .qct-refined-controls{bottom:8px;left:8px;right:8px}}
-@media(prefers-reduced-motion:reduce){#primary .qct-refined-scene,#primary .qct-refined-controls button{transition:none!important}.qct-u-drop-layer{display:none!important}}
+@media(prefers-reduced-motion:reduce){#primary .qct-refined-scene,#primary .qct-refined-controls button{transition:none!important}}
 /* Scoped enhancement on existing illustrations: no geometry, content or colors change. */
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  #primary :is(.qct-svc-card,.az-page-card) img{transition:transform .65s cubic-bezier(.22,.61,.36,1)}
@@ -22,14 +22,24 @@
  #primary .qct-hero-grid>.qct-refined-visual{grid-area:visual}
 }
 @media(max-width:960px){#primary .qct-hero-grid>.qct-refined-visual{margin-top:0}}
-/* Use a single GPU-friendly translation, not 3D nested rotations or live filters.
-   The pre-rendered artwork itself has realistic depth. Freeze travel at selection. */
-.qct-u-drop-layer{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none;contain:layout paint}
-.qct-u-drop-piece{position:absolute;left:50%;top:0;width:min(320px,78vw);display:flex;flex-direction:column;align-items:center;pointer-events:none;animation:qctUltraFall 2.85s cubic-bezier(.35,.05,.65,.85) both;will-change:transform,opacity;backface-visibility:hidden}
-.qct-u-drop-piece img{width:clamp(140px,19vw,220px);height:clamp(115px,17vw,190px);object-fit:contain;display:block}
-.qct-u-drop-piece span{max-width:100%;text-align:center;color:#fcf3eb;font-family:inherit;font-size:clamp(20px,2.8vw,32px);font-weight:700;line-height:1.15;border:1px solid #f0b6bf64;padding:10px 20px;border-radius:10px;background:linear-gradient(135deg,#351c26,#151116)}
-@keyframes qctUltraFall{0%{transform:translate3d(-50%,-260px,0);opacity:0}12%{opacity:1}83%{opacity:1}100%{transform:translate3d(-50%,var(--fall-distance),0);opacity:0}}
-
+/* Realistic 3D artwork stays in place and only changes opacity. */
+#primary .qct-calculator-head .qct-builder-progress:has(.qct-quote-visual){position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center;align-content:start;gap:4px;flex-shrink:0;min-width:64px;padding-top:3px}
+#primary .qct-quote-visual{position:relative;width:68px;height:48px;grid-column:1/-1;overflow:hidden;isolation:isolate}
+#primary .qct-quote-visual__image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .38s ease;pointer-events:none}
+#primary .qct-quote-visual__image.is-active{opacity:1}
+@media(max-width:760px){#primary .qct-quote-visual{width:58px;height:40px}#primary .qct-calculator-head .qct-builder-progress:has(.qct-quote-visual){min-width:58px}}
+/* The existing accessible layer selectors and text are retained. Only the illustrations change. */
+html body #primary .qct-v2 .qct-system-real-scene{display:block;position:relative;min-height:0;min-width:0;margin:0;padding:0!important;aspect-ratio:16/10;overflow:hidden;border:1px solid #78525a!important;border-radius:16px;background:#171317!important;perspective:none!important}
+#primary .qct-system-real-scene::before{display:none!important}
+#primary .qct-system-real-scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center;display:block}
+#primary .qct-system-real-scene .qct-system-scene-labels{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:26px 7px 8px;gap:5px;background:linear-gradient(transparent,#151014ef);text-align:center}
+#primary .qct-system-scene-labels span{font-size:12px;font-weight:650;color:#f6e9e7;background:#19151acc;border:1px solid #d49da847;border-radius:8px;padding:8px 3px;display:grid;place-items:center;min-width:0;line-height:1.25;overflow-wrap:anywhere}
+#primary .qct-layer-symbol-real{background:none!important;border:none!important;box-shadow:none!important;overflow:hidden}
+#primary .qct-layer-symbol-real img{width:100%;height:100%;object-fit:contain;display:block}
+#primary .qct-system-panel:has(.qct-system-real-scene){animation:qctSceneFade .4s ease both}
+@keyframes qctSceneFade{from{opacity:.35}to{opacity:1}}
+@media(max-width:760px){html body #primary .qct-v2 .qct-system-real-scene{aspect-ratio:16/10;border-radius:12px}#primary .qct-system-scene-labels span{font-size:10px;padding:6px 2px}}
+@media(prefers-reduced-motion:reduce){#primary .qct-quote-visual__image{transition:none!important}#primary .qct-system-panel:has(.qct-system-real-scene){animation:none!important}}
 /* One compact, neutral feature strip instead of three burgundy/purple cards. */
 @media(max-width:760px){
  html body #primary .qct-v2 .qct-edge .qct-edge-benefits{background:#1d1b1e!important;border:1px solid #413c41!important;border-radius:16px!important;gap:0!important;padding:3px 15px!important;overflow:hidden}
