@@ -135,6 +135,13 @@ const articleSchema = {
           </section>
         ))}
 
+        {(article.sources?.length ?? 0) > 0 && (
+          <section data-editorial-sources>
+            <h2>Resmi kaynaklar</h2>
+            <ul>{article.sources.map(source => <li><a href={source.href} rel="noopener noreferrer">{source.label}</a></li>)}</ul>
+          </section>
+        )}
+
         {relatedPlatformReading.length > 0 && (
           <nav class="qct-article__topic-links" aria-label="İlgili platform ve maliyet rehberleri">
             <h2>Kararınızı netleştirecek diğer rehberler</h2>

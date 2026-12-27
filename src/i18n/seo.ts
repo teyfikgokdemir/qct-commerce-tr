@@ -6,11 +6,16 @@ export type SeoPage =
   | 'blog-google-not-visible' | 'blog-chatgpt-visibility' | 'blog-dynamic-seo-2026' | 'blog-chatgpt-ads-2026' | 'blog-chatgpt-searchbot-2026' | 'blog-multimodal-search-2026' | 'blog-web-pricing-2026'
   | 'blog-ikas-shopify-2026' | 'blog-mobile-ecommerce-conversion' | 'blog-ikas-cost-2026' | 'blog-marketplace-commission-2026'
   | 'blog-shopify-pos-tr-2026' | 'blog-micro-export-etgb-2026' | 'blog-b2b-wholesale-portal-2026'
+  | 'blog-search-console-ai-2027' | 'blog-ai-shopping-agents-2027' | 'blog-merchant-center-data-2027' | 'blog-turkiye-ecommerce-outlook-2027'
   | 'work' | 'work-headwear' | 'work-misima' | 'work-artman' | 'work-adakci';
 
 interface SeoEntry { title: string; description: string; }
 
 const seo: Record<SeoPage, SeoEntry> = {
+  'blog-search-console-ai-2027': { title: 'Search Console’da AI Görünürlüğü: 2027 Rehberi', description: 'AI Overviews ve AI Mode görünürlüğünü Search Console verileriyle ölçün; gösterim, tıklama, sorgu grupları ve dönüşüm odaklı analiz planı oluşturun.' },
+  'blog-ai-shopping-agents-2027': { title: '2027’de AI Alışveriş Ajanlarına Hazır Mağaza', description: 'Ürün verisi, katalog, stok, teslimat, iade ve kanal uygunluğu kontrolleriyle e-ticaret mağazanızı yapay zekâ destekli alışverişe hazırlayın.' },
+  'blog-merchant-center-data-2027': { title: 'Google Merchant Center Fiyat ve Stok Rehberi 2027', description: 'Ürün sayfası, Merchant Center ve yapılandırılmış veri arasındaki fiyat, stok ve varyant uyumsuzluklarını tespit edip düzeltmek için pratik rehber.' },
+  'blog-turkiye-ecommerce-outlook-2027': { title: 'Türkiye E-Ticaret 2027: Verilerle Satış Stratejisi', description: 'Ticaret Bakanlığı’nın 2025 resmi e-ticaret verilerinden hareketle 2027 için satış kanalı, bütçe, kârlılık, mobil ödeme ve kampanya planınızı oluşturun.' },
   home: { title: 'QCT Commerce — Türkiye için Dijital Ticaret Sistemleri', description: 'E-ticaret, web, görünürlük ve yapay zekâ destekli büyüme altyapılarını satış odaklı tek sistemde kuruyoruz.' },
   about: { title: 'Hakkımızda — QCT Commerce Türkiye', description: 'QCT Commerce’ın Türkiye’deki KOBİ, üretici, perakendeci ve e-ticaret markaları için dijital büyümeye nasıl yaklaştığını keşfedin.' },
   services: { title: 'E-ticaret ve Dijital Büyüme Hizmetleri', description: 'E-ticaret altyapısı, web tasarım, WhatsApp satış, SEO, GEO, AEO, AIO, Meta reklamları ve yapay zekâ otomasyonu hizmetlerini inceleyin.' },

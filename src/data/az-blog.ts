@@ -2,9 +2,270 @@ export interface AzBlogSection { heading: string; paragraphs: string[]; items?: 
 export interface AzBlogPost {
   slug: string; trSlug: string; title: string; description: string; intro: string;
   summary: string[]; sections: AzBlogSection[]; relatedLabel: string; relatedHref: string;
-  published: string; modified: string;
+  published: string; modified: string; sources?: {label:string;href:string}[];
 }
 export const azBlogPosts: AzBlogPost[] = [
+  {
+    "slug": "search-console-ai-gorunurluk-olcme-2027",
+    "title": "Search Console-da AI görünürlüyü: 2027 bələdçisi",
+    "description": "Google Search Console ilə AI Overviews və AI Mode görünürlüyünü ölçün, dövrləri müqayisə edin və satış nəticələrini izləyin.",
+    "intro": "Süni intellektlə dəstəklənən axtarış SEO hesabatlarının əhatə dairəsini dəyişir. Google 1 dekabr 2026-cı ildə Search Console-da generativ AI hesabatlarına yeni ölçmələr əlavə etdi. Elektron ticarətdə önəmli olan yalnız görünmək deyil, doğru müştəriyə çatmaq və ziyarətləri sifarişə çevirməkdir.",
+    "summary": [
+      "AI axtarış görünürlüyünü ayrıca hesabatlarda ölçün.",
+      "28 günlük eyni müddətli dövrləri müqayisə edin.",
+      "Səhifə, sorğu qrupu və göstərilmə payını birlikdə qiymətləndirin.",
+      "Klik, ziyarət və satış göstəricilərini ayrıca izləyin."
+    ],
+    "sections": [
+      {
+        "heading": "Yeni məlumatlar nə göstərir?",
+        "paragraphs": [
+          "Google əvvəl göstərilmə göstəricisinə əsaslanan AI hesabatlarına klik və orta klikləmə faizini əlavə edib. AI sorğu qrupları və göstərilmə payı isə mərhələli təqdim olunur. Qruplar bənzər axtarış niyyətlərini birləşdirir, fərdi şəxsi sorğuları göstərmir.",
+          "Göstərilmə payı, müvafiq sorğu qrupundakı generativ cavabların sizin saytınıza keçid daxil edilən hissəsini göstərir. Bu imkan varsa mövzu müqayisəsində faydalıdır, lakin ümumi bazar payı və ya axtarış mövqeyi deyil."
+        ]
+      },
+      {
+        "heading": "28 günlük ilkin ölçmə aparın",
+        "paragraphs": [
+          "Son 28 günün göstərilmə, klik və CTR göstəricilərini qeyd edin. Əvvəlki eyni uzunluqlu dövrlə müqayisə edin, kampaniyaları, mövsümi dəyişiklikləri və sayt yeniliklərini nəzərə alın. Yeni AI bölmələri hesabınızda görünmürsə, mövcud hesabatlardan istifadə edin.",
+          "Brend adı olan və olmayan məhsul sorğularını ayrıca izləyin. Əhatə dairəsi fərqli hesabatların göstəricilərini bir-birindən birbaşa çıxmayın. Doğrulanmış sosial və video profilləri üçün yeni hesabatlar varsa, onları ayrıca qiymətləndirin."
+        ]
+      },
+      {
+        "heading": "Məhsul və kateqoriya səhifələrini ayırın",
+        "paragraphs": [
+          "Məhsul səhifəsi alış niyyətinə, kateqoriya və bələdçilər isə araşdırma və müqayisəyə xidmət edir. Səhifə növünə görə təhlil görünürlüyün harada yaxşılaşdığını göstərir.",
+          "Stok, qiymət, məhsul xüsusiyyətləri və çatdırılma məlumatları aktual olsun. Yalnız axtarış sistemi üçün deyil, müştərinin real suallarını cavablandıran məzmun hazırlayın."
+        ]
+      },
+      {
+        "heading": "Klikləri satış nəticələri ilə əlaqələndirin",
+        "paragraphs": [
+          "Daha çox göstərilmə avtomatik daha çox ziyarət və sifariş demək deyil. Klik, sessiya, səbətə əlavə etmə və alış göstəricilərini birlikdə qiymətləndirin.",
+          "Analytics və Search Console məlumatlarının əhatəsi fərqli ola bilər. Kanal, cihaz və səhifə üzrə təhlil edin. AI təsirini dəqiq müəyyənləşdirə bilmədiyiniz halları hesabatda göstərin."
+        ]
+      },
+      {
+        "heading": "Davamlı təkmilləşdirmə sistemi qurun",
+        "paragraphs": [
+          "Saytın taranma imkanlarını, mobil sürətini, orijinal məhsul məlumatlarını və cavabların keyfiyyətini yoxlayın. İlk növbədə görünən, amma nisbətən az klik alan səhifələrə diqqət yetirin.",
+          "Dəyişiklikləri qeyd edin və növbəti 28 günlük dövrdə yenidən ölçün. Axtarışda görünmə və satış artımına zəmanət yoxdur; ardıcıl ölçmə resursları daha düzgün yönəltməyə kömək edir."
+        ]
+      }
+    ],
+    "relatedLabel": "SEO, GEO, AEO və AIO görünürlük xidmətlərini araşdırın",
+    "relatedHref": "/az/seo-geo/",
+    "sources": [
+      {
+        "label": "Google Search Central — 1 dekabr 2026 Search Console yenilikləri",
+        "href": "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights"
+      },
+      {
+        "label": "Google Search Central — AI optimallaşdırma bələdçisi",
+        "href": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+      }
+    ],
+    "trSlug": "search-console-ai-gorunurluk-olcumu-2027",
+    "published": "2026-12-27",
+    "modified": "2026-12-27"
+  },
+  {
+    "slug": "ai-alis-veris-agentlerine-hazir-magaza-2027",
+    "title": "2027-də AI alış-veriş agentlərinə hazır mağaza",
+    "description": "Dəqiq məhsul kataloqu, stok, çatdırılma, qaytarma və kanal uyğunluğu ilə onlayn mağazanızı AI dəstəkli alış-verişə hazırlayın.",
+    "intro": "Süni intellekt vasitəsilə məhsul araşdırması klassik axtarış və kateqoriya baxışına yeni alternativ yaradır. Shopify-ın 2026-cı ilin payızında açıqladığı yeniliklər məhsul kəşfindən alış-veriş təcrübəsinə keçidi göstərir. İlk addım müştərilər və platformalar üçün etibarlı məhsul məlumatı hazırlamaqdır.",
+    "summary": [
+      "Məhsul kəşfi ilə ödənişi ayırın.",
+      "Məhsul kataloqunu standartlaşdırın.",
+      "Hər ölkə və kanalın uyğunluğunu yoxlayın.",
+      "Stok, sifariş və qaytarmaları ölçün."
+    ],
+    "sections": [
+      {
+        "heading": "Məhsul kəşfi ödəniş demək deyil",
+        "paragraphs": [
+          "Süni intellekt aləti məhsul tövsiyə edə, müştərini mağazaya yönləndirə və dəstəklənən kanallarda alış-verişi tamamlamağa kömək edə bilər. Bütün platformalar eyni funksiyaları təqdim etmir.",
+          "Kataloqda yer almaq hər AI cavabında görünmək demək deyil. Əvvəlcə hansı bazarlarda hansı məhsulların tapıla və alına bildiyini müəyyənləşdirin."
+        ]
+      },
+      {
+        "heading": "Etibarlı məhsul kataloqu",
+        "paragraphs": [
+          "Aydın məhsul adları, düzgün kateqoriyalar, variant xüsusiyyətləri, keyfiyyətli şəkillər, qiymət, stok və çatdırılma məlumatlarını aktual saxlayın. Rəng və ölçüləri dəqiq müəyyənləşdirin.",
+          "Brend, SKU və mövcud olduqda həqiqi GTIN identifikatorlarından ardıcıl istifadə edin. Məhsulun real xüsusiyyətlərini və istifadə şərtlərini izah edin, təsdiqlənməmiş iddialardan çəkinin."
+        ]
+      },
+      {
+        "heading": "Kanal uyğunluğunu yoxlayın",
+        "paragraphs": [
+          "Shopify Agentic Storefronts kanallarının tələbləri fərqlidir. 27 dekabr 2026 tarixinə Google AI Mode və Gemini üzərindən Shopify ödənişi ABŞ, Kanada və ya Avstraliyaya satış edən uyğun mağazalar üçün mərhələli təqdim olunur. Mağaza başqa ölkədə yerləşə bilər; hədəf bazar və digər şərtlər vacibdir.",
+          "Merchant Center bağlantısını və məhsul uyğunluğunu yoxlayın. Türkiyə və Azərbaycandakı müştərilərin eyni ödəniş imkanına malik olduğunu düşünməyin. Yalnız B2B, yalnız abunə və bəzi digər məhsullar bu kanalda dəstəklənməyə bilər."
+        ]
+      },
+      {
+        "heading": "Çatdırılma və satışdan sonrakı xidmət",
+        "paragraphs": [
+          "Aktual çatdırılma, qaytarma və müştəri xidməti qaydaları düzgün alış qərarını asanlaşdırır. Hər hədəf bazar üçün valyuta və çatdırılma şərtləri aydın olsun.",
+          "Topdansatış qiymətləri gizlədilən B2B mağazalarının kataloq dərcetmə parametrlərini xüsusilə diqqətlə yoxlayın. Pərakəndə və topdansatış qiymətlərinin, həmçinin giriş qaydalarının qarışmasının qarşısını alın."
+        ]
+      },
+      {
+        "heading": "Kiçik kataloqla başlayın və ölçün",
+        "paragraphs": [
+          "Stoku etibarlı və xüsusiyyətləri aydın olan kiçik məhsul qrupunu seçin. Məhsul səhifələrinin, kataloqun və satış kanallarının eyni qiymət və mövcudluq məlumatını göstərdiyini yoxlayın.",
+          "Görünürlük, ziyarət, sifariş və qaytarma məlumatlarını müntəzəm təhlil edin. Hər kanalın ölçmə məhdudiyyətlərini nəzərə alın; AI kanalına qoşulmaq satışa və ya tövsiyəyə zəmanət vermir."
+        ]
+      }
+    ],
+    "relatedLabel": "Shopify mağaza qurulması və e-ticarət inteqrasiyalarını araşdırın",
+    "relatedHref": "/az/shopify-magaza-qurulmasi/",
+    "sources": [
+      {
+        "label": "Shopify — Fall ’26 Editions",
+        "href": "https://www.shopify.com/editions/fall2026"
+      },
+      {
+        "label": "Shopify — Agentic Storefronts",
+        "href": "https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts"
+      },
+      {
+        "label": "Shopify — Google AI Mode və Gemini satış şərtləri",
+        "href": "https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/google"
+      }
+    ],
+    "trSlug": "ai-alisveris-ajanlarina-hazir-magaza-2027",
+    "published": "2026-12-27",
+    "modified": "2026-12-27"
+  },
+  {
+    "slug": "merchant-center-qiymet-stok-uygunsuzlugu-2027",
+    "title": "Google Merchant Center qiymət və stok bələdçisi 2027",
+    "description": "Onlayn mağaza, Merchant Center və strukturlaşdırılmış məlumat arasında qiymət, stok və məhsul variantı uyğunsuzluqlarını tapıb düzəldin.",
+    "intro": "Məhsul onlayn mağazada satış üçün hazır olsa da, Merchant Center-də təsdiqlənməyə bilər. 2027-ci ilə hazırlaşarkən düzgün məhsul məlumatları reklam və axtarışda görünürlük üçün vacibdir. Problemin mənbəyini düzəltmək rədd edilən məhsulları əl ilə dəyişməkdən daha dayanıqlıdır.",
+    "summary": [
+      "Mağazadakı qiymət və stok göndərilən məlumatla uyğun olmalıdır.",
+      "Rəng, ölçü və tutum variantlarını sabit məhsul kodları ilə əlaqələndirin.",
+      "Kampaniyanın müddətini və valyutanı bütün sistemlərdə eyni saxlayın.",
+      "Təsdiqlənən məhsul payını və uyğunsuzluqları həftəlik izləyin."
+    ],
+    "sections": [
+      {
+        "heading": "Qiymət uyğunsuzluğu niyə yaranır?",
+        "paragraphs": [
+          "Merchant Center göndərdiyiniz qiyməti məhsulun açılış səhifəsindəki qiymətlə müqayisə edir. Səhifənin ilkin qiyməti, strukturlaşdırılmış məlumat və göndərilən təklif fərqlidirsə məhsul rədd edilə bilər. Yanlış endirim tarixi və valyuta fərqləri də buna səbəb ola bilər.",
+          "Problemli məhsulun kodunu, bildiriş vaxtını və variantını qeyd edin. Ayrı brauzer sessiyasında həmin variantı açaraq qiyməti, valyutanı, endirim şərtini və göndərilən məlumatı müqayisə edin. Dəyişiklikdən əvvəl səbəbi tapın."
+        ]
+      },
+      {
+        "heading": "Stok və variantları bir mənbədən idarə edin",
+        "paragraphs": [
+          "Stok məlumatı müştərinin ala bildiyi konkret variantı göstərməlidir. Bir ölçüsü tükənən, digər ölçüləri mövcud olan ayaqqabını ümumi və yanlış stok vəziyyəti ilə təqdim etməyin.",
+          "Hər variantın sabit SKU-nu, düzgün məhsul keçidini, qiymət və stok məlumatını qoruyun. ProductGroup strukturlaşdırılmış məlumatı variantların eyni məhsul ailəsinə aid olduğunu izah edə bilər. Həqiqi GTIN varsa istifadə edin, uydurma kod yaratmayın."
+        ]
+      },
+      {
+        "heading": "Kampaniya və çoxvalyutalı satış nəzarəti",
+        "paragraphs": [
+          "Endirimin başlanğıc və bitmə tarixlərini, saat qurşağını və valyutanı mağazada və göndərilən məlumatlarda uyğunlaşdırın. Sayt EUR göstərirsə, lakin JSON-LD-də TRY qalırsa beynəlxalq satışlarda uyğunsuzluq yarana bilər.",
+          "Çatdırılma və qaytarma şərtlərini hədəf ölkəyə uyğun, aydın təqdim edin. Müştəri məhsul səhifəsini açanda əvvəl gördüyü təklifin qüvvədə olub-olmadığını anlamalıdır. Ayrı tətbiqlər və cədvəllərdə qiymət yeniləmələrinin müxtəlif vaxtda aparılmasına yol verməyin."
+        ]
+      },
+      {
+        "heading": "Məhsul məlumatının müntəzəm yenilənməsi",
+        "paragraphs": [
+          "Qiymət və stok yeniliklərini uyğun inteqrasiya, planlı məlumat faylı və lazım olduqda Merchant API ilə göndərin. Avtomatik məhsul yeniləmələri müvəqqəti fərqləri azaltmağa kömək edə bilər, amma əsas məlumat mənbəyinin düzəldilməsini əvəz etmir.",
+          "İlk addım olaraq beş problemli SKU seçin. Mağaza və göndərilən məlumatları düzəldin, sonra məhsulun yenidən yoxlanılmasını və cari statusunu izləyin. Problem həll edildikdən sonra lazım olduqda yoxlama tələb edin; təsdiqin dərhal gələcəyini düşünməyin."
+        ]
+      },
+      {
+        "heading": "2027 üçün həftəlik izləmə planı",
+        "paragraphs": [
+          "Ümumi məhsul sayı, təsdiqlənmiş məhsulların payı, qiymət və stok uyğunsuzluqlarının sayı, orta düzəliş müddəti kimi göstəriciləri qeyd edin. Rədd edilən məhsulları stok, kampaniya və ya valyuta səbəbinə görə qruplaşdırın.",
+          "QCT Commerce məhsul səhifələrini və satış əməliyyatını vahid sistemdə qiymətləndirir. Dəqiq məlumat görünürlük və rahat alış üçün əsasdır; reklamda, axtarışda və AI cavablarında mütləq göstərilməyə zəmanət vermir."
+        ]
+      }
+    ],
+    "relatedLabel": "E-ticarət infrastrukturu və məhsul məlumatı inteqrasiyalarını araşdırın",
+    "relatedHref": "/az/e-ticaret/",
+    "sources": [
+      {
+        "label": "Google Merchant Center — Qiymət uyğunsuzluğu",
+        "href": "https://support.google.com/merchants/answer/12159029?hl=en"
+      },
+      {
+        "label": "Google Merchant Center — Stok uyğunsuzluğu",
+        "href": "https://support.google.com/merchants/answer/12470049"
+      },
+      {
+        "label": "Google Search Central — Məhsul variantları",
+        "href": "https://developers.google.com/search/docs/appearance/structured-data/product-variants"
+      }
+    ],
+    "trSlug": "merchant-center-fiyat-stok-uyumsuzlugu-2027",
+    "published": "2026-12-27",
+    "modified": "2026-12-27"
+  },
+  {
+    "slug": "turkiye-e-ticaret-2027-bazar-ve-kanal-strategiyasi",
+    "title": "Türkiyədə e-ticarət 2027: məlumatlarla satış planı",
+    "description": "Türkiyənin rəsmi 2025 e-ticarət göstəriciləri əsasında 2027 satış kanalları, büdcə, gəlirlilik, mobil ödəniş və kampaniya planı hazırlayın.",
+    "intro": "2027-ci il üçün e-ticarət planı sadəcə böyümə şüarı deyil, ölçülə bilən büdcə və əməliyyat qərarı olmalıdır. Türkiyənin Ticarət Nazirliyi 12 may 2026-cı ildə 2025-ci ilin e-ticarət hesabatını yayımlayıb. Bu göstəricilər 2025-ci ilə aiddir; 2026-cı ilin faktiki nəticəsi və ya 2027-ci il proqnozu deyil.",
+    "summary": [
+      "2025-ci ildə ümumi e-ticarət həcmi 4,57 trilyon TL-ni, pərakəndə satış 2,46 trilyon TL-ni təşkil edib.",
+      "Ümumi ticarətdə pay 19,3%, e-ticarətlə məşğul olan şirkətlərin sayı 634 611 olub.",
+      "Nominal bazar artımı mağazanızın real gəlirinin mütləq yüksəlməsi demək deyil.",
+      "2027 büdcəsini kanal üzrə gəlirlilik, dönüşüm, qaytarma və təkrar satışla planlaşdırın."
+    ],
+    "sections": [
+      {
+        "heading": "Rəsmi bazar məlumatları nəyi göstərir?",
+        "paragraphs": [
+          "Nazirliyin 2025-ci il nəticələrinə görə e-ticarət həcmi lirə ilə illik 52,2%, dollarla 28,9% artaraq 115,43 milyard dollara çatıb. Pərakəndə satış həcmi 2,46 trilyon TL, e-ticarətin ümumi ticarətdəki payı 19,3% olub.",
+          "Bu göstəricilər nominal məbləğlər və bütöv bazar məlumatlarıdır. Şirkətinizin inkişafını satış sayı, hər sifarişdən qalan məbləğ, təkrar alış və müştəri qazanma xərci ilə ayrıca qiymətləndirin. Bazar artımı bütün məhsul kateqoriyalarında eyni tələbi göstərmir."
+        ]
+      },
+      {
+        "heading": "Pazaryeri və öz mağaza xərcləri",
+        "paragraphs": [
+          "Pazaryerləri müştəriyə çıxışı və əməliyyat prosesini asanlaşdıra bilər; lakin komissiya, kampaniya, çatdırılma və qaytarma xərcləri gəlirliliyə təsir edir. Öz mağazanızda qiymətə və müştəri təcrübəsinə daha birbaşa nəzarət edə bilərsiniz, amma reklam və texniki infrastruktur xərcləri də var.",
+          "Hər məhsul üzrə satış qiymətindən malın dəyərini, komissiyanı, ödəniş, çatdırılma, qaytarma və reklam xərclərini çıxarın. Kanal üzrə sifarişdən qalan məbləği müqayisə edin. Ən yüksək dövriyyəsi olan kanal həmişə böyütmək üçün ən sərfəli kanal deyil."
+        ]
+      },
+      {
+        "heading": "Mobil alış və ödənişin ölçülməsi",
+        "paragraphs": [
+          "2025-ci il hesabatında kartla ödənişlərin payı 62,5% olub. Bu göstərici mobil məhsul səhifəsi, səbət və ödəniş prosesini sınaqdan keçirməyin vacibliyini göstərir, ancaq konkret mağazanın dönüşümünü müəyyən etmir.",
+          "Səbətə əlavə etməni, ödənişə keçidi, uğurlu sifarişi və qaytarma payını ayrı izləyin. Həqiqi istifadəçi yolunda səhv mesajlarının, gözlənilməz çatdırılma qiymətinin, artıq form sahələrinin və gec açılan səhifələrin satışa mane olduğu nöqtələri müəyyənləşdirin."
+        ]
+      },
+      {
+        "heading": "Kampaniyanı stok və gəlirliliklə birgə planlaşdırın",
+        "paragraphs": [
+          "Nazirliyin məlumatına görə 2025-ci ilin noyabrında e-ticarət həcmi əvvəlki ilin eyni ayına nisbətən 41,5%, satılan məhsul və xidmət sayı isə 11,6% artıb. Bu fərq kampaniyanı yalnız dövriyyə artımı ilə qiymətləndirməyin kifayət olmadığını göstərir.",
+          "Kampaniyadan əvvəl minimum gəlirlilik, hazır stok, geri qaytarma imkanı və çatdırılma tarixlərini müəyyənləşdirin. Gündəlik dövriyyədən başqa hər sifarişdən qalan məbləği, yeni müştəri qazanmağı və sonrakı alışların gəlirliliyini də izləyin."
+        ]
+      },
+      {
+        "heading": "2027-ci ilin ilk 90 günü",
+        "paragraphs": [
+          "Birinci ay cari kanalların xərc və dönüşüm cədvəlini hazırlayın. İkinci ay məhsul məlumatı, mobil ödəniş və axtarış görünürlüyündə ən böyük üç problemi aradan qaldırın. Üçüncü ay daha səmərəli kateqoriyalara büdcəni nəzarətlə yönəldin.",
+          "QCT Commerce e-ticarət infrastrukturu, ölçmə və görünürlük işlərini bu prioritetlərlə əlaqələndirir. İşin həcmi hədəf bazar, məhsul və mövcud məlumatlardan asılıdır. Satış zəmanəti deyil, ölçülə bilən və yoxlana bilən plan qurmaq əsas məqsəddir."
+        ]
+      }
+    ],
+    "relatedLabel": "E-ticarət infrastrukturunuzu və kanal strategiyanızı planlaşdırın",
+    "relatedHref": "/az/e-ticaret/",
+    "sources": [
+      {
+        "label": "Türkiyə Ticarət Nazirliyi — 2025 e-ticarət hesabatı, 12 may 2026",
+        "href": "https://ticaret.gov.tr/duyurular/turkiyede-e-ticaretin-gorunumu-raporu-yayinlandi-12-05-2026"
+      }
+    ],
+    "trSlug": "turkiye-e-ticaret-2027-pazar-ve-kanal-stratejisi",
+    "published": "2026-12-27",
+    "modified": "2026-12-27"
+  },
+
 
   {
     "slug":"dinamik-seo-2026-seo-geo-aeo-aio","trSlug":"dinamik-seo-2026-seo-geo-aeo-aio",

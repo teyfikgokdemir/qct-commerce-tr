@@ -1,5 +1,266 @@
-export interface BlogArticleEn{slug:string;trSlug:string;title:string;description:string;published:string;modified:string;intro:string;summary:string[];sections:{heading:string;paragraphs:string[];items?:string[]}[];relatedLabel:string;relatedHref:string}
+export interface BlogArticleEn{slug:string;trSlug:string;title:string;description:string;published:string;modified:string;intro:string;summary:string[];sections:{heading:string;paragraphs:string[];items?:string[]}[];relatedLabel:string;relatedHref:string;sources?:{label:string;href:string}[]}
 export const articlesEn:BlogArticleEn[]=[
+  {
+    "slug": "search-console-ai-visibility-measurement-2027",
+    "title": "Search Console AI Visibility: 2027 Guide",
+    "description": "Measure AI Overviews and AI Mode visibility with Google Search Console, compare reporting periods and track commercial outcomes.",
+    "intro": "AI-powered search is changing the scope of SEO reporting. On 1 December 2026, Google expanded Search Console's generative AI reporting. For online businesses, visibility is only the beginning: reaching the right customer and turning visits into orders matters most.",
+    "summary": [
+      "Measure AI search visibility in dedicated reports.",
+      "Compare equivalent 28-day periods.",
+      "Evaluate pages, query groups and impression share together.",
+      "Track clicks, visits and commercial outcomes separately."
+    ],
+    "sections": [
+      {
+        "heading": "What the new data tells you",
+        "paragraphs": [
+          "Google expanded its AI reports, adding clicks and average CTR to the previously impression-focused measurements. AI query groups and impression share are being introduced gradually. Groups combine related search intentions rather than exposing individual private queries.",
+          "Impression share is the proportion of generative responses for a query group that contain a link to your property. Where available, the metric helps compare topic coverage; it is not overall market share or an exact ranking position."
+        ]
+      },
+      {
+        "heading": "Establish a 28-day baseline",
+        "paragraphs": [
+          "Record the last 28 days of impressions, clicks and CTR. Compare against the preceding equivalent period and note campaigns, seasonality and site changes. Continue to use existing performance reports if the AI fields are not yet available for your account.",
+          "Track branded and non-branded product searches separately. Avoid subtracting numbers across reports with different scopes. Where available, evaluate reports for verified social and video properties separately as well."
+        ]
+      },
+      {
+        "heading": "Separate product and category pages",
+        "paragraphs": [
+          "Product pages serve purchase intent; categories and guides help people compare and research. Segmenting by page type helps identify where discoverability is improving.",
+          "Keep inventory, prices, specifications and delivery information current. Publish useful answers to genuine customer questions instead of text written solely for search engines."
+        ]
+      },
+      {
+        "heading": "Connect clicks to commercial outcomes",
+        "paragraphs": [
+          "More impressions do not automatically lead to more visits or orders. Examine clicks, sessions, add-to-cart events and purchase rates together.",
+          "Analytics and Search Console may cover different data populations. Assess channel, device and page results, and acknowledge cases where you cannot conclusively attribute the outcome to AI."
+        ]
+      },
+      {
+        "heading": "Build a repeatable improvement cycle",
+        "paragraphs": [
+          "Check crawl accessibility, mobile speed, original product information and answer quality. Prioritise pages gaining visibility but receiving relatively few clicks.",
+          "Document changes and measure the next 28-day period. Search visibility and sales are not guaranteed; consistent measurement helps direct investment more effectively."
+        ]
+      }
+    ],
+    "relatedLabel": "Explore SEO, GEO, AEO and AIO visibility services",
+    "relatedHref": "/en/search-visibility/",
+    "sources": [
+      {
+        "label": "Google Search Central — Search Console updates, 1 December 2026",
+        "href": "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights"
+      },
+      {
+        "label": "Google Search Central — AI optimisation guide",
+        "href": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+      }
+    ],
+    "trSlug": "search-console-ai-gorunurluk-olcumu-2027",
+    "published": "2026-12-27",
+    "modified": "2026-12-27"
+  },
+  {
+    "slug": "ai-shopping-agents-ecommerce-readiness-2027",
+    "title": "AI Shopping Agents: Ecommerce Readiness for 2027",
+    "description": "Prepare your ecommerce store for AI-assisted shopping with accurate product catalogs, stock, delivery, returns and channel eligibility.",
+    "intro": "Product research through AI offers a new alternative to conventional search and category browsing. Shopify’s Fall 2026 announcements illustrate an evolution from product discovery toward shopping experiences. Start with dependable product information for customers and platforms.",
+    "summary": [
+      "Distinguish discovery from checkout.",
+      "Standardise your product catalogue.",
+      "Verify channel and country eligibility.",
+      "Measure inventory, orders and returns."
+    ],
+    "sections": [
+      {
+        "heading": "Discovery is not checkout",
+        "paragraphs": [
+          "An AI tool may recommend a product, direct someone to your store or help complete shopping through supported channels. Platforms do not all offer the same functions.",
+          "Inclusion in a catalogue does not mean appearing in every AI answer. Establish which products can be discovered and purchased in each market."
+        ]
+      },
+      {
+        "heading": "Build a dependable product catalogue",
+        "paragraphs": [
+          "Maintain clear product names, accurate categories, variant attributes, quality images, price, stock and delivery information. Define each colour and size correctly.",
+          "Use consistent brands, SKUs and genuine GTINs where available. Describe actual product features and terms of use without unsupported claims."
+        ]
+      },
+      {
+        "heading": "Verify channel eligibility",
+        "paragraphs": [
+          "Requirements differ across Shopify Agentic Storefronts. As of 27 December 2026, Shopify-powered checkout in Google AI Mode and Gemini is rolling out for eligible stores selling to the US, Canada or Australia. Stores can be based elsewhere; target-market and other eligibility conditions matter.",
+          "Review Merchant Center linkage and product eligibility. Do not assume customers in Türkiye or Azerbaijan can access the same checkout. B2B-only, subscription-only and some other products may not be supported."
+        ]
+      },
+      {
+        "heading": "Delivery and after-sales processes",
+        "paragraphs": [
+          "Current shipping, returns and customer support policies help people make informed purchasing decisions. Make currency and delivery terms clear for every target market.",
+          "Review catalogue publication settings particularly carefully if your B2B store hides wholesale prices. Prevent accidental exposure or mixing of retail and trade pricing and access rules."
+        ]
+      },
+      {
+        "heading": "Start small and measure",
+        "paragraphs": [
+          "Select a small group of products with reliable stock and well-defined attributes. Verify consistent prices and availability across product pages, catalogues and sales channels.",
+          "Review visibility, visits, purchases and returns regularly. Respect each channel's measurement limitations; participation does not guarantee sales or AI recommendations."
+        ]
+      }
+    ],
+    "relatedLabel": "Explore Shopify store setup and ecommerce integrations",
+    "relatedHref": "/en/shopify-store-setup/",
+    "sources": [
+      {
+        "label": "Shopify — Fall ’26 Editions",
+        "href": "https://www.shopify.com/editions/fall2026"
+      },
+      {
+        "label": "Shopify — Agentic Storefronts",
+        "href": "https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts"
+      },
+      {
+        "label": "Shopify — Google AI Mode and Gemini eligibility",
+        "href": "https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/google"
+      }
+    ],
+    "trSlug": "ai-alisveris-ajanlarina-hazir-magaza-2027",
+    "published": "2026-12-27",
+    "modified": "2026-12-27"
+  },
+  {
+    "slug": "merchant-center-price-stock-mismatch-2027",
+    "title": "Google Merchant Center price and stock checklist 2027",
+    "description": "Diagnose and prevent Merchant Center price, availability and variant inconsistencies across your storefront, product feed and structured data.",
+    "intro": "A product can be available in your store and still be disapproved in Merchant Center. As 2027 approaches, reliable product information is a foundation for both shopping discovery and paid acquisition. Fixing the underlying data flow is more sustainable than editing rejected records one by one.",
+    "summary": [
+      "The product page, submitted data and structured data must agree on price and stock.",
+      "Map individual size, colour and capacity variants to stable product identifiers.",
+      "Synchronise campaigns and currencies across your store and product data.",
+      "Track approval rate, mismatch count and time to resolution every week."
+    ],
+    "sections": [
+      {
+        "heading": "Why do product prices disagree?",
+        "paragraphs": [
+          "Merchant Center compares your submitted price with the product landing page. A discrepancy between the initial rendered price, structured data and the submitted offer can cause disapproval. Incorrect sale dates or currency differences are common problems.",
+          "Record the affected product ID, notification time and variant. Open that variant in a separate browser session and compare the displayed amount, currency, sale conditions and submitted price. Identify the source before changing the offer."
+        ]
+      },
+      {
+        "heading": "Use a single source for inventory and variants",
+        "paragraphs": [
+          "Availability should describe the specific option a customer can purchase. A shoe with one size sold out and other sizes in stock should not be represented by an inaccurate generic stock status.",
+          "Maintain a stable SKU, appropriate product URL, accurate price and availability for every variant. ProductGroup structured data can help search systems connect related options. Include genuine GTINs when they exist, never invented identifiers."
+        ]
+      },
+      {
+        "heading": "Check promotions and multiple currencies",
+        "paragraphs": [
+          "Synchronise sale start and end dates, time zones and currencies in the store and submitted offer data. A store that shows EUR while its JSON-LD still indicates TRY is a useful example of what to check in international commerce.",
+          "Present shipping and return conditions for the right destination. Shoppers should be able to confirm the offer they saw in the listing. Avoid maintaining independent price updates across apps and spreadsheets."
+        ]
+      },
+      {
+        "heading": "Keep submitted product information up to date",
+        "paragraphs": [
+          "Synchronise price and inventory changes through your supported integration, scheduled feed uploads or Merchant API where appropriate. Automatic item updates can help reduce temporary discrepancies, but are not a substitute for correcting the source data.",
+          "Start with five affected SKUs. Correct the corresponding storefront and submitted records, then monitor recrawling and current product status. Request a review where appropriate after correcting the issue; do not assume approval is immediate."
+        ]
+      },
+      {
+        "heading": "A weekly 2027 monitoring plan",
+        "paragraphs": [
+          "Record total products, approved-product rate, price and inventory mismatches and the average time to resolution. Categorise disapprovals by the cause, such as stock, promotion scheduling or currency.",
+          "QCT Commerce treats product pages and sales operations as part of the same system. Reliable information supports eligibility and a better buying experience. It does not guarantee placement in advertising, organic search or AI-generated results."
+        ]
+      }
+    ],
+    "relatedLabel": "Explore ecommerce infrastructure and product data integrations",
+    "relatedHref": "/en/ecommerce/",
+    "sources": [
+      {
+        "label": "Google Merchant Center — Fix mismatched product price",
+        "href": "https://support.google.com/merchants/answer/12159029?hl=en"
+      },
+      {
+        "label": "Google Merchant Center — Fix mismatched availability",
+        "href": "https://support.google.com/merchants/answer/12470049"
+      },
+      {
+        "label": "Google Search Central — Product variant structured data",
+        "href": "https://developers.google.com/search/docs/appearance/structured-data/product-variants"
+      }
+    ],
+    "trSlug": "merchant-center-fiyat-stok-uyumsuzlugu-2027",
+    "published": "2026-12-27",
+    "modified": "2026-12-27"
+  },
+  {
+    "slug": "turkiye-ecommerce-outlook-2027-channel-strategy",
+    "title": "Türkiye ecommerce outlook 2027: a data-led sales plan",
+    "description": "Use Türkiye’s official 2025 ecommerce figures to plan your 2027 channel budget, contribution margin, mobile checkout and campaign operations.",
+    "intro": "A 2027 ecommerce plan should be a measurable budget and operational decision, not a generic growth slogan. Türkiye’s Ministry of Trade published its 2025 ecommerce report on 12 May 2026, providing a useful starting point for interpreting the market. These are 2025 figures, not actual 2026 results or a forecast for 2027.",
+    "summary": [
+      "Total 2025 ecommerce volume exceeded TRY 4.57 trillion; retail volume reached TRY 2.46 trillion.",
+      "Ecommerce represented 19.3% of overall trade, with 634,611 businesses operating online.",
+      "Nominal market growth does not automatically mean higher real profits for your store.",
+      "Build the 2027 budget around contribution margin, conversion, returns and repeat purchases."
+    ],
+    "sections": [
+      {
+        "heading": "What does the market data show?",
+        "paragraphs": [
+          "The Ministry reported that total 2025 ecommerce volume rose 52.2% year on year in lira terms and 28.9% in dollar terms, reaching USD 115.43 billion. Retail ecommerce volume was TRY 2.46 trillion and ecommerce represented 19.3% of overall trade.",
+          "These are nominal amounts and market-level figures. Evaluate your own growth through unit volume, contribution per order, repeat purchase and customer acquisition cost. Market growth does not establish equal demand growth across every category."
+        ]
+      },
+      {
+        "heading": "Separate marketplace and owned-store economics",
+        "paragraphs": [
+          "Marketplaces can provide customer reach and operational convenience, but commissions, campaign participation, shipping and returns affect profitability. An owned store provides more direct control over customer experience and pricing, with its own acquisition and infrastructure costs.",
+          "Compare contribution margin by SKU and channel after deducting product cost, fees, payments, shipping, returns and allocated advertising. The highest revenue channel is not necessarily the most economical one to grow."
+        ]
+      },
+      {
+        "heading": "Measure mobile checkout and payments",
+        "paragraphs": [
+          "The 2025 report attributed 62.5% of payments to cards. This supports the importance of testing the mobile product page, cart and checkout, but does not predict any one store’s conversion rate.",
+          "Track add-to-cart, checkout start, successful purchase and return rates separately. Use real customer journeys to identify error messages, unexpected shipping costs, unnecessary fields and slow pages that interrupt purchase decisions."
+        ]
+      },
+      {
+        "heading": "Plan campaigns alongside stock and margin",
+        "paragraphs": [
+          "According to the Ministry, ecommerce volume in November 2025 rose 41.5% year on year, while the number of products and services sold increased 11.6%. The difference illustrates why revenue growth alone is an incomplete measure of campaign success.",
+          "Set minimum contribution margin, available stock, return capacity and delivery timelines before a promotion. Assess contribution per order, new customer acquisition and profitable subsequent purchases, not just daily revenue."
+        ]
+      },
+      {
+        "heading": "Your first 90 days of 2027",
+        "paragraphs": [
+          "In month one, build a cost and conversion view of existing channels. In month two, resolve the three largest barriers in product data, mobile checkout and search visibility. In month three, shift budget selectively toward demonstrably effective categories.",
+          "QCT Commerce combines infrastructure, measurement and visibility around these priorities. The appropriate scope depends on market, products and available data. A measurable plan is more useful than an unsubstantiated forecast or a sales guarantee."
+        ]
+      }
+    ],
+    "relatedLabel": "Plan your ecommerce infrastructure and channel strategy",
+    "relatedHref": "/en/ecommerce/",
+    "sources": [
+      {
+        "label": "Republic of Türkiye Ministry of Trade — 2025 ecommerce report, 12 May 2026",
+        "href": "https://ticaret.gov.tr/duyurular/turkiyede-e-ticaretin-gorunumu-raporu-yayinlandi-12-05-2026"
+      }
+    ],
+    "trSlug": "turkiye-e-ticaret-2027-pazar-ve-kanal-stratejisi",
+    "published": "2026-12-27",
+    "modified": "2026-12-27"
+  },
+
 
   {
     "slug":"dynamic-seo-2026-seo-geo-aeo-aio","trSlug":"dinamik-seo-2026-seo-geo-aeo-aio",

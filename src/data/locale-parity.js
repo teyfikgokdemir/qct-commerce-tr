@@ -1,4 +1,9 @@
 export const blogLocaleClusters = [
+  { tr:'/blog/search-console-ai-gorunurluk-olcumu-2027/', en:'/en/blog/search-console-ai-visibility-measurement-2027/', az:'/az/bloq/search-console-ai-gorunurluk-olcme-2027/' },
+  { tr:'/blog/ai-alisveris-ajanlarina-hazir-magaza-2027/', en:'/en/blog/ai-shopping-agents-ecommerce-readiness-2027/', az:'/az/bloq/ai-alis-veris-agentlerine-hazir-magaza-2027/' },
+  { tr:'/blog/merchant-center-fiyat-stok-uyumsuzlugu-2027/', en:'/en/blog/merchant-center-price-stock-mismatch-2027/', az:'/az/bloq/merchant-center-qiymet-stok-uygunsuzlugu-2027/' },
+  { tr:'/blog/turkiye-e-ticaret-2027-pazar-ve-kanal-stratejisi/', en:'/en/blog/turkiye-ecommerce-outlook-2027-channel-strategy/', az:'/az/bloq/turkiye-e-ticaret-2027-bazar-ve-kanal-strategiyasi/' },
+
   { tr:'/blog/pazaryeri-komisyon-oranlari-2026/', en:'/en/blog/marketplace-commission-rates-turkiye-2026/', az:'/az/bloq/pazaryeri-komissiya-dereceleri-2026/' },
   { tr:'/blog/ikas-fiyatlari-2026-kurulum-tema-seo-maliyetleri/', en:'/en/blog/ikas-pricing-2026-setup-theme-seo-costs/', az:'/az/bloq/ikas-qiymetleri-2026/' },
   { tr:'/blog/web-sitem-google-da-neden-cikmiyor/', en:'/en/blog/why-is-my-website-not-showing-on-google/', az:'/az/bloq/saytim-google-da-niye-gorunmur/' },
