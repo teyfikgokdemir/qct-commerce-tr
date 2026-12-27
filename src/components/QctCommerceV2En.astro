@@ -4,6 +4,7 @@ import HeroBenefits from "./HeroBenefits.astro";
 import CommerceExperience from "./CommerceExperience.astro";
 import CommerceComparison from "./CommerceComparison.astro";
 import { whatsappBase, whatsappHref, whatsappSource } from '../lib/whatsapp-source.mjs';
+import { tryAddons, tryPrice } from '../lib/try-addons.mjs';
 const sourceLabel = whatsappSource('en');
 const defaultWhatsAppLink = whatsappHref('en');
 const services = [
@@ -102,14 +103,14 @@ const platforms = [
           </label>
 
           <fieldset>
-            <legend>Strengthen the project <small>Add what you need</small></legend>
+            <legend>Strengthen the project <small>One-time add-ons</small></legend>
             <div class="qct-addon-grid">
-              <label class="qct-check"><input type="checkbox" value="2490" data-addon data-addon-group="visibility" /><span>Technical SEO — standalone <small>+2.490 TL</small></span></label>
-              <label class="qct-check"><input type="checkbox" value="3900" data-addon data-addon-group="visibility" /><span>SEO + GEO + AEO + AIO — includes basic technical SEO <small>+3.900 TL</small></span></label>
-              <label class="qct-check"><input type="checkbox" value="1490" data-addon /><span>Merchant Center <small>+1.490 TL</small></span></label>
-              <label class="qct-check"><input type="checkbox" value="990" data-addon /><span>GA4 + Search Console <small>+990 TL</small></span></label>
-              <label class="qct-check"><input type="checkbox" value="2490" data-addon /><span>Additional language <small>+2.490 TL</small></span></label>
-              <label class="qct-check"><input type="checkbox" value="1990" data-addon /><span>Performance optimisation <small>+1.990 TL</small></span></label>
+              <label class="qct-check"><input type="checkbox" value={tryAddons.technicalSeo} data-addon data-addon-group="visibility" /><span>Technical SEO — standalone <small>+{tryPrice(tryAddons.technicalSeo)}</small></span></label>
+              <label class="qct-check"><input type="checkbox" value={tryAddons.visibility} data-addon data-addon-group="visibility" /><span>SEO + GEO + AEO + AIO — includes basic technical SEO <small>+{tryPrice(tryAddons.visibility)}</small></span></label>
+              <label class="qct-check"><input type="checkbox" value={tryAddons.merchant} data-addon /><span>Merchant Center <small>+{tryPrice(tryAddons.merchant)}</small></span></label>
+              <label class="qct-check"><input type="checkbox" value={tryAddons.analytics} data-addon /><span>GA4 + Search Console <small>+{tryPrice(tryAddons.analytics)}</small></span></label>
+              <label class="qct-check"><input type="checkbox" value={tryAddons.language} data-addon /><span>Additional language <small>+{tryPrice(tryAddons.language)}</small></span></label>
+              <label class="qct-check"><input type="checkbox" value={tryAddons.performance} data-addon /><span>Performance optimisation <small>+{tryPrice(tryAddons.performance)}</small></span></label>
             </div>
           </fieldset>
 

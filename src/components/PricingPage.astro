@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
+import { tryAddons, tryPrice, analyticsStandalone } from '../lib/try-addons.mjs';
 
 const faqItems = [
   { q: 'Kurumsal web sitesi ne kadar?', a: 'Sınırlı kapsamlı başlangıç paketi 14.900 TL’dir. Standart kapsam dışındaki işler ayrıca tekliflendirilir. Başlangıç paketinde en fazla 5 temel sayfa, tek dil, iletişim akışı ve temel teknik SEO bulunur.' },
@@ -93,7 +94,7 @@ const faqSchema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:
   <div class="qct-price-category"><div><p class="qct-section-label">MEVCUT SİTE</p><h2>Analiz, yenileme ve teknik iyileştirme</h2></div><div class="qct-price-rows">
     <article><div class="qct-price-info"><span>Site analizi & iyileştirme planı</span><p>Teknik, mobil, hız, SEO, içerik ve dönüşüm kontrolü; önceliklendirilmiş aksiyon listesi. Kod düzeltmeleri bu pakete dahil değildir.</p></div><div class="qct-price-tag"><strong>1.490 TL</strong><small>Tek seferlik teşhis</small></div></article>
     <article><div class="qct-price-info"><span>Mevcut site yenileme</span><p>En fazla 5 öncelikli sayfada görsel/mobil düzenleme, CTA, temel performans ve teknik kontrol. Tam yeniden tasarım ayrı projedir.</p></div><div class="qct-price-tag"><strong>12.900 TL’den</strong><small>Kapsama göre teklif</small></div></article>
-    <article><div class="qct-price-info"><span>Teknik SEO audit</span><p>Tarama, indeks, canonical, sitemap, metadata, performans ve temel yapılandırılmış veri kontrolü. Uygulama ayrı kapsamlanır.</p></div><div class="qct-price-tag"><strong>2.490 TL</strong><small>Teşhis paketi</small></div></article>
+    <article data-try-addon="technicalSeo"><div class="qct-price-info"><span>Teknik SEO — bağımsız audit</span><p>Tarama, indeks, canonical, sitemap, metadata, performans ve temel yapılandırılmış veri kontrolü. Uygulama ayrı kapsamlanır.</p></div><div class="qct-price-tag"><strong>{tryPrice(tryAddons.technicalSeo)}</strong><small>Tek seferlik başlangıç</small></div></article>
     <article><div class="qct-price-info"><span>Teknik SEO uygulama sprinti</span><p>Audit sonrası öncelikli teknik düzeltmelerin uygulanması. Kapsam, sorun adedi ve altyapıya göre netleştirilir.</p></div><div class="qct-price-tag"><strong>4.900 TL’den</strong><small>İş kapsamına göre tekliflendirilir</small></div></article>
   </div></div>
 
@@ -101,7 +102,11 @@ const faqSchema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:
     <article><div class="qct-price-info"><span>SEO Care</span><p>Teknik SEO takibi, Search Console kontrolü, sitemap/index ve temel metadata iyileştirmeleri. Küçük siteler için sürdürülebilir bakım paketi.</p></div><div class="qct-price-tag"><strong>5.900 TL/ay</strong><small>Teknik görünürlük bakımı</small></div></article>
     <article><div class="qct-price-info"><span>Dinamik SEO</span><p>SEO Care + sorgu analizi, schema, iç linkleme, öncelikli sayfa optimizasyonları, GEO/AEO/AIO geliştirmeleri ve ayda 1 özgün SEO içeriği.</p></div><div class="qct-price-tag"><strong>9.900 TL/ay</strong><small>Önerilen · sürekli büyüme</small></div></article>
     <article><div class="qct-price-info"><span>SEO Growth</span><p>Dinamik SEO + ayda 2 özgün içerik, landing page geliştirmeleri, rakip/sorgu analizi ve daha geniş teknik-içerik optimizasyonu.</p></div><div class="qct-price-tag"><strong>14.900 TL/ay</strong><small>İçerik + büyüme sprinti</small></div></article>
-    <article><div class="qct-price-info"><span>GA4 + Search Console</span><p>Temel kurulum, doğrulama ve ana dönüşüm olaylarının kontrolü. Gelişmiş e-ticaret ölçümü ayrıca.</p></div><div class="qct-price-tag"><strong>990 TL</strong><small>Projeye ek · bağımsız 1.490 TL</small></div></article>
+    <article data-try-addon="visibility"><div class="qct-price-info"><span>SEO + GEO + AEO + AI görünürlük</span><p>Temel teknik SEO dahil başlangıç görünürlük çalışması. Sürekli SEO ve içerik üretimi ayrıca kapsamlanır.</p></div><div class="qct-price-tag"><strong>{tryPrice(tryAddons.visibility)}</strong><small>Tek seferlik başlangıç</small></div></article>
+    <article data-try-addon="analytics"><div class="qct-price-info"><span>GA4 + Search Console</span><p>Temel kurulum, doğrulama ve ana dönüşüm olaylarının kontrolü. Gelişmiş e-ticaret ölçümü ayrıca.</p></div><div class="qct-price-tag"><strong>{tryPrice(tryAddons.analytics)}</strong><small>Projeye ek · bağımsız {tryPrice(analyticsStandalone)}</small></div></article>
+    <article data-try-addon="merchant"><div class="qct-price-info"><span>Merchant Center</span><p>Hesap, temel ürün feed kurulumu ve hazır ürün verileriyle ilk kontrol. Sürekli yönetim ve özel entegrasyon ayrıca.</p></div><div class="qct-price-tag"><strong>{tryPrice(tryAddons.merchant)}</strong><small>Tek seferlik başlangıç</small></div></article>
+    <article data-try-addon="language"><div class="qct-price-info"><span>Ek dil</span><p>Bir ek dil için teknik altyapı, URL ve hreflang. Profesyonel çeviri ve yerelleştirme ayrıca.</p></div><div class="qct-price-tag"><strong>{tryPrice(tryAddons.language)}</strong><small>Tek seferlik başlangıç</small></div></article>
+    <article data-try-addon="performance"><div class="qct-price-info"><span>Hız optimizasyonu</span><p>Standart kapsamda hız ve Core Web Vitals başlangıç iyileştirmeleri. Kapsamlı teknik düzeltmeler ayrıca.</p></div><div class="qct-price-tag"><strong>{tryPrice(tryAddons.performance)}</strong><small>Tek seferlik başlangıç</small></div></article>
   </div></div>
 
   <div class="qct-price-category"><div><p class="qct-section-label">ÜRÜN GİRİŞİ</p><h2>E-ticaret ürün ekleme</h2></div><div class="qct-price-rows">

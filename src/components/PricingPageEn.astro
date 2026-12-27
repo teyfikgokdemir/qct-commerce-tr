@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
+import { tryAddons, tryPrice, analyticsStandalone } from '../lib/try-addons.mjs';
 
 const faqItems = [
   { q: 'How much does a website project cost?', a: 'QCT Commerce starting prices are 9.900 TL for a personal or portfolio website, 14.900 TL for a corporate website and 24.900 TL for e-commerce setup. Scope varies by pages, products, integrations and additional services.' },
@@ -105,11 +106,15 @@ const faqSchema = {
         <div class="qct-price-category">
           <div><p class="qct-section-label">VISIBILITY</p><h2>SEO, GEO, AEO and AI visibility</h2></div>
           <div class="qct-price-rows">
-            <article><div class="qct-price-info"><span>Technical SEO</span><p>Crawling, indexing, metadata, canonical, sitemap, mobile and performance checks.</p></div><div class="qct-price-tag"><strong>2.490 TL</strong><small>Starting price</small></div></article>
+            <article data-try-addon="technicalSeo"><div class="qct-price-info"><span>Technical SEO — standalone audit</span><p>Crawling, indexing, metadata, canonical, sitemap, mobile, performance and structured data checks. Implementation is separately scoped.</p></div><div class="qct-price-tag"><strong>{tryPrice(tryAddons.technicalSeo)}</strong><small>One-time starting fee</small></div></article>
+            <article data-try-addon="visibility"><div class="qct-price-info"><span>SEO + GEO + AEO + AI visibility</span><p>Initial visibility setup including basic technical SEO. Ongoing SEO or content production is separately scoped.</p></div><div class="qct-price-tag"><strong>{tryPrice(tryAddons.visibility)}</strong><small>One-time starting fee</small></div></article>
             <article><div class="qct-price-info"><span>SEO Care</span><p>Technical SEO monitoring, Search Console, sitemap/index checks and core metadata improvements.</p></div><div class="qct-price-tag"><strong>5.900 TL / month</strong><small>Technical visibility maintenance</small></div></article>
             <article><div class="qct-price-info"><span>Dynamic SEO</span><p>SEO Care plus query analysis, schema, internal linking, priority-page optimisation, GEO/AEO/AIO work and 1 original article per month.</p></div><div class="qct-price-tag"><strong>9.900 TL / month</strong><small>Recommended</small></div></article>
             <article><div class="qct-price-info"><span>SEO Growth</span><p>Dynamic SEO plus 2 original articles per month, landing-page improvements, competitor/query analysis and broader optimisation.</p></div><div class="qct-price-tag"><strong>14.900 TL / month</strong><small>Content + landing-page growth</small></div></article>
-            <article><div class="qct-price-info"><span>GA4 + Search Console</span><p>Basic measurement, verification and visibility data tracking.</p></div><div class="qct-price-tag"><strong>990 TL</strong><small>Project add-on · standalone 1,490 TL</small></div></article>
+            <article data-try-addon="analytics"><div class="qct-price-info"><span>GA4 + Search Console</span><p>Basic setup, verification and core conversion checks. Advanced e-commerce measurement is separately scoped.</p></div><div class="qct-price-tag"><strong>{tryPrice(tryAddons.analytics)}</strong><small>Project add-on · standalone {tryPrice(analyticsStandalone)}</small></div></article>
+            <article data-try-addon="merchant"><div class="qct-price-info"><span>Merchant Center</span><p>Account, basic product feed setup and initial checks using supplied product data. Ongoing management and custom integrations are excluded.</p></div><div class="qct-price-tag"><strong>{tryPrice(tryAddons.merchant)}</strong><small>One-time starting fee</small></div></article>
+            <article data-try-addon="language"><div class="qct-price-info"><span>Additional language</span><p>Technical setup for one additional language, URLs and hreflang. Professional translation and localisation are quoted separately.</p></div><div class="qct-price-tag"><strong>{tryPrice(tryAddons.language)}</strong><small>One-time starting fee</small></div></article>
+            <article data-try-addon="performance"><div class="qct-price-info"><span>Performance optimisation</span><p>Initial speed and Core Web Vitals improvements for standard scope. Extensive remediation is separately quoted.</p></div><div class="qct-price-tag"><strong>{tryPrice(tryAddons.performance)}</strong><small>One-time starting fee</small></div></article>
           </div>
         </div>
 
