@@ -15,7 +15,6 @@ const discoveryOnlyUrls = new Set(
 
 // Record significant content changes by route; do not use the deploy time for unchanged URLs.
 const lastModified = new Map([
-  ...Object.values(portfolioRoutes).map(({ work }) => [work, '2026-12-16']),
   ...Object.values(portfolioRoutes).flatMap(({ work }) =>
     ['ctseg', 'bubivela'].map((id) => [`${work}${id}/`, '2026-12-17'])),
   ...[
@@ -27,6 +26,7 @@ const lastModified = new Map([
   ...['/', '/en/', '/az/', '/en/how-we-work/', '/en/exporters/', '/en/ecommerce-brands/', '/en/distributors-b2b/', '/en/manufacturers/',
     ...enMarkets.flatMap(({id})=>[`/en/location/${id}/`, ...programmaticServices.map(s=>enServicePath(id,s))])
   ].map(path=>[path, '2026-12-21']),
+  ...Object.values(portfolioRoutes).flatMap(({ home, work }) => [home, work].map(path => [path, '2026-12-28'])),
 ]);
 
 // deployment sync 2026-09-28
