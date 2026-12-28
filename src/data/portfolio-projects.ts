@@ -9,6 +9,7 @@ type PortfolioProject = {
 };
 
 export const addedProjects: PortfolioProject[] = [
+  { id: 'yzb-global-foods', name: 'YZB Global Foods', sector: { tr: "Çok dilli B2B gıda sitesi", en: "Multilingual B2B food website", az: "Çoxdilli B2B qida saytı" }, label: { tr: "Tarım ve gıda ürünlerini altı dilde sunan B2B dijital katalog ve kurumsal web sitesi.", en: "A six-language corporate website and B2B digital catalogue for agricultural and food products.", az: "Kənd təsərrüfatı və qida məhsullarını altı dildə təqdim edən korporativ sayt və B2B rəqəmsal kataloq." }, url: 'https://yzbglobalfoods.com/' },
   { id: 'ctseg', name: 'CTSEG', sector: { tr: "Kurumsal B2B web sitesi", en: "Corporate B2B website", az: "Korporativ B2B saytı" }, label: { tr: "Uluslararası tedarik ve ticaret hizmetlerini sektörlere ve dillere göre düzenleyen kurumsal web çalışması.", en: "A multilingual corporate website that organises sourcing and trade services by sector.", az: "Təchizat və ticarət xidmətlərini sektorlar və dillər üzrə təqdim edən korporativ sayt." }, url: 'https://ctseg.com.tr/' },
   { id: 'qctstudio', name: 'QCT Studio', sector: { tr: "Çok dilli stüdyo sitesi", en: "Multilingual studio website", az: "Çoxdilli studiya saytı" }, label: { tr: "Stüdyo hizmetlerini ve bölgesel başvuru yollarını çok dilli bir web sitesinde bir araya getiren çalışma.", en: "A multilingual website bringing the studio’s services and regional enquiry paths together.", az: "Studiyanın xidmətlərini və regional müraciət yollarını birləşdirən çoxdilli sayt." }, url: 'https://qctstudio.com/' },
   { id: 'olivon', name: 'Olivon', sector: { tr: "Dijital ajans sitesi", en: "Digital agency website", az: "Rəqəmsal agentlik saytı" }, label: { tr: "Web, e-ticaret ve dijital büyüme hizmetlerini bir araya getiren ajans sitesi.", en: "An agency website presenting web, e-commerce and digital growth services.", az: "Veb, e-ticarət və rəqəmsal inkişaf xidmətlərini təqdim edən agentlik saytı." }, url: 'https://olivon.com.tr/' },
@@ -33,6 +34,7 @@ const screenshot = (id: string, width: number, height: number): PortfolioPreview
 
 // Static captures of the public homepages. No remote embeds or private dashboards.
 export const portfolioPreview: Readonly<Record<string, PortfolioPreview | undefined>> = {
+  'yzb-global-foods': screenshot('yzb-global-foods', 960, 600),
   adakci: screenshot('adakci', 960, 600),
   artman: screenshot('artman', 960, 600),
   ctseg: screenshot('ctseg', 960, 537),
