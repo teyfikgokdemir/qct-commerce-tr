@@ -215,6 +215,9 @@ const contactHref = isAzerbaijani ? '/az/elaqe/' : isEnglish ? '/en/contact/' : 
 
 ---
 <footer id="colophon" class="site-footer site-footer--editorial">
+  <div class="qcte-watermark" aria-hidden="true">
+    <div class="qcte-watermark__track"><span>QCT COMMERCE</span><span>QCT COMMERCE</span></div>
+  </div>
   <div class="container qcte-editorial">
     <div class="qcte-editorial__lead">
       <div class="qcte-brand">
@@ -354,6 +357,29 @@ const contactHref = isAzerbaijani ? '/az/elaqe/' : isEnglish ? '/en/contact/' : 
     background:
       radial-gradient(ellipse 55% 200px at 50% 0, rgba(243, 240, 233, .05), transparent 80%),
       radial-gradient(circle at 13% 25%, rgba(243, 240, 233, .025), transparent 30%);
+  }
+  /* Decorative brand lettering; it never participates in footer layout or input. */
+  .qcte-watermark {
+    position: absolute; inset-inline: 0; bottom: 2rem;
+    overflow: hidden; pointer-events: none; user-select: none; z-index: 0;
+    color: #f8fafc; opacity: .045;
+  }
+  .qcte-watermark__track {
+    display: flex; width: max-content; direction: ltr;
+    animation: qcte-watermark-flow 22s linear infinite;
+  }
+  .qcte-watermark__track span {
+    flex: none; min-width: 100vw; box-sizing: border-box;
+    padding-inline-end: clamp(2rem, 5vw, 6rem); white-space: nowrap;
+    font: 800 clamp(3.2rem, 12vw, 12rem)/1 system-ui, sans-serif;
+    letter-spacing: -.065em;
+  }
+  @keyframes qcte-watermark-flow { to { transform: translateX(-50%); } }
+  @media(max-width: 760px) {
+    .qcte-watermark { bottom: 1.2rem; }
+  }
+  @media(prefers-reduced-motion: reduce) {
+    .qcte-watermark__track { animation: none; }
   }
   .qcte-editorial {
     position: relative;
