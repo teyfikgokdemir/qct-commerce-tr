@@ -45,15 +45,15 @@ for (const path of ['/', '/en/', '/az/']) {
         const spans = [...el.children].map(s => s.getBoundingClientRect().width);
         const frame = () => new DOMMatrix(getComputedStyle(el).transform).m41;
         a.pause(); a.currentTime = 0; const first = frame();
-        a.currentTime = 15000; const halfway = frame();
-        a.currentTime = 29999; const end = frame();
+        a.currentTime = 11000; const halfway = frame();
+        a.currentTime = 21999; const end = frame();
         return {
           duration: style.animationDuration, timing: style.animationTimingFunction,
           iteration: style.animationIterationCount, width: el.getBoundingClientRect().width,
           spans, first, halfway, end
         };
       });
-      assert.equal(motion.duration, '30s');
+      assert.equal(motion.duration, '22s');
       assert.equal(motion.timing, 'linear');
       assert.equal(motion.iteration, 'infinite');
       assert.ok(Math.abs(motion.spans[0]-motion.spans[1]) < 1);
