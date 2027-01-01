@@ -35,7 +35,7 @@ jobs:
         run: npm run check:performance
 
       - name: Install Chromium for regression tests
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium webkit
 
       - name: Run browser regression tests
         run: npm test
