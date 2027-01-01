@@ -10,8 +10,8 @@ test('the manifest and Apple home icon are linked from all three language pages'
     const html = read(page).toString('utf8');
     assert.ok(html.includes('/favicon.svg?v=20261221-1'));
     assert.ok(html.includes('/images/favicon-32.webp?v=20261221-1'));
-    assert.match(html, /<link[^>]+rel="manifest"[^>]+href="\/site\.webmanifest\?v=20261221-1"/);
-    assert.match(html, /<link[^>]+rel="apple-touch-icon"[^>]+href="\/icons\/qct-commerce-apple-180\.png\?v=20261221-1"/);
+    assert.match(html, /<link[^>]+rel="manifest"[^>]+href="\/site\.webmanifest"/);
+    assert.match(html, /<link[^>]+rel="apple-touch-icon"[^>]+href="\/icons\/commerce-pwa-180\.png"/);
   }
 });
 
@@ -27,14 +27,16 @@ test('home-screen icons are real PNG files at their declared sizes', () => {
   const manifest = JSON.parse(read('site.webmanifest'));
   assert.equal(manifest.name, 'QCT Commerce');
   assert.equal(manifest.start_url, '/');
+  assert.equal(manifest.id, '/');
+  assert.equal(manifest.display, 'standalone');
   for (const size of [192, 512]) {
     const icon = manifest.icons.find((item) => item.sizes === size + 'x' + size);
     assert.ok(icon);
     assert.equal(icon.type, 'image/png');
-    assert.ok(icon.src.startsWith('/icons/'));
+    assert.equal(icon.src, '/icons/commerce-pwa-'+size+'.png');
     checkSquarePng(new URL(icon.src, 'https://qctcommerce.com').pathname, size);
   }
-  checkSquarePng('icons/qct-commerce-apple-180.png', 180);
+  checkSquarePng('icons/commerce-pwa-180.png', 180);
 });
 
 test('all three Adakçı case pages display the campaign screenshot', () => {
