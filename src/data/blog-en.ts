@@ -4,12 +4,12 @@ export const articlesEn:BlogArticleEn[]=[
     "slug": "turkiye-kvkk-ecommerce-forms-cookies-ai-2027",
     "trSlug": "kvkk-e-ticaret-form-cerez-yapay-zeka-2027",
     "title": "Türkiye’s KVKK in 2027: Ecommerce Forms, Cookies and AI",
-    "description": "Review Türkiye’s KVKK requirements for website forms, privacy notices, consent, cookies, VERBİS registration, AI tools and overseas data transfers.",
+    "description": "Review Türkiye’s KVKK requirements for website forms, privacy notices, consent, cookies, VERBIS registration, AI tools and overseas data transfers.",
     "intro": "An ecommerce store or corporate website does more than present products and services. Contact, payment, customer support and analytics workflows may process personal data. As 2027 starts, the key question is what each tool actually processes, for which purpose, and how the business controls that processing.",
     "summary": [
       "Separate privacy notices from consent; identify the lawful basis for each activity.",
       "Minimise unnecessary collection and prevent consent-based cookies from running beforehand.",
-      "Assess VERBİS registration separately for each business.",
+      "Assess VERBIS registration separately for each business.",
       "Review AI support and international transfers before enabling them."
     ],
     "sections": [
@@ -35,7 +35,7 @@ export const articlesEn:BlogArticleEn[]=[
         ]
       },
       {
-        "heading": "4. VERBİS registration depends on the business",
+        "heading": "4. VERBIS registration depends on the business",
         "paragraphs": [
           "The general exemption described in Board Decision 2025/1572 and its implementation notice applies to controllers whose main activity is not processing special-category personal data, with fewer than 50 annual employees and an annual financial balance-sheet total below TRY 100 million. Different thresholds apply to controllers principally processing special-category data, and other exemptions may exist.",
           "Verify the entity’s accounting method, completed financial year, activity and exemption criteria with accounting and legal advisers. Exemption from the register does not remove the controller’s other data protection duties."
@@ -70,7 +70,7 @@ export const articlesEn:BlogArticleEn[]=[
         "href": "https://www.kvkk.gov.tr/Icerik/7595/2022-1358"
       },
       {
-        "label": "KVKK — Application of VERBİS registration exemptions",
+        "label": "KVKK — Application of VERBIS registration exemptions",
         "href": "https://www.kvkk.gov.tr/Icerik/8577/kisisel-verileri-koruma-kurulunun-04-09-2025-tarihli-ve-2025-1572-sayili-kararinin-uygulama-esaslarina-iliskin-kamuoyu-duyurusu"
       },
       {
