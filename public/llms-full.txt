@@ -74,6 +74,7 @@ Shorter reference: https://qctcommerce.com/llms.txt
 - Blog TR: https://qctcommerce.com/blog/
 - Blog EN: https://qctcommerce.com/en/blog/
 - Blog AZ: https://qctcommerce.com/az/bloq/
+- Türkiye KVKK ecommerce forms, cookies and AI 2027: https://qctcommerce.com/blog/kvkk-e-ticaret-form-cerez-yapay-zeka-2027/ | https://qctcommerce.com/en/blog/turkiye-kvkk-ecommerce-forms-cookies-ai-2027/ | https://qctcommerce.com/az/bloq/turkiye-kvkk-e-ticaret-form-cerez-ai-2027/
 - Decision guides (TR): https://qctcommerce.com/rehberler/
 - Free scenario tools (TR): https://qctcommerce.com/tr/araclar/
 - Sector solutions (TR): https://qctcommerce.com/sektorler/

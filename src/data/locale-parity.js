@@ -1,4 +1,5 @@
 export const blogLocaleClusters = [
+  { tr:'/blog/kvkk-e-ticaret-form-cerez-yapay-zeka-2027/', en:'/en/blog/turkiye-kvkk-ecommerce-forms-cookies-ai-2027/', az:'/az/bloq/turkiye-kvkk-e-ticaret-form-cerez-ai-2027/' },
   { tr:'/blog/search-console-ai-gorunurluk-olcumu-2027/', en:'/en/blog/search-console-ai-visibility-measurement-2027/', az:'/az/bloq/search-console-ai-gorunurluk-olcme-2027/' },
   { tr:'/blog/ai-alisveris-ajanlarina-hazir-magaza-2027/', en:'/en/blog/ai-shopping-agents-ecommerce-readiness-2027/', az:'/az/bloq/ai-alis-veris-agentlerine-hazir-magaza-2027/' },
   { tr:'/blog/merchant-center-fiyat-stok-uyumsuzlugu-2027/', en:'/en/blog/merchant-center-price-stock-mismatch-2027/', az:'/az/bloq/merchant-center-qiymet-stok-uygunsuzlugu-2027/' },

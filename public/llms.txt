@@ -49,6 +49,7 @@ The blog covers platform conditions, setup, search visibility and operational mi
 [Azerbaijani blog](https://qctcommerce.com/az/bloq/)
 
 ### 2027 Commerce and AI Search Guides
+- [Türkiye KVKK guide: ecommerce forms, cookies and AI 2027](https://qctcommerce.com/blog/kvkk-e-ticaret-form-cerez-yapay-zeka-2027/) (EN: /en/blog/turkiye-kvkk-ecommerce-forms-cookies-ai-2027/ · AZ: /az/bloq/turkiye-kvkk-e-ticaret-form-cerez-ai-2027/).
 - [Search Console AI Visibility: 2027 Guide](https://qctcommerce.com/blog/search-console-ai-gorunurluk-olcumu-2027/) (EN: /en/blog/search-console-ai-visibility-measurement-2027/ · AZ: /az/bloq/search-console-ai-gorunurluk-olcme-2027/).
 - [AI Shopping Agents: Ecommerce Readiness for 2027](https://qctcommerce.com/blog/ai-alisveris-ajanlarina-hazir-magaza-2027/) (EN: /en/blog/ai-shopping-agents-ecommerce-readiness-2027/ · AZ: /az/bloq/ai-alis-veris-agentlerine-hazir-magaza-2027/).
 - [Google Merchant Center price and stock checklist 2027](https://qctcommerce.com/blog/merchant-center-fiyat-stok-uyumsuzlugu-2027/) (EN: /en/blog/merchant-center-price-stock-mismatch-2027/ · AZ: /az/bloq/merchant-center-qiymet-stok-uygunsuzlugu-2027/).
