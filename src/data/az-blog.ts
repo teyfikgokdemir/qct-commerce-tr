@@ -6,6 +6,97 @@ export interface AzBlogPost {
 }
 export const azBlogPosts: AzBlogPost[] = [
   {
+    "slug": "turkiye-kvkk-e-ticaret-form-cerez-ai-2027",
+    "trSlug": "kvkk-e-ticaret-form-cerez-yapay-zeka-2027",
+    "title": "2027 KVKK bələdçisi: E-ticarət, formalar, çərəzlər və AI",
+    "description": "Türkiyədə KVKK üzrə veb forma, məlumatlandırma, razılıq, çərəz, VERBİS, AI və fərdi məlumatların xaricə ötürülməsini yoxlayın.",
+    "intro": "Elektron ticarət mağazası və ya korporativ veb-sayt yalnız məhsul və xidmət təqdim etmir. Əlaqə, ödəniş, müştəri dəstəyi və analitika proseslərində fərdi məlumatların işlənməsi mümkündür. 2027-ci ildə əsas məsələ hər vasitənin hansı məlumatı hansı məqsədlə işlədiyini və şirkətin bu prosesi necə nəzarətdə saxladığını müəyyənləşdirməkdir.",
+    "summary": [
+      "Məlumatlandırmanı açıq razılıqdan ayırın; hər prosesin hüquqi əsasını müəyyənləşdirin.",
+      "Ehtiyac olmayan məlumatları toplamayın, razılıq tələb edən çərəzləri əvvəlcədən işə salmayın.",
+      "VERBİS öhdəliyini hər şirkət üzrə ayrıca qiymətləndirin.",
+      "AI dəstəyi və xaricə ötürülmə şərtlərini işə salmazdan əvvəl yoxlayın."
+    ],
+    "sections": [
+      {
+        "heading": "1. Məlumatlandırma və açıq razılıq eyni deyil",
+        "paragraphs": [
+          "Türkiyənin 6698 saylı Qanununa əsasən məlumat toplanarkən məlumat məsulu öz kimliyini, işləmə məqsədlərini, mümkün alıcıları və ötürülmə məqsədlərini, məlumatın toplanma üsulunu, hüquqi əsasını və şəxsin hüquqlarını aydın izah etməlidir. Ümumi məxfilik siyasəti hər fəaliyyətin məlumatlandırma öhdəliyini avtomatik yerinə yetirmir.",
+          "18 fevral 2026 tarixli 2026/347 prinsip qərarı məlumatlandırmanın və açıq razılığın ayrı hazırlanmasını nəzərdə tutur. Hər fəaliyyət üçün açıq razılıq məcburi deyil. Müqavilənin bağlanması və ya icrası üçün həqiqətən zəruri işləmə kimi başqa hüquqi əsas mövcuddursa, bu əsas qiymətləndirilməli və müştəri könüllü marketinq razılığına məcbur edilməməlidir."
+        ]
+      },
+      {
+        "heading": "2. Əlaqə, təklif və sifariş formalarını sadələşdirin",
+        "paragraphs": [
+          "Təklif istəyən şəxsdən yalnız cavab üçün zəruri məlumatları soruşun. Sifariş və çatdırılma üçün lazım olan sahələri reklam və kampaniya abunəliyi kimi əlavə məqsədlərdən ayırın. Məlumatlandırma mətni məlumat toplanmazdan əvvəl və ya toplama zamanı asanlıqla əlçatan olsun; oxuma təsdiqini açıq razılıq kimi təqdim etməyin.",
+          "Açıq razılıq tələb olunursa, ayrıca, konkret məqsədə yönəlmiş, məlumatlı və sərbəst seçim təqdim edin. Əvvəlcədən işarələnmiş xanalardan, fərqli məqsədlərin tək razılıqda birləşdirilməsindən və xidməti zərurətsiz icazəyə bağlamaqdan çəkinin. Saxlama müddətini məqsədə və hüquqi öhdəliklərə uyğun təyin edin."
+        ]
+      },
+      {
+        "heading": "3. Yalnız çərəz bannerini deyil, real məlumat axınını yoxlayın",
+        "paragraphs": [
+          "Səbət, sessiya təhlükəsizliyi və ya açıq şəkildə tələb edilən xidmət üçün həqiqətən zəruri çərəzlər ayrıca qiymətləndirilir. Reklam, performans və analitika kimi seçimli çərəzlər üçün başqa etibarlı işləmə şərti yoxdursa, açıq razılığa əsaslanan opt-in tətbiq edin və ziyarətçinin seçimindən əvvəl həmin texnologiyaları işə salmayın.",
+          "Qəbul, imtina və seçimlərin dəyişdirilməsi üsullarının asan tapılan və bənzər görünürlükdə olmasını təmin edin. Təmiz brauzer profilində razılıqdan əvvəl, imtina, qəbul və razılığın geri götürülməsi hallarında çərəzləri, yaddaşı və şəbəkə sorğularını yoxlayın. Çərəzsiz xidmət avtomatik olaraq fərdi məlumat işlənmədiyi demək deyil."
+        ]
+      },
+      {
+        "heading": "4. VERBİS qeydiyyat öhdəliyi şirkətə görə dəyişir",
+        "paragraphs": [
+          "2025/1572 saylı qərar və tətbiq elanındakı ümumi istisna əsas fəaliyyəti xüsusi kateqoriyalı fərdi məlumatların işlənməsi olmayan, illik işçi sayı 50-dən az və illik maliyyə balansının cəmi 100 milyon Türkiyə lirəsindən az olan məlumat məsullarına şamil edilir. Əsas fəaliyyəti xüsusi kateqoriyalı məlumatların işlənməsi olanlar üçün fərqli hədlər və başqa istisnalar mövcud ola bilər.",
+          "Müəssisənin mühasibat üsulunu, tamamlanmış maliyyə ilini, fəaliyyətini və istisna meyarlarını mühasib və hüquq məsləhətçisi ilə yoxlayın. Reyestr qeydiyyatından azad olmaq məlumatların qorunması üzrə digər öhdəlikləri ləğv etmir."
+        ]
+      },
+      {
+        "heading": "5. Süni intellekt və xaricə ötürülməni birlikdə qiymətləndirin",
+        "paragraphs": [
+          "Canlı dəstək botları, CRM, analitika və xarici AI API-ləri istifadə ediləndə əlaqə məlumatları, söhbət məzmunu və texniki identifikatorlar xidmət təminatçılarına ötürülə bilər. Həqiqətən göndərilən məlumatları, işləmə və giriş ölkələrini, alt-işləyənləri, saxlama, silinmə və model inkişafı şərtlərini sənədləşdirin. Testlərdə real müştəri məlumatı deyil, sintetik məlumatlardan istifadə edin və gərəksiz identifikatorları göndərməyin.",
+          "Fərdi məlumat xaricə ötürülürsə, Qanunun 9-cu maddəsindəki cari mexanizmləri ayrıca qiymətləndirin. Adekvatlıq qərarı, tətbiq olunan müvafiq təminatlar və məhdud təsadüfi ötürülmə istisnaları fərqlidir. Türkiyə KVKK standart müqaviləsi seçilərsə, imzadan sonra beş iş günü ərzində Quruma bildiriş verilməlidir. AB standart müqaviləsi və ya çərəz razılığı təkbaşına Türkiyə üçün etibarlı təminat yaratmır."
+        ]
+      },
+      {
+        "heading": "6. Yayımdan əvvəl texniki yoxlama siyahısı",
+        "paragraphs": [
+          "Forma sahələri və məlumat axınlarını inventarlaşdırın; məqsəd, hüquqi əsas, alıcılar, saxlama və silinmə planını qeyd edin. Razılıq tələb edən çərəz və SDK-ları standart olaraq bağlı saxlayın. Giriş səlahiyyətlərini məhdudlaşdırın, təhlükəsiz əlaqəni və xəta zamanı fərdi məlumatların sızmamasını test edin. Seçim dəyişikliklərinin və silinmənin sübutunu saxlayın.",
+          "Cərimələr konkret pozuntu növü və şərtlərindən asılıdır; sosial mediada göstərilən maksimum məbləğ hər şirkət üçün avtomatik cərimə deyil. Bu məqalə texniki planlama və ümumi məlumat üçündür, hüquqi məsləhət və ya uyğunluq zəmanəti deyil. Şirkətə məxsus hüquqi mətnləri, ötürülmə mexanizmini və qeydiyyat öhdəliyini mütəxəssislə qiymətləndirin."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "KVKK — 18 fevral 2026 tarixli 2026/347 prinsip qərarı",
+        "href": "https://www.kvkk.gov.tr/Icerik/8710/veri-sorumlulari-tarafindan-acik-riza-ve-aydinlatma-metinlerinin-ayri-ayri-duzenlenmesi-gerektigi-hakkinda-kisisel-verileri-koruma-kurulunun-18-02-2026-tarihli-ve-2026-347-sayili-ilke-kararina-iliskin-kamuoyu-duyurusu"
+      },
+      {
+        "label": "KVKK — Məlumatlandırma öhdəliyi haqqında təbliğ",
+        "href": "https://www.kvkk.gov.tr/Icerik/4132/aydinlatma-yukumlulugunun-yerine-getirilmesinde-uyulacak-usul-ve-esaslar-hakkinda-teblig"
+      },
+      {
+        "label": "KVKK — Çərəzlər haqqında 2022/1358 qərarının xülasəsi",
+        "href": "https://www.kvkk.gov.tr/Icerik/7595/2022-1358"
+      },
+      {
+        "label": "KVKK — VERBİS istisnalarının tətbiqi",
+        "href": "https://www.kvkk.gov.tr/Icerik/8577/kisisel-verileri-koruma-kurulunun-04-09-2025-tarihli-ve-2025-1572-sayili-kararinin-uygulama-esaslarina-iliskin-kamuoyu-duyurusu"
+      },
+      {
+        "label": "KVKK — Fərdi məlumatların xaricə ötürülməsi",
+        "href": "https://www.kvkk.gov.tr/Icerik/2053/Yurtdisina-Aktarim"
+      },
+      {
+        "label": "KVKK — Generativ AI və fərdi məlumatların qorunması bələdçisi",
+        "href": "https://www.kvkk.gov.tr/Icerik/8547/uretken-yapay-zeka-ve-kisisel-verilerin-korunmasi-rehberi-15-soruda"
+      },
+      {
+        "label": "KVKK — Standart müqavilənin bildirilməsi haqqında elan",
+        "href": "https://www.kvkk.gov.tr/Icerik/8170/Yurt-Disina-Kisisel-Veri-Aktariminda-Kullanilacak-Standart-Sozlesmelerde-Dikkat-Edilmesi-Gereken-Hususlara-Iliskin-Kamuoyu-Duyurusu"
+      }
+    ],
+    "relatedLabel": "AI avtomatlaşdırma və nəzarətli rəqəmsal iş proseslərini araşdırın",
+    "relatedHref": "/az/ai-avtomatlasdirma/",
+    "published": "2027-01-02",
+    "modified": "2027-01-02"
+  },
+  {
     "slug": "search-console-ai-gorunurluk-olcme-2027",
     "title": "Search Console-da AI görünürlüyü: 2027 bələdçisi",
     "description": "Google Search Console ilə AI Overviews və AI Mode görünürlüyünü ölçün, dövrləri müqayisə edin və satış nəticələrini izləyin.",

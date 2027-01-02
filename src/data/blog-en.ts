@@ -1,6 +1,97 @@
 export interface BlogArticleEn{slug:string;trSlug:string;title:string;description:string;published:string;modified:string;intro:string;summary:string[];sections:{heading:string;paragraphs:string[];items?:string[]}[];relatedLabel:string;relatedHref:string;sources?:{label:string;href:string}[]}
 export const articlesEn:BlogArticleEn[]=[
   {
+    "slug": "turkiye-kvkk-ecommerce-forms-cookies-ai-2027",
+    "trSlug": "kvkk-e-ticaret-form-cerez-yapay-zeka-2027",
+    "title": "Türkiye’s KVKK in 2027: Ecommerce Forms, Cookies and AI",
+    "description": "Review Türkiye’s KVKK requirements for website forms, privacy notices, consent, cookies, VERBIS registration, AI tools and overseas data transfers.",
+    "intro": "An ecommerce store or corporate website does more than present products and services. Contact, payment, customer support and analytics workflows may process personal data. As 2027 starts, the key question is what each tool actually processes, for which purpose, and how the business controls that processing.",
+    "summary": [
+      "Separate privacy notices from consent; identify the lawful basis for each activity.",
+      "Minimise unnecessary collection and prevent consent-based cookies from running beforehand.",
+      "Assess VERBIS registration separately for each business.",
+      "Review AI support and international transfers before enabling them."
+    ],
+    "sections": [
+      {
+        "heading": "1. A privacy notice is not consent",
+        "paragraphs": [
+          "Under Türkiye’s Law No. 6698, when collecting personal data the controller must clearly explain its identity, processing purposes, potential recipients and transfer purposes, collection method and lawful basis, and the individual’s rights. A general privacy policy does not automatically fulfil the notice obligation for every activity.",
+          "In Principle Decision 2026/347 of 18 February 2026, the Board addresses the need to prepare notices and explicit consent separately. Consent is not mandatory for every activity. Where another lawful basis genuinely applies, such as processing necessary for establishing or performing a contract, assess that basis and do not force the customer to agree to optional marketing."
+        ]
+      },
+      {
+        "heading": "2. Simplify contact, quote and order forms",
+        "paragraphs": [
+          "Ask a person requesting a quote only for information needed to respond. Separate fields necessary for an order and delivery from optional purposes such as promotional subscriptions. Make the notice readily available before or at collection; do not present acknowledgement of reading it as consent.",
+          "Where explicit consent is required, provide a separate, informed, freely chosen option for a specific purpose. Avoid preselected boxes, bundled consent for different purposes, and conditioning the service on unnecessary permission. Establish retention with reference to actual purposes and legal obligations."
+        ]
+      },
+      {
+        "heading": "3. Test real data flows, not only the cookie banner",
+        "paragraphs": [
+          "Cookies genuinely necessary for a shopping cart, session security or an explicitly requested service need a separate assessment. For optional cookies such as advertising, performance or analytics, where there is no other valid processing condition, use consent-based opt-in and prevent activation before the visitor’s choice.",
+          "Make accepting, rejecting and changing preferences easy to find and comparably visible. In a clean browser, inspect cookies, storage and network requests before consent, after rejection, after acceptance and after withdrawal. A cookie-free tool does not automatically mean no personal data is processed."
+        ]
+      },
+      {
+        "heading": "4. VERBIS registration depends on the business",
+        "paragraphs": [
+          "The general exemption described in Board Decision 2025/1572 and its implementation notice applies to controllers whose main activity is not processing special-category personal data, with fewer than 50 annual employees and an annual financial balance-sheet total below TRY 100 million. Different thresholds apply to controllers principally processing special-category data, and other exemptions may exist.",
+          "Verify the entity’s accounting method, completed financial year, activity and exemption criteria with accounting and legal advisers. Exemption from the register does not remove the controller’s other data protection duties."
+        ]
+      },
+      {
+        "heading": "5. Assess AI tools and overseas transfers together",
+        "paragraphs": [
+          "Support bots, CRMs, analytics and foreign AI APIs may send contact details, conversation content or technical identifiers to providers. Document actual transmitted data, processing and access countries, subprocessors, retention, deletion and model-development terms. Use synthetic data instead of customer records during testing and avoid sending unnecessary identifiers.",
+          "If personal data is transferred abroad, assess the current mechanisms under Article 9 separately. Adequacy, applicable safeguards and limited occasional-transfer exceptions have different requirements. When a Turkish KVKK standard contract is chosen, it must be notified to the Authority within five business days of signature. An EU standard contract or cookie consent alone does not establish a valid Turkish safeguard."
+        ]
+      },
+      {
+        "heading": "6. Technical checklist before release",
+        "paragraphs": [
+          "Map form fields and data flows; document purpose, lawful basis, recipients, retention and deletion. Disable cookies and SDKs requiring consent by default. Restrict access, test secure connections and prevent personal-data exposure on error paths. Keep evidence of preference changes and deletion operations.",
+          "Penalties depend on the specific obligation breached and the circumstances; a maximum figure quoted on social media is not an automatic fine for every business. This guide is for technical planning and general information, not legal advice or a compliance guarantee. Obtain specialist review for entity-specific notices, transfer mechanisms and registration requirements."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "KVKK — Principle Decision 2026/347 of 18 February 2026",
+        "href": "https://www.kvkk.gov.tr/Icerik/8710/veri-sorumlulari-tarafindan-acik-riza-ve-aydinlatma-metinlerinin-ayri-ayri-duzenlenmesi-gerektigi-hakkinda-kisisel-verileri-koruma-kurulunun-18-02-2026-tarihli-ve-2026-347-sayili-ilke-kararina-iliskin-kamuoyu-duyurusu"
+      },
+      {
+        "label": "KVKK — Communiqué on the obligation to inform",
+        "href": "https://www.kvkk.gov.tr/Icerik/4132/aydinlatma-yukumlulugunun-yerine-getirilmesinde-uyulacak-usul-ve-esaslar-hakkinda-teblig"
+      },
+      {
+        "label": "KVKK — Cookie decision summary 2022/1358",
+        "href": "https://www.kvkk.gov.tr/Icerik/7595/2022-1358"
+      },
+      {
+        "label": "KVKK — Application of VERBIS registration exemptions",
+        "href": "https://www.kvkk.gov.tr/Icerik/8577/kisisel-verileri-koruma-kurulunun-04-09-2025-tarihli-ve-2025-1572-sayili-kararinin-uygulama-esaslarina-iliskin-kamuoyu-duyurusu"
+      },
+      {
+        "label": "KVKK — International personal data transfers",
+        "href": "https://www.kvkk.gov.tr/Icerik/2053/Yurtdisina-Aktarim"
+      },
+      {
+        "label": "KVKK — Generative AI and personal data protection guide",
+        "href": "https://www.kvkk.gov.tr/Icerik/8547/uretken-yapay-zeka-ve-kisisel-verilerin-korunmasi-rehberi-15-soruda"
+      },
+      {
+        "label": "KVKK — Standard contract notification guidance",
+        "href": "https://www.kvkk.gov.tr/Icerik/8170/Yurt-Disina-Kisisel-Veri-Aktariminda-Kullanilacak-Standart-Sozlesmelerde-Dikkat-Edilmesi-Gereken-Hususlara-Iliskin-Kamuoyu-Duyurusu"
+      }
+    ],
+    "relatedLabel": "Explore AI automation and controlled digital workflows",
+    "relatedHref": "/en/ai-automation/",
+    "published": "2027-01-02",
+    "modified": "2027-01-02"
+  },
+  {
     "slug": "search-console-ai-visibility-measurement-2027",
     "title": "Search Console AI Visibility: 2027 Guide",
     "description": "Measure AI Overviews and AI Mode visibility with Google Search Console, compare reporting periods and track commercial outcomes.",

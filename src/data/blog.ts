@@ -8,6 +8,99 @@ export interface BlogArticle {
 
 export const articles: BlogArticle[] = [
   {
+    "slug": "kvkk-e-ticaret-form-cerez-yapay-zeka-2027",
+    "seoKey": "blog-kvkk-web-ai-2027",
+    "title": "2027 KVKK Rehberi: E-Ticaret, Formlar, Çerezler ve Yapay Zekâ",
+    "excerpt": "Web sitesi ve e-ticaret için KVKK kontrolü: aydınlatma, açık rıza, çerezler, VERBİS, AI otomasyonu ve yurt dışı veri aktarımı.",
+    "intro": "Bir e-ticaret mağazası veya kurumsal web sitesi sadece ürün ve hizmet sunmaz; iletişim, ödeme, destek ve ölçüm akışlarında kişisel veri de işleyebilir. 2027’ye girerken işletmeler için asıl soru, her araçta hangi verinin hangi amaçla işlendiği ve bu işlemin gerçekten nasıl kontrol edildiğidir.",
+    "summary": [
+      "Aydınlatmayı açık rızadan ayırın; her işlem için doğru hukuki sebebi belirleyin.",
+      "İhtiyaç dışı veri toplamayı azaltın, isteğe bağlı çerezleri uygun izin öncesinde çalıştırmayın.",
+      "VERBİS yükümlülüğünü firma bazında değerlendirin.",
+      "AI destek sistemlerini ve yurt dışı aktarımını devreye almadan inceleyin."
+    ],
+    "sections": [
+      {
+        "heading": "1. Aydınlatma ile açık rıza aynı şey değildir",
+        "paragraphs": [
+          "6698 sayılı Kanun kapsamında veri sorumlusu, kişisel veri toplanırken kimliğini, işleme amaçlarını, kimlere hangi amaçla aktarabileceğini, toplama yöntemini ve hukuki sebebini, ayrıca ilgili kişinin haklarını anlaşılır biçimde açıklamalıdır. Genel bir gizlilik politikası, her işlem için gerekli aydınlatmayı otomatik olarak karşılamaz.",
+          "Kurulun 18 Şubat 2026 tarihli 2026/347 ilke kararı uyarınca aydınlatma ile açık rıza birbirinden ayrı hazırlanmalıdır. Ancak açık rıza her işlemde zorunlu değildir. Sözleşmenin kurulması veya ifası için gerçekten gerekli olan veri işleme gibi başka bir hukuki sebep varsa, bu sebep değerlendirilir; müşteri zorunlu bir pazarlama onayına yönlendirilmez."
+        ]
+      },
+      {
+        "heading": "2. İletişim, teklif ve sipariş formlarını sadeleştirin",
+        "paragraphs": [
+          "Teklif isteyen bir kişiden yalnızca yanıt için gereken bilgileri isteyin. Sipariş ve teslimat için gerekli alanlarla, reklam veya kampanya aboneliği gibi ayrı amaçlara ilişkin alanları birbirinden ayırın. Aydınlatma metni veri toplanmadan veya toplanırken kolayca ulaşılabilir olsun; okundu bilgisini açık rıza gibi sunmayın.",
+          "Açık rıza gerekiyorsa ayrı, belirli amaca yönelik, bilgilendirilmiş ve özgürce verilebilen bir tercih sağlayın. Önceden işaretlenmiş kutulardan, farklı amaçları tek onayda birleştirmekten veya hizmeti gereksiz izin şartına bağlamaktan kaçının. Saklama sürelerini amaç ve yasal yükümlülüklerle birlikte belirleyin."
+        ]
+      },
+      {
+        "heading": "3. Çerez banner’ını değil gerçek veri akışını test edin",
+        "paragraphs": [
+          "Sepet, oturum güvenliği veya açıkça talep edilen bir hizmeti sunmak için gerçekten gerekli çerezler farklı değerlendirilir. Reklam, performans veya analitik gibi isteğe bağlı çerezlerde başka geçerli işleme şartı yoksa açık rızaya dayalı opt-in uygulayın; ziyaretçi tercihini vermeden ilgili teknolojiler çalışmasın.",
+          "Kabul etme, reddetme ve tercih değiştirme yollarını kolay bulunur ve benzer görünürlükte tasarlayın. Temiz tarayıcı profilinde izin öncesi, ret, kabul ve izni geri çekme senaryolarını çerez, depolama ve ağ istekleri üzerinden kontrol edin. Çerez kullanılmaması tek başına kişisel veri işlenmediği anlamına gelmez."
+        ]
+      },
+      {
+        "heading": "4. VERBİS yükümlülüğü şirkete göre değişir",
+        "paragraphs": [
+          "Kurulun 2025/1572 kararı ve uygulama duyurusundaki genel istisna, ana faaliyeti özel nitelikli kişisel veri işleme olmayan, yıllık çalışan sayısı 50’den az ve mali bilanço toplamı 100 milyon TL’den az veri sorumluları için geçerlidir. Ana faaliyeti özel nitelikli kişisel veri işleme olanlar için farklı eşikler ve ayrıca başka istisnalar vardır.",
+          "İşletmenin defter tutma yöntemini, tamamlanmış mali yılını, faaliyetini ve istisna şartlarını mali müşavir ve hukuk danışmanıyla doğrulayın. Sicil kaydı gerekmese bile kişisel verilerin korunması yükümlülükleri ortadan kalkmaz."
+        ]
+      },
+      {
+        "heading": "5. Yapay zekâ ve yurt dışı aktarımını birlikte değerlendirin",
+        "paragraphs": [
+          "Canlı destek botları, CRM, analitik ve yabancı AI API’leri kullanıldığında iletişim bilgileri, konuşma içerikleri veya teknik tanımlayıcılar hizmet sağlayıcılarına ulaşabilir. Araçların gerçekten gönderdiği veri, işleme ve erişim ülkeleri, alt işleyenler, saklama, silme ve model geliştirme koşulları belgelenmelidir. Gerçek müşteri verisi yerine sentetik test verileri kullanın; gereksiz tanımlayıcıları göndermeyin.",
+          "Kişisel veriler yurt dışına aktarılıyorsa Kanun’un 9. maddesindeki güncel aktarım mekanizmaları ayrı değerlendirilir. Yeterlilik kararı, uygulanabilir uygun güvenceler veya sınırlı arızi istisnalar birbirinden farklıdır. KVKK standart sözleşmesi seçilmişse imza sonrası beş iş günü içinde Kuruma bildirim yükümlülüğü vardır. AB standart sözleşmesi veya çerez onayı tek başına Türkiye için yeterli güvence sayılmaz."
+        ]
+      },
+      {
+        "heading": "6. Yayına geçmeden önce teknik kontrol listesi",
+        "paragraphs": [
+          "Form alanlarını ve her veri akışını envantere alın; amaç, hukuki sebep, alıcı, saklama ve silme planını yazın. İzin gerektiren çerez ve SDK’ları varsayılan olarak kapalı tutun. Erişim yetkilerini daraltın, güvenli bağlantıyı ve hata durumlarında kişisel veri sızıntısı olmamasını test edin. İzin değişikliklerini ve silme işlemlerini kanıtlanabilir biçimde kaydedin.",
+          "Bir ihlalin cezası türüne ve somut koşullara göre değişir; sosyal medyada paylaşılan üst sınırlar tüm işletmelere otomatik uygulanmaz. Bu yazı teknik planlama için genel bilgilendirmedir, hukuki uygunluk garantisi veya hukuk danışmanlığı değildir. İşletmeye özgü hukuki metinler, aktarım kararları ve kayıt yükümlülüğü uzmanla değerlendirilmelidir."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "KVKK — 18 Şubat 2026 tarihli 2026/347 ilke kararı",
+        "href": "https://www.kvkk.gov.tr/Icerik/8710/veri-sorumlulari-tarafindan-acik-riza-ve-aydinlatma-metinlerinin-ayri-ayri-duzenlenmesi-gerektigi-hakkinda-kisisel-verileri-koruma-kurulunun-18-02-2026-tarihli-ve-2026-347-sayili-ilke-kararina-iliskin-kamuoyu-duyurusu"
+      },
+      {
+        "label": "KVKK — Aydınlatma yükümlülüğü tebliği",
+        "href": "https://www.kvkk.gov.tr/Icerik/4132/aydinlatma-yukumlulugunun-yerine-getirilmesinde-uyulacak-usul-ve-esaslar-hakkinda-teblig"
+      },
+      {
+        "label": "KVKK — Çerezler hakkında 2022/1358 karar özeti",
+        "href": "https://www.kvkk.gov.tr/Icerik/7595/2022-1358"
+      },
+      {
+        "label": "KVKK — VERBİS istisnası uygulama esasları",
+        "href": "https://www.kvkk.gov.tr/Icerik/8577/kisisel-verileri-koruma-kurulunun-04-09-2025-tarihli-ve-2025-1572-sayili-kararinin-uygulama-esaslarina-iliskin-kamuoyu-duyurusu"
+      },
+      {
+        "label": "KVKK — Yurt dışına kişisel veri aktarımı",
+        "href": "https://www.kvkk.gov.tr/Icerik/2053/Yurtdisina-Aktarim"
+      },
+      {
+        "label": "KVKK — Üretken yapay zekâ ve kişisel verilerin korunması rehberi",
+        "href": "https://www.kvkk.gov.tr/Icerik/8547/uretken-yapay-zeka-ve-kisisel-verilerin-korunmasi-rehberi-15-soruda"
+      },
+      {
+        "label": "KVKK — Standart sözleşme bildirimine ilişkin duyuru",
+        "href": "https://www.kvkk.gov.tr/Icerik/8170/Yurt-Disina-Kisisel-Veri-Aktariminda-Kullanilacak-Standart-Sozlesmelerde-Dikkat-Edilmesi-Gereken-Hususlara-Iliskin-Kamuoyu-Duyurusu"
+      }
+    ],
+    "relatedService": {
+      "label": "Yapay zekâ otomasyonları ve kontrollü dijital iş akışlarını inceleyin",
+      "href": "/yapay-zeka-otomasyonlari/"
+    },
+    "published": "2027-01-02",
+    "modified": "2027-01-02"
+  },
+  {
     "slug": "search-console-ai-gorunurluk-olcumu-2027",
     "title": "Search Console’da AI Görünürlüğü: 2027 Rehberi",
     "intro": "Yapay zekâ destekli arama, SEO raporlarının kapsamını değiştiriyor. Google, 1 Aralık 2026 duyurusunda Search Console’un üretken AI raporlarını yeni ölçümlerle genişletti. İşletmeler için önemli olan yalnızca görünmek değil, doğru müşteriye ulaşmak ve ziyaretleri satışa dönüştürmektir.",

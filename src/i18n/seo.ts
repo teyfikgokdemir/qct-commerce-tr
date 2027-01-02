@@ -6,12 +6,13 @@ export type SeoPage =
   | 'blog-google-not-visible' | 'blog-chatgpt-visibility' | 'blog-dynamic-seo-2026' | 'blog-chatgpt-ads-2026' | 'blog-chatgpt-searchbot-2026' | 'blog-multimodal-search-2026' | 'blog-web-pricing-2026'
   | 'blog-ikas-shopify-2026' | 'blog-mobile-ecommerce-conversion' | 'blog-ikas-cost-2026' | 'blog-marketplace-commission-2026'
   | 'blog-shopify-pos-tr-2026' | 'blog-micro-export-etgb-2026' | 'blog-b2b-wholesale-portal-2026'
-  | 'blog-search-console-ai-2027' | 'blog-ai-shopping-agents-2027' | 'blog-merchant-center-data-2027' | 'blog-turkiye-ecommerce-outlook-2027'
+  | 'blog-kvkk-web-ai-2027' | 'blog-search-console-ai-2027' | 'blog-ai-shopping-agents-2027' | 'blog-merchant-center-data-2027' | 'blog-turkiye-ecommerce-outlook-2027'
   | 'work' | 'work-headwear' | 'work-misima' | 'work-artman' | 'work-adakci';
 
 interface SeoEntry { title: string; description: string; }
 
 const seo: Record<SeoPage, SeoEntry> = {
+  'blog-kvkk-web-ai-2027': { title: '2027 KVKK Rehberi: E-Ticaret, Formlar, Çerezler ve Yapay Zekâ', description: 'Web sitesi ve e-ticaret için KVKK kontrolü: aydınlatma, açık rıza, çerezler, VERBİS, AI otomasyonu ve yurt dışı veri aktarımı.' },
   'blog-search-console-ai-2027': { title: 'Search Console’da AI Görünürlüğü: 2027 Rehberi', description: 'AI Overviews ve AI Mode görünürlüğünü Search Console verileriyle ölçün; gösterim, tıklama, sorgu grupları ve dönüşüm odaklı analiz planı oluşturun.' },
   'blog-ai-shopping-agents-2027': { title: '2027’de AI Alışveriş Ajanlarına Hazır Mağaza', description: 'Ürün verisi, katalog, stok, teslimat, iade ve kanal uygunluğu kontrolleriyle e-ticaret mağazanızı yapay zekâ destekli alışverişe hazırlayın.' },
   'blog-merchant-center-data-2027': { title: 'Google Merchant Center Fiyat ve Stok Rehberi 2027', description: 'Ürün sayfası, Merchant Center ve yapılandırılmış veri arasındaki fiyat, stok ve varyant uyumsuzluklarını tespit edip düzeltmek için pratik rehber.' },
